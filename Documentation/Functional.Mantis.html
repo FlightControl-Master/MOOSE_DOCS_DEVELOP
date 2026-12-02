@@ -83,7 +83,7 @@
            <div class="w3-display-bottommiddle" style="word-break:break-word;"><h2><strong><a href="Core.Condition.html">Core.Condition</a></strong></h2></div>
          </div>
          <div class="w3-container w3-padding w3-white picturebox" style="word-break:break-word;"><p>
-<p><strong>Core</strong> - Define any or all conditions to be evaluated.</p>
+<p><strong>Core</strong> - Combine callback results into a single condition.</p>
 </p></div>
        </div>         
      </div>
@@ -6426,6 +6426,17 @@ When Moose is loaded statically, (as one file), tracing is switched off by defau
         <div class="w3-card-2 w3-padding-small w3-margin-top">
 
     
+<a id="#(MANTIS).AWACS_Prefix" ><strong>MANTIS.AWACS_Prefix</strong></a>
+    
+
+
+</div>
+
+</div>   
+<div>   
+        <div class="w3-card-2 w3-padding-small w3-margin-top">
+
+    
 <a id="#(MANTIS).AcceptZonesNo" ><strong>MANTIS.AcceptZonesNo</strong></a>
     
 
@@ -6546,6 +6557,17 @@ When Moose is loaded statically, (as one file), tracing is switched off by defau
 <div>   
         <div class="w3-card-2 w3-padding-small w3-margin-top">
 
+    
+<a id="#(MANTIS).DetectAccousticPlayersOnly" ><strong>MANTIS.DetectAccousticPlayersOnly</strong></a>
+    
+
+
+</div>
+
+</div>   
+<div>   
+        <div class="w3-card-2 w3-padding-small w3-margin-top">
+
     #number
 <a id="#(MANTIS).DetectAccousticRadius" ><strong>MANTIS.DetectAccousticRadius</strong></a>
     
@@ -6568,10 +6590,13 @@ When Moose is loaded statically, (as one file), tracing is switched off by defau
 <div>   
         <div class="w3-card-2 w3-padding-small w3-margin-top">
 
-    
+    #number
 <a id="#(MANTIS).EWRAntennaHeight" ><strong>MANTIS.EWRAntennaHeight</strong></a>
     
 
+
+    
+<p> meters above ground; land EWR antenna height used for the radar-horizon calculation</p>
 
 </div>
 
@@ -6722,43 +6747,69 @@ When Moose is loaded statically, (as one file), tracing is switched off by defau
 <div>   
         <div class="w3-card-2 w3-padding-small w3-margin-top">
 
-    
+    #number
 <a id="#(MANTIS).NavalAntennaHeight" ><strong>MANTIS.NavalAntennaHeight</strong></a>
     
 
 
+    
+<p> meters; ship search-radar height used for the radar-horizon calculation</p>
+
 </div>
 
 </div>   
 <div>   
         <div class="w3-card-2 w3-padding-small w3-margin-top">
 
+    #boolean
+<a id="#(MANTIS).NavalMissileDefense" ><strong>MANTIS.NavalMissileDefense</strong></a>
     
+
+
+    
+<p> ships wake up for inbound enemy missiles even if the launcher was never inside their radius (see SetNavalMissileDefense)</p>
+
+</div>
+
+</div>   
+<div>   
+        <div class="w3-card-2 w3-padding-small w3-margin-top">
+
+    #number
 <a id="#(MANTIS).NavalMissileHold" ><strong>MANTIS.NavalMissileHold</strong></a>
     
 
 
+    
+<p> seconds; a ship stays active this long after the last missile alert</p>
+
 </div>
 
 </div>   
 <div>   
         <div class="w3-card-2 w3-padding-small w3-margin-top">
 
-    
+    #number
 <a id="#(MANTIS).NavalMissileLead" ><strong>MANTIS.NavalMissileLead</strong></a>
     
 
 
+    
+<p> seconds; wake a ship when a tracked missile is predicted to reach it within this time</p>
+
 </div>
 
 </div>   
 <div>   
         <div class="w3-card-2 w3-padding-small w3-margin-top">
 
-    
+    #string
 <a id="#(MANTIS).NavalMissileMode" ><strong>MANTIS.NavalMissileMode</strong></a>
     
 
+
+    
+<p> "SENSOR" = wake only once a plausible sensor could see the missile; "CUED" = launch cueing, no sensor check (see SetNavalMissileSensorMode)</p>
 
 </div>
 
@@ -6905,6 +6956,20 @@ When Moose is loaded statically, (as one file), tracing is switched off by defau
 <a id="#(MANTIS).SAM_Templates_Prefix" ><strong>MANTIS.SAM_Templates_Prefix</strong></a>
     
 <p>Prefix to build the #SET_GROUP for SAM sites</p>
+
+</div>
+
+</div>   
+<div>   
+        <div class="w3-card-2 w3-padding-small w3-margin-top">
+
+    #boolean
+<a id="#(MANTIS).SEADNaval" ><strong>MANTIS.SEADNaval</strong></a>
+    
+
+
+    
+<p> ships hard-kill inbound missiles; they do not go EMCON under SEAD (see SetNavalSEAD)</p>
 
 </div>
 
@@ -7248,6 +7313,20 @@ When Moose is loaded statically, (as one file), tracing is switched off by defau
 <div>   
         <div class="w3-card-2 w3-padding-small w3-margin-top">
 
+    #table
+<a id="#(MANTIS)._navalAlertUntil" ><strong>MANTIS._navalAlertUntil</strong></a>
+    
+
+
+    
+<p> [unit or group name] = mission time until which a hold (missile alert, own shot, hit, dwell) keeps the ship active</p>
+
+</div>
+
+</div>   
+<div>   
+        <div class="w3-card-2 w3-padding-small w3-margin-top">
+
     
 <a id="#(MANTIS)._navalMissileSched" ><strong>MANTIS._navalMissileSched</strong></a>
     
@@ -7264,9 +7343,6 @@ When Moose is loaded statically, (as one file), tracing is switched off by defau
     
 
 
-    
-<p> inbound missiles currently being tracked</p>
-
 </div>
 
 </div>   
@@ -7277,9 +7353,6 @@ When Moose is loaded statically, (as one file), tracing is switched off by defau
 <a id="#(MANTIS)._navalOwnShots" ><strong>MANTIS._navalOwnShots</strong></a>
     
 
-
-    
-<p> missiles in flight fired BY managed ships (held RED until they are gone)</p>
 
 </div>
 
@@ -7569,6 +7642,61 @@ When Moose is loaded statically, (as one file), tracing is switched off by defau
 <a id="#(MANTIS).logsamstatus" ><strong>MANTIS.logsamstatus</strong></a>
     
 <p>Log SAM status in dcs.log every cycle if true.</p>
+
+</div>
+
+</div>   
+<div>   
+        <div class="w3-card-2 w3-padding-small w3-margin-top">
+
+    #number
+<a id="#(MANTIS).maxclassic" ><strong>MANTIS.maxclassic</strong></a>
+    
+
+
+</div>
+
+</div>   
+<div>   
+        <div class="w3-card-2 w3-padding-small w3-margin-top">
+
+    #number
+<a id="#(MANTIS).maxlongrange" ><strong>MANTIS.maxlongrange</strong></a>
+    
+
+
+</div>
+
+</div>   
+<div>   
+        <div class="w3-card-2 w3-padding-small w3-margin-top">
+
+    #number
+<a id="#(MANTIS).maxmidrange" ><strong>MANTIS.maxmidrange</strong></a>
+    
+
+
+</div>
+
+</div>   
+<div>   
+        <div class="w3-card-2 w3-padding-small w3-margin-top">
+
+    #number
+<a id="#(MANTIS).maxpointdefrange" ><strong>MANTIS.maxpointdefrange</strong></a>
+    
+
+
+</div>
+
+</div>   
+<div>   
+        <div class="w3-card-2 w3-padding-small w3-margin-top">
+
+    #number
+<a id="#(MANTIS).maxshortrange" ><strong>MANTIS.maxshortrange</strong></a>
+    
+
 
 </div>
 
@@ -15534,6 +15662,17 @@ set, and drift can be detected via GetAlarmstate().</p>
         <div class="w3-card-2 w3-padding-small w3-margin-top">
 
     
+<a id="#(MANTIS).AWACS_Prefix" ><strong>MANTIS.AWACS_Prefix</strong></a>
+    
+
+
+</div>
+
+</div>   
+<div>   
+        <div class="w3-card-2 w3-padding-small w3-margin-top">
+
+    
 <a id="#(MANTIS).AcceptZonesNo" ><strong>MANTIS.AcceptZonesNo</strong></a>
     
 
@@ -15654,6 +15793,17 @@ set, and drift can be detected via GetAlarmstate().</p>
 <div>   
         <div class="w3-card-2 w3-padding-small w3-margin-top">
 
+    
+<a id="#(MANTIS).DetectAccousticPlayersOnly" ><strong>MANTIS.DetectAccousticPlayersOnly</strong></a>
+    
+
+
+</div>
+
+</div>   
+<div>   
+        <div class="w3-card-2 w3-padding-small w3-margin-top">
+
     #number
 <a id="#(MANTIS).DetectAccousticRadius" ><strong>MANTIS.DetectAccousticRadius</strong></a>
     
@@ -15676,10 +15826,13 @@ set, and drift can be detected via GetAlarmstate().</p>
 <div>   
         <div class="w3-card-2 w3-padding-small w3-margin-top">
 
-    
+    #number
 <a id="#(MANTIS).EWRAntennaHeight" ><strong>MANTIS.EWRAntennaHeight</strong></a>
     
 
+
+    
+<p> meters above ground; land EWR antenna height used for the radar-horizon calculation</p>
 
 </div>
 
@@ -15830,43 +15983,69 @@ set, and drift can be detected via GetAlarmstate().</p>
 <div>   
         <div class="w3-card-2 w3-padding-small w3-margin-top">
 
-    
+    #number
 <a id="#(MANTIS).NavalAntennaHeight" ><strong>MANTIS.NavalAntennaHeight</strong></a>
     
 
 
+    
+<p> meters; ship search-radar height used for the radar-horizon calculation</p>
+
 </div>
 
 </div>   
 <div>   
         <div class="w3-card-2 w3-padding-small w3-margin-top">
 
+    #boolean
+<a id="#(MANTIS).NavalMissileDefense" ><strong>MANTIS.NavalMissileDefense</strong></a>
     
+
+
+    
+<p> ships wake up for inbound enemy missiles even if the launcher was never inside their radius (see SetNavalMissileDefense)</p>
+
+</div>
+
+</div>   
+<div>   
+        <div class="w3-card-2 w3-padding-small w3-margin-top">
+
+    #number
 <a id="#(MANTIS).NavalMissileHold" ><strong>MANTIS.NavalMissileHold</strong></a>
     
 
 
+    
+<p> seconds; a ship stays active this long after the last missile alert</p>
+
 </div>
 
 </div>   
 <div>   
         <div class="w3-card-2 w3-padding-small w3-margin-top">
 
-    
+    #number
 <a id="#(MANTIS).NavalMissileLead" ><strong>MANTIS.NavalMissileLead</strong></a>
     
 
 
+    
+<p> seconds; wake a ship when a tracked missile is predicted to reach it within this time</p>
+
 </div>
 
 </div>   
 <div>   
         <div class="w3-card-2 w3-padding-small w3-margin-top">
 
-    
+    #string
 <a id="#(MANTIS).NavalMissileMode" ><strong>MANTIS.NavalMissileMode</strong></a>
     
 
+
+    
+<p> "SENSOR" = wake only once a plausible sensor could see the missile; "CUED" = launch cueing, no sensor check (see SetNavalMissileSensorMode)</p>
 
 </div>
 
@@ -16013,6 +16192,20 @@ set, and drift can be detected via GetAlarmstate().</p>
 <a id="#(MANTIS).SAM_Templates_Prefix" ><strong>MANTIS.SAM_Templates_Prefix</strong></a>
     
 <p>Prefix to build the #SET_GROUP for SAM sites</p>
+
+</div>
+
+</div>   
+<div>   
+        <div class="w3-card-2 w3-padding-small w3-margin-top">
+
+    #boolean
+<a id="#(MANTIS).SEADNaval" ><strong>MANTIS.SEADNaval</strong></a>
+    
+
+
+    
+<p> ships hard-kill inbound missiles; they do not go EMCON under SEAD (see SetNavalSEAD)</p>
 
 </div>
 
@@ -16356,6 +16549,20 @@ set, and drift can be detected via GetAlarmstate().</p>
 <div>   
         <div class="w3-card-2 w3-padding-small w3-margin-top">
 
+    #table
+<a id="#(MANTIS)._navalAlertUntil" ><strong>MANTIS._navalAlertUntil</strong></a>
+    
+
+
+    
+<p> [unit or group name] = mission time until which a hold (missile alert, own shot, hit, dwell) keeps the ship active</p>
+
+</div>
+
+</div>   
+<div>   
+        <div class="w3-card-2 w3-padding-small w3-margin-top">
+
     
 <a id="#(MANTIS)._navalMissileSched" ><strong>MANTIS._navalMissileSched</strong></a>
     
@@ -16372,9 +16579,6 @@ set, and drift can be detected via GetAlarmstate().</p>
     
 
 
-    
-<p> inbound missiles currently being tracked</p>
-
 </div>
 
 </div>   
@@ -16385,9 +16589,6 @@ set, and drift can be detected via GetAlarmstate().</p>
 <a id="#(MANTIS)._navalOwnShots" ><strong>MANTIS._navalOwnShots</strong></a>
     
 
-
-    
-<p> missiles in flight fired BY managed ships (held RED until they are gone)</p>
 
 </div>
 
@@ -16677,6 +16878,61 @@ set, and drift can be detected via GetAlarmstate().</p>
 <a id="#(MANTIS).logsamstatus" ><strong>MANTIS.logsamstatus</strong></a>
     
 <p>Log SAM status in dcs.log every cycle if true.</p>
+
+</div>
+
+</div>   
+<div>   
+        <div class="w3-card-2 w3-padding-small w3-margin-top">
+
+    #number
+<a id="#(MANTIS).maxclassic" ><strong>MANTIS.maxclassic</strong></a>
+    
+
+
+</div>
+
+</div>   
+<div>   
+        <div class="w3-card-2 w3-padding-small w3-margin-top">
+
+    #number
+<a id="#(MANTIS).maxlongrange" ><strong>MANTIS.maxlongrange</strong></a>
+    
+
+
+</div>
+
+</div>   
+<div>   
+        <div class="w3-card-2 w3-padding-small w3-margin-top">
+
+    #number
+<a id="#(MANTIS).maxmidrange" ><strong>MANTIS.maxmidrange</strong></a>
+    
+
+
+</div>
+
+</div>   
+<div>   
+        <div class="w3-card-2 w3-padding-small w3-margin-top">
+
+    #number
+<a id="#(MANTIS).maxpointdefrange" ><strong>MANTIS.maxpointdefrange</strong></a>
+    
+
+
+</div>
+
+</div>   
+<div>   
+        <div class="w3-card-2 w3-padding-small w3-margin-top">
+
+    #number
+<a id="#(MANTIS).maxshortrange" ><strong>MANTIS.maxshortrange</strong></a>
+    
+
 
 </div>
 
