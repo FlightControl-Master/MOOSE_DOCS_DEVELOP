@@ -3707,13 +3707,10 @@ Have a look at the class <a href="Core.Event.html##(EVENT)">Core.Event#EVENT</a>
 <div>   
         <div class="w3-card-2 w3-padding-small w3-margin-top">
 
-    #boolean
+    
 <a id="#(SPAWN).AIOnOff" ><strong>SPAWN.AIOnOff</strong></a>
     
 
-
-    
-<p> The AI is on by default when spawning a group.</p>
 
 </div>
 
@@ -3805,6 +3802,9 @@ Have a look at the class <a href="Core.Event.html##(EVENT)">Core.Event#EVENT</a>
 <a id="#(SPAWN).Repeat" ><strong>SPAWN.Repeat</strong></a>
     
 
+
+    
+<p> Don't repeat the group from Take-Off till Landing and back Take-Off by ReSpawning.</p>
 
 </div>
 
@@ -3969,17 +3969,6 @@ Have a look at the class <a href="Core.Event.html##(EVENT)">Core.Event#EVENT</a>
 <div>   
         <div class="w3-card-2 w3-padding-small w3-margin-top">
 
-    
-<a id="#(SPAWN).SpawnInitAirbase" ><strong>SPAWN.SpawnInitAirbase</strong></a>
-    
-
-
-</div>
-
-</div>   
-<div>   
-        <div class="w3-card-2 w3-padding-small w3-margin-top">
-
     #boolean
 <a id="#(SPAWN).SpawnInitCallSign" ><strong>SPAWN.SpawnInitCallSign</strong></a>
     
@@ -4037,17 +4026,6 @@ Have a look at the class <a href="Core.Event.html##(EVENT)">Core.Event#EVENT</a>
 
     
 <a id="#(SPAWN).SpawnInitCountry" ><strong>SPAWN.SpawnInitCountry</strong></a>
-    
-
-
-</div>
-
-</div>   
-<div>   
-        <div class="w3-card-2 w3-padding-small w3-margin-top">
-
-    
-<a id="#(SPAWN).SpawnInitFreq" ><strong>SPAWN.SpawnInitFreq</strong></a>
     
 
 
@@ -4117,6 +4095,9 @@ Have a look at the class <a href="Core.Event.html##(EVENT)">Core.Event#EVENT</a>
     
 
 
+    
+<p> Overwrite unit names by default with group name.</p>
+
 </div>
 
 </div>   
@@ -4130,17 +4111,6 @@ Have a look at the class <a href="Core.Event.html##(EVENT)">Core.Event#EVENT</a>
 
     
 <p> By default, no InitLimit</p>
-
-</div>
-
-</div>   
-<div>   
-        <div class="w3-card-2 w3-padding-small w3-margin-top">
-
-    
-<a id="#(SPAWN).SpawnInitLivery" ><strong>SPAWN.SpawnInitLivery</strong></a>
-    
-
 
 </div>
 
@@ -4182,12 +4152,38 @@ Have a look at the class <a href="Core.Event.html##(EVENT)">Core.Event#EVENT</a>
         <div class="w3-card-2 w3-padding-small w3-margin-top">
 
     
+<a id="#(SPAWN).SpawnInitModu" ><strong>SPAWN.SpawnInitModu</strong></a>
+    
+
+
+</div>
+
+</div>   
+<div>   
+        <div class="w3-card-2 w3-padding-small w3-margin-top">
+
+    
 <a id="#(SPAWN).SpawnInitPosition" ><strong>SPAWN.SpawnInitPosition</strong></a>
     
 
 
     
 <p>self:T2( { self.SpawnTemplatePrefix, Vec2} )</p>
+
+</div>
+
+</div>   
+<div>   
+        <div class="w3-card-2 w3-padding-small w3-margin-top">
+
+    
+<a id="#(SPAWN).SpawnInitSADL" ><strong>SPAWN.SpawnInitSADL</strong></a>
+    
+
+
+    
+<p> We arrived here with self.SpawnInitSADL == nil; set it so GetNextSADL has a start value.
+ FIX: store the octal value (as InitSADL does), not the decimal one, and look up by octal.</p>
 
 </div>
 
@@ -4399,6 +4395,17 @@ Have a look at the class <a href="Core.Event.html##(EVENT)">Core.Event#EVENT</a>
 
     
 <a id="#(SPAWN).SpawnTemplatePrefixTable" ><strong>SPAWN.SpawnTemplatePrefixTable</strong></a>
+    
+
+
+</div>
+
+</div>   
+<div>   
+        <div class="w3-card-2 w3-padding-small w3-margin-top">
+
+    #boolean
+<a id="#(SPAWN).SpawnUnControlled" ><strong>SPAWN.SpawnUnControlled</strong></a>
     
 
 
@@ -10488,13 +10495,10 @@ This is needed to ensure that Re-SPAWNing only is done for landed AIR Groups.</p
 <div>   
         <div class="w3-card-2 w3-padding-small w3-margin-top">
 
-    #boolean
+    
 <a id="#(SPAWN).AIOnOff" ><strong>SPAWN.AIOnOff</strong></a>
     
 
-
-    
-<p> The AI is on by default when spawning a group.</p>
 
 </div>
 
@@ -10586,6 +10590,9 @@ This is needed to ensure that Re-SPAWNing only is done for landed AIR Groups.</p
 <a id="#(SPAWN).Repeat" ><strong>SPAWN.Repeat</strong></a>
     
 
+
+    
+<p> Don't repeat the group from Take-Off till Landing and back Take-Off by ReSpawning.</p>
 
 </div>
 
@@ -10750,17 +10757,6 @@ This is needed to ensure that Re-SPAWNing only is done for landed AIR Groups.</p
 <div>   
         <div class="w3-card-2 w3-padding-small w3-margin-top">
 
-    
-<a id="#(SPAWN).SpawnInitAirbase" ><strong>SPAWN.SpawnInitAirbase</strong></a>
-    
-
-
-</div>
-
-</div>   
-<div>   
-        <div class="w3-card-2 w3-padding-small w3-margin-top">
-
     #boolean
 <a id="#(SPAWN).SpawnInitCallSign" ><strong>SPAWN.SpawnInitCallSign</strong></a>
     
@@ -10818,17 +10814,6 @@ This is needed to ensure that Re-SPAWNing only is done for landed AIR Groups.</p
 
     
 <a id="#(SPAWN).SpawnInitCountry" ><strong>SPAWN.SpawnInitCountry</strong></a>
-    
-
-
-</div>
-
-</div>   
-<div>   
-        <div class="w3-card-2 w3-padding-small w3-margin-top">
-
-    
-<a id="#(SPAWN).SpawnInitFreq" ><strong>SPAWN.SpawnInitFreq</strong></a>
     
 
 
@@ -10898,6 +10883,9 @@ This is needed to ensure that Re-SPAWNing only is done for landed AIR Groups.</p
     
 
 
+    
+<p> Overwrite unit names by default with group name.</p>
+
 </div>
 
 </div>   
@@ -10911,17 +10899,6 @@ This is needed to ensure that Re-SPAWNing only is done for landed AIR Groups.</p
 
     
 <p> By default, no InitLimit</p>
-
-</div>
-
-</div>   
-<div>   
-        <div class="w3-card-2 w3-padding-small w3-margin-top">
-
-    
-<a id="#(SPAWN).SpawnInitLivery" ><strong>SPAWN.SpawnInitLivery</strong></a>
-    
-
 
 </div>
 
@@ -10963,12 +10940,38 @@ This is needed to ensure that Re-SPAWNing only is done for landed AIR Groups.</p
         <div class="w3-card-2 w3-padding-small w3-margin-top">
 
     
+<a id="#(SPAWN).SpawnInitModu" ><strong>SPAWN.SpawnInitModu</strong></a>
+    
+
+
+</div>
+
+</div>   
+<div>   
+        <div class="w3-card-2 w3-padding-small w3-margin-top">
+
+    
 <a id="#(SPAWN).SpawnInitPosition" ><strong>SPAWN.SpawnInitPosition</strong></a>
     
 
 
     
 <p>self:T2( { self.SpawnTemplatePrefix, Vec2} )</p>
+
+</div>
+
+</div>   
+<div>   
+        <div class="w3-card-2 w3-padding-small w3-margin-top">
+
+    
+<a id="#(SPAWN).SpawnInitSADL" ><strong>SPAWN.SpawnInitSADL</strong></a>
+    
+
+
+    
+<p> We arrived here with self.SpawnInitSADL == nil; set it so GetNextSADL has a start value.
+ FIX: store the octal value (as InitSADL does), not the decimal one, and look up by octal.</p>
 
 </div>
 
@@ -11180,6 +11183,17 @@ This is needed to ensure that Re-SPAWNing only is done for landed AIR Groups.</p
 
     
 <a id="#(SPAWN).SpawnTemplatePrefixTable" ><strong>SPAWN.SpawnTemplatePrefixTable</strong></a>
+    
+
+
+</div>
+
+</div>   
+<div>   
+        <div class="w3-card-2 w3-padding-small w3-margin-top">
+
+    #boolean
+<a id="#(SPAWN).SpawnUnControlled" ><strong>SPAWN.SpawnUnControlled</strong></a>
     
 
 
@@ -14541,7 +14555,7 @@ The dispatcher checks the limit after each call, so a call that was already sche
 <p>Set the object's event priority for subsequent subscriptions.</p>
 
     
-<p>The <a href="Core.Event.html">Core.Event</a> dispatcher processes priorities 1 through 5. Each subscription is stored under the priority in effect when it is registered.</p>
+<p>The <a href="Core.Event.html">Core.Event</a> dispatcher processes priorities 1 through 10 (10 through 1 for events like Dead). Each subscription is stored under the priority in effect when it is registered.</p>
 
 <div id= "#Functions##SetEventPriority" class="w3-show w3-white">
   <div class="w3-container w3-white" id="functiontype">
