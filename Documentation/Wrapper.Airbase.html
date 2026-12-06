@@ -3054,7 +3054,7 @@ X is the orientation parallel to the movement of the object, Z perpendicular and
           <tr class="w3-border">
             <td class="name w3-half w3-container" style="word-wrap: break-word"><p><a href="##(AIRBASE).GetRelativeVelocity">AIRBASE:GetRelativeVelocity(Positionable)</a></p></td>
             <td class="summary w3-half w3-container" style="word-wrap: break-word">
-<p>Get relative velocity with respect to another POSITIONABLE.</p>
+<p>Get relative velocity with respect to another POSITIONABLE, i.e.</p>
 </td>
           </tr>
           <tr class="w3-border">
@@ -3066,7 +3066,7 @@ X is the orientation parallel to the movement of the object, Z perpendicular and
           <tr class="w3-border">
             <td class="name w3-half w3-container" style="word-wrap: break-word"><p><a href="##(AIRBASE).GetSize">AIRBASE:GetSize()</a></p></td>
             <td class="summary w3-half w3-container" style="word-wrap: break-word">
-
+<p>Returns the "size" of the POSITIONABLE, i.e.</p>
 </td>
           </tr>
           <tr class="w3-border">
@@ -3476,7 +3476,7 @@ X is the orientation parallel to the movement of the object, Z perpendicular and
           <tr class="w3-border">
             <td class="name w3-half w3-container" style="word-wrap: break-word"><p><a href="##(AIRBASE).IsAlive">AIRBASE:IsAlive()</a></p></td>
             <td class="summary w3-half w3-container" style="word-wrap: break-word">
-<p>Returns if the Identifiable is alive.</p>
+<p>Returns if the Identifiable is alive, i.e.</p>
 </td>
           </tr>
           <tr class="w3-border">
@@ -3520,7 +3520,7 @@ X is the orientation parallel to the movement of the object, Z perpendicular and
           <tr class="w3-border">
             <td class="name w3-half w3-container" style="word-wrap: break-word"><p><a href="##(AIRBASE).GetID">AIRBASE:GetID()</a></p></td>
             <td class="summary w3-half w3-container" style="word-wrap: break-word">
-<p>Returns the unit's unique identifier.</p>
+<p>Returns the object's unique identifier.</p>
 </td>
           </tr>
           <tr class="w3-border">
@@ -5601,7 +5601,7 @@ Have a look at the class <a href="Core.Event.html##(EVENT)">Core.Event#EVENT</a>
           </div>
           <div class="w3-half">
               
-<p>If true, the group is destroyed.</p>
+<p>(Optional) If true, the group is destroyed (with a crash/dead event).</p>
 
           </div>
         </div>
@@ -6422,6 +6422,9 @@ The dimension of the spawned aircraft and of the potential obstacle are taken in
     
 <p>Get ID of the airbase.</p>
 
+    
+<p><strong>Note:</strong> The ID is cached at registration, before the category is known. Therefore ships and helipads currently get a <strong>positive</strong> ID, also with <code>unique=true</code>.</p>
+
 <div id= "#Functions##GetID" class="w3-show w3-white">
   <div class="w3-container w3-white" id="functiontype">
    <h2><strong>Defined in:</strong></h2>
@@ -6438,7 +6441,7 @@ The dimension of the spawned aircraft and of the potential obstacle are taken in
           </div>
           <div class="w3-half">
               
-<p>(Optional) If true, ships will get a negative sign as the unit ID might be the same as an airbase ID. Default off!</p>
+<p>(Optional) If true, ships should get a negative sign as the unit ID might be the same as an airbase ID (see note). Default off!</p>
 
           </div>
         </div>
@@ -7112,7 +7115,8 @@ This allows you to add and remove items such as aircraft, liquids, weapons and o
 <p>Get the true airbase center as seen in the ME.</p>
 
     
-<p>The position returned by the dcs object is is wrong and often at the start of the runway.</p>
+<p>The position returned by the dcs object is is wrong and often at the start of the runway.
+<strong>Note:</strong> Only GetVec2() is overridden. GetVec3() and GetCoordinate() still return the DCS object position.</p>
 
 <div id= "#Functions##GetVec2" class="w3-show w3-white">
   <div class="w3-container w3-white" id="functiontype">
@@ -7127,7 +7131,7 @@ This allows you to add and remove items such as aircraft, liquids, weapons and o
       </div>
       <div class="w3-half">
         
-<p>The center of the true center of the airbase if it contains runways, otherwise the default DCS object position.</p>
+<p>The center of the true center of the airbase if it contains runways, otherwise the default DCS object position or <code>nil</code>.</p>
 
       </div>
     </div>
@@ -7473,7 +7477,8 @@ This allows you to add and remove items such as aircraft, liquids, weapons and o
           </div>
           <div class="w3-half">
               
-<p>(Optional) If <code>true</code>, perfer the left runway. If <code>false</code>, prefer the right runway. If <code>nil</code> (default), do not care about left or right.</p>
+<p>(Optional) If <code>true</code>, perfer the left runway. If <code>false</code>, prefer the right runway. If <code>nil</code> (default), do not care about left or right.
+If no parallel runways exist, the preference is ignored.</p>
 
           </div>
         </div>
@@ -9312,6 +9317,9 @@ Note that this DOES NOT remove the airbase from the list. It just makes it unres
     
 <p>Destroys the POSITIONABLE.</p>
 
+    
+<p><strong>Note:</strong> If the POSITIONABLE belongs to a group, the user flag with the name of the group is set to 100 (legacy behaviour).</p>
+
 <div id= "#Functions##Destroy" class="w3-show w3-white">
   <div class="w3-container w3-white" id="functiontype">
    <h2><strong>Defined in:</strong></h2>
@@ -9328,7 +9336,7 @@ Note that this DOES NOT remove the airbase from the list. It just makes it unres
           </div>
           <div class="w3-half">
               
-<p>(Optional) If true, generates a crash or dead event for the unit. If false, no event generated. If nil, a remove event is generated. </p>
+<p>(Optional) If true, generates a crash (air) or dead (other) event for the object. If false, no event generated. If nil, a remove event is generated.</p>
 
           </div>
         </div>
@@ -9339,20 +9347,20 @@ Note that this DOES NOT remove the airbase from the list. It just makes it unres
       </div>
       <div class="w3-half">
         
-<p>The DCS Unit is not existing or alive.</p>
+<p>Always nil.</p>
 
       </div>
     </div>
       <h2><strong>Usages:</strong></h2>
     <ul>
       <li><pre class="example"><code>
-Air unit example: destroy the Helicopter and generate a S_EVENT_CRASH for each unit in the Helicopter group.
+-- Air unit example: destroy the Helicopter and generate a S_EVENT_CRASH.
 Helicopter = UNIT:FindByName( "Helicopter" )
 Helicopter:Destroy( true )
 </code></pre></li>
-      <li><pre class="example"><code>-- Ground unit example: destroy the Tanks and generate a S_EVENT_DEAD for each unit in the Tanks group.
-Tanks = UNIT:FindByName( "Tanks" )
-Tanks:Destroy( true )
+      <li><pre class="example"><code>-- Ground unit example: destroy the Tank and generate a S_EVENT_DEAD.
+Tank = UNIT:FindByName( "Tank" )
+Tank:Destroy( true )
 </code></pre></li>
       <li><pre class="example"><code>-- Ship unit example: destroy the Ship silently.
 Ship = STATIC:FindByName( "Ship" )
@@ -9904,7 +9912,7 @@ Ship:Destroy( false ) -- Don't generate an event upon destruction.
       </div>
       <div class="w3-half">
         
-<p>Max cargo weight in kg. </p>
+<p>Max cargo weight in kg or #nil if it could not be determined.</p>
 
       </div>
     </div>
@@ -10165,7 +10173,7 @@ preferred as it will return a fresh new COORDINATE and thus avoid potentially un
     <h2><strong>Return value:</strong></h2>
     <div class="w3-row w3-border-bottom w3-margin-left">
       <div class="w3-half">
-        <p><a href="DCS.html##(Vec3)">DCS#Vec3</a>:</p>
+        <p>#number:</p>
       </div>
       <div class="w3-half">
         
@@ -10528,7 +10536,7 @@ preferred as it will return a fresh new COORDINATE and thus avoid potentially un
       </div>
       <div class="w3-half">
         
-<p>The COORDINATE of the offset with respect to the orientation of the  POSITIONABLE.</p>
+<p>The COORDINATE of the offset with respect to the orientation of the  POSITIONABLE or #nil if the POSITIONABLE does not exist.</p>
 
       </div>
     </div>
@@ -11046,7 +11054,9 @@ Coordinates are dependent on the position of the maps origin.</p>
 <p>Returns a COORDINATE object, which is transformed to be relative to the POSITIONABLE.</p>
 
     
-<p>Inverse of <a href="##(POSITIONABLE).GetOffsetCoordinate">POSITIONABLE.GetOffsetCoordinate</a>.</p>
+<p>Inverse of <a href="##(POSITIONABLE).GetOffsetCoordinate">POSITIONABLE.GetOffsetCoordinate</a>.
+The input is a point in <strong>world</strong> (map) coordinates. The result contains the components of this point in the local coordinate system of the POSITIONABLE,
+i.e. x = distance ahead ("the nose"), y = distance above, z = distance starboard (in meters).</p>
 
 <div id= "#Functions##GetRelativeCoordinate" class="w3-show w3-white">
   <div class="w3-container w3-white" id="functiontype">
@@ -11064,7 +11074,7 @@ Coordinates are dependent on the position of the maps origin.</p>
           </div>
           <div class="w3-half">
               
-<p>(Optional) Offset along the world x-axis in meters. Default 0 m.</p>
+<p>(Optional) World x-coordinate (North) of the point in meters. Default 0 m.</p>
 
           </div>
         </div>
@@ -11077,7 +11087,7 @@ Coordinates are dependent on the position of the maps origin.</p>
           </div>
           <div class="w3-half">
               
-<p>(Optional) Offset along the world y-axis in meters. Default 0 m.</p>
+<p>(Optional) World y-coordinate (altitude) of the point in meters. Default 0 m.</p>
 
           </div>
         </div>
@@ -11090,7 +11100,7 @@ Coordinates are dependent on the position of the maps origin.</p>
           </div>
           <div class="w3-half">
               
-<p>(Optional) Offset along the world z-axis in meters. Default 0 m.</p>
+<p>(Optional) World z-coordinate (East) of the point in meters. Default 0 m.</p>
 
           </div>
         </div>
@@ -11101,10 +11111,14 @@ Coordinates are dependent on the position of the maps origin.</p>
       </div>
       <div class="w3-half">
         
-<p>The relative COORDINATE with respect to the orientation of the  POSITIONABLE.</p>
+<p>The relative COORDINATE with respect to the position and orientation of the POSITIONABLE or #nil if the POSITIONABLE does not exist.</p>
 
       </div>
     </div>
+      <h2><strong>Usage:</strong></h2>
+    <pre class="example"><code>  -- Get position of a coordinate relative to the carrier: x ahead, y up, z starboard.
+  local rel = carrier:GetRelativeCoordinate( coord.x, coord.y, coord.z )</code></pre>
+
 </div>
 
 </div>
@@ -11116,7 +11130,10 @@ Coordinates are dependent on the position of the maps origin.</p>
 <h2><a id="#(AIRBASE).GetRelativeVelocity" ><strong>AIRBASE:GetRelativeVelocity(Positionable)</strong></a></h2>
 </div>
     
-<p>Get relative velocity with respect to another POSITIONABLE.</p>
+<p>Get relative velocity with respect to another POSITIONABLE, i.e.</p>
+
+    
+<p>the norm of the difference of both velocity vectors.</p>
 
 <div id= "#Functions##GetRelativeVelocity" class="w3-show w3-white">
   <div class="w3-container w3-white" id="functiontype">
@@ -11145,7 +11162,7 @@ Coordinates are dependent on the position of the maps origin.</p>
       </div>
       <div class="w3-half">
         
-<p>Relative velocity in m/s.</p>
+<p>Relative velocity in m/s or #nil if one of the objects does not exist.</p>
 
       </div>
     </div>
@@ -11162,6 +11179,9 @@ Coordinates are dependent on the position of the maps origin.</p>
     
 <p>Returns the roll angle of a unit.</p>
 
+    
+<p>Right roll is positive.</p>
+
 <div id= "#Functions##GetRoll" class="w3-show w3-white">
   <div class="w3-container w3-white" id="functiontype">
    <h2><strong>Defined in:</strong></h2>
@@ -11175,7 +11195,7 @@ Coordinates are dependent on the position of the maps origin.</p>
         </div>
         <div class="w3-half">
           
-<p>Pitch angle in degrees.</p>
+<p>Roll angle in degrees.</p>
 
         </div>
         <div class="w3-half">
@@ -11198,7 +11218,10 @@ Coordinates are dependent on the position of the maps origin.</p>
 <h2><a id="#(AIRBASE).GetSize" ><strong>AIRBASE:GetSize()</strong></a></h2>
 </div>
     
+<p>Returns the "size" of the POSITIONABLE, i.e.</p>
 
+    
+<p>the number of objects it consists of. Polymorphic, overridden in GROUP.</p>
 
 <div id= "#Functions##GetSize" class="w3-show w3-white">
   <div class="w3-container w3-white" id="functiontype">
@@ -11206,6 +11229,17 @@ Coordinates are dependent on the position of the maps origin.</p>
    <div class="w3-margin-left">
 <p><a href="Wrapper.Positionable.html##(POSITIONABLE)">Wrapper.Positionable#POSITIONABLE</a></p>
 </div>
+    <h2><strong>Return value:</strong></h2>
+    <div class="w3-row w3-border-bottom w3-margin-left">
+      <div class="w3-half">
+        <p>#number:</p>
+      </div>
+      <div class="w3-half">
+        
+<p>1 if the DCS object exists, 0 otherwise.</p>
+
+      </div>
+    </div>
 </div>
 
 </div>
@@ -13203,7 +13237,7 @@ Use <a href="Core.Spot.html##(SPOT).IsLasing">Core.Spot#SPOT.IsLasing</a>() on t
           </div>
           <div class="w3-half">
               
-<p>The range in meters to randomize the smoking around the POSITIONABLE.</p>
+<p>(Optional) The range in meters to randomize the smoking around the POSITIONABLE.</p>
 
           </div>
         </div>
@@ -13216,7 +13250,7 @@ Use <a href="Core.Spot.html##(SPOT).IsLasing">Core.Spot#SPOT.IsLasing</a>() on t
           </div>
           <div class="w3-half">
               
-<p>The height in meters to add to the altitude of the POSITIONABLE.</p>
+<p>(Optional) The height in meters to add to the altitude of the POSITIONABLE. Default 0.</p>
 
           </div>
         </div>
@@ -14493,6 +14527,9 @@ Use <a href="Core.Spot.html##(SPOT).IsLasing">Core.Spot#SPOT.IsLasing</a>() on t
     
 <p>Returns the DCS Identifiable category name as defined within the DCS Identifiable Descriptor.</p>
 
+    
+<p>The name is derived from the <code>Unit.Category</code> of the descriptor: "Airplane", "Helicopter", "Ground Unit", "Ship" or "Structure".</p>
+
 <div id= "#Functions##GetCategoryName" class="w3-show w3-white">
   <div class="w3-container w3-white" id="functiontype">
    <h2><strong>Defined in:</strong></h2>
@@ -14506,7 +14543,7 @@ Use <a href="Core.Spot.html##(SPOT).IsLasing">Core.Spot#SPOT.IsLasing</a>() on t
       </div>
       <div class="w3-half">
         
-<p>The DCS Identifiable Category Name</p>
+<p>The DCS Identifiable Category Name or #nil if it cannot be determined.</p>
 
       </div>
     </div>
@@ -14634,7 +14671,7 @@ Use <a href="Core.Spot.html##(SPOT).IsLasing">Core.Spot#SPOT.IsLasing</a>() on t
       </div>
       <div class="w3-half">
         
-<p>Name of the country.  </p>
+<p>Name of the country (key of <code>country.id</code>) or #nil if the DCS Identifiable is not existing.</p>
 
       </div>
     </div>
@@ -14827,11 +14864,13 @@ Use <a href="Core.Spot.html##(SPOT).IsLasing">Core.Spot#SPOT.IsLasing</a>() on t
 <h2><a id="#(AIRBASE).IsAlive" ><strong>AIRBASE:IsAlive()</strong></a></h2>
 </div>
     
-<p>Returns if the Identifiable is alive.</p>
+<p>Returns if the Identifiable is alive, i.e.</p>
 
     
-<p>If the Identifiable is not alive, nil is returned. <br/>
-If the Identifiable is alive, true is returned.  </p>
+<p>the DCS object exists.
+If the DCS object cannot be found, <code>false</code> is returned.
+Otherwise the result of the DCS function <code>isExist()</code> is returned.
+<strong>Note:</strong> UNIT and GROUP override this and return <code>nil</code> if the object does not exist.</p>
 
 <div id= "#Functions##IsAlive" class="w3-show w3-white">
   <div class="w3-container w3-white" id="functiontype">
@@ -14846,7 +14885,7 @@ If the Identifiable is alive, true is returned.  </p>
       </div>
       <div class="w3-half">
         
-<p>true if Identifiable is alive or <code>#nil</code> if the Identifiable is not existing or is not alive.  </p>
+<p><code>true</code> if Identifiable is alive, <code>false</code> if it does not exist.</p>
 
       </div>
     </div>
@@ -16073,6 +16112,9 @@ If the Identifiable is alive, true is returned.  </p>
     
 <p>Destroys the OBJECT.</p>
 
+    
+<p><strong>Note:</strong> No DCS event (dead, crash, ...) is triggered by this. Derived classes (POSITIONABLE and thus UNIT, STATIC, ..., as well as GROUP) have their own <code>Destroy()</code> with an option to generate an event.</p>
+
 <div id= "#Functions##Destroy" class="w3-show w3-white">
   <div class="w3-container w3-white" id="functiontype">
    <h2><strong>Defined in:</strong></h2>
@@ -16086,7 +16128,7 @@ If the Identifiable is alive, true is returned.  </p>
       </div>
       <div class="w3-half">
         
-<p>Returns <code>true</code> if the object is destroyed or #nil if the object is nil.</p>
+<p>Returns <code>true</code> if the object is destroyed or #nil if the DCS object does not exist.</p>
 
       </div>
     </div>
@@ -16101,7 +16143,10 @@ If the Identifiable is alive, true is returned.  </p>
 <h2><a id="#(AIRBASE).GetID" ><strong>AIRBASE:GetID()</strong></a></h2>
 </div>
     
-<p>Returns the unit's unique identifier.</p>
+<p>Returns the object's unique identifier.</p>
+
+    
+<p><strong>Note:</strong> OBJECT itself has no <code>GetDCSObject()</code>; this is provided by the derived classes (UNIT, GROUP, STATIC, ...).</p>
 
 <div id= "#Functions##GetID" class="w3-show w3-white">
   <div class="w3-container w3-white" id="functiontype">
@@ -16116,7 +16161,7 @@ If the Identifiable is alive, true is returned.  </p>
       </div>
       <div class="w3-half">
         
-<p>ObjectID or #nil if the DCS Object is not existing or alive. Note that the ID is passed as a string and not a number. </p>
+<p>ObjectID (a number) or #nil if the DCS Object is not existing or alive.</p>
 
       </div>
     </div>
