@@ -1846,6 +1846,12 @@ Dropped troop noMessage and forcedesc parameters aren't saved.</p>
 </td>
           </tr>
           <tr class="w3-border">
+            <td class="name w3-half w3-container" style="word-wrap: break-word"><p><a href="##(CSAR).CountDownedPilots">CSAR:CountDownedPilots()</a></p></td>
+            <td class="summary w3-half w3-container" style="word-wrap: break-word">
+<p>[User] Get the number of downed pilots currently in the field.</p>
+</td>
+          </tr>
+          <tr class="w3-border">
             <td class="name w3-half w3-container" style="word-wrap: break-word"><p><a href="##(CSAR).EnableMenuSmokeMASH">CSAR.EnableMenuSmokeMASH</a></p></td>
             <td class="summary w3-half w3-container" style="word-wrap: break-word">
 
@@ -1861,6 +1867,12 @@ Dropped troop noMessage and forcedesc parameters aren't saved.</p>
             <td class="name w3-half w3-container" style="word-wrap: break-word"><p><a href="##(CSAR).FreeVHFFrequencies">CSAR.FreeVHFFrequencies</a></p></td>
             <td class="summary w3-half w3-container" style="word-wrap: break-word">
 
+</td>
+          </tr>
+          <tr class="w3-border">
+            <td class="name w3-half w3-container" style="word-wrap: break-word"><p><a href="##(CSAR).GetDownedPilots">CSAR:GetDownedPilots()</a></p></td>
+            <td class="summary w3-half w3-container" style="word-wrap: break-word">
+<p>[User] Get a list of all downed pilots currently in the field, in order of ejection (oldest first).</p>
 </td>
           </tr>
           <tr class="w3-border">
@@ -2362,6 +2374,12 @@ Dropped troop noMessage and forcedesc parameters aren't saved.</p>
 </td>
           </tr>
           <tr class="w3-border">
+            <td class="name w3-half w3-container" style="word-wrap: break-word"><p><a href="##(CSAR)._StopPilotBeacon">CSAR:_StopPilotBeacon(Pilot)</a></p></td>
+            <td class="summary w3-half w3-container" style="word-wrap: break-word">
+<p>(Internal) Stop the radio beacon of a downed pilot, if any.</p>
+</td>
+          </tr>
+          <tr class="w3-border">
             <td class="name w3-half w3-container" style="word-wrap: break-word"><p><a href="##(CSAR)._UpdateUnitCargoMass">CSAR:_UpdateUnitCargoMass(_heliName)</a></p></td>
             <td class="summary w3-half w3-container" style="word-wrap: break-word">
 <p>(Internal) Function to calculate and set Unit internal cargo mass</p>
@@ -2843,12 +2861,6 @@ Dropped troop noMessage and forcedesc parameters aren't saved.</p>
           </tr>
           <tr class="w3-border">
             <td class="name w3-half w3-container" style="word-wrap: break-word"><p><a href="##(CSAR).smokecolor">CSAR.smokecolor</a></p></td>
-            <td class="summary w3-half w3-container" style="word-wrap: break-word">
-
-</td>
-          </tr>
-          <tr class="w3-border">
-            <td class="name w3-half w3-container" style="word-wrap: break-word"><p><a href="##(CSAR).speed">CSAR.speed</a></p></td>
             <td class="summary w3-half w3-container" style="word-wrap: break-word">
 
 </td>
@@ -4613,7 +4625,7 @@ Have a look at the class <a href="Core.Event.html##(EVENT)">Core.Event#EVENT</a>
 <div>   
         <div class="w3-card-2 w3-padding-small w3-margin-top">
 
-    
+    <a href="Core.Point.html##(COORDINATE)">Core.Point#COORDINATE</a>
 <a id="#(CSAR).coordinate" ><strong>CSAR.coordinate</strong></a>
     
 
@@ -4730,7 +4742,7 @@ Have a look at the class <a href="Core.Event.html##(EVENT)">Core.Event#EVENT</a>
 <div>   
         <div class="w3-card-2 w3-padding-small w3-margin-top">
 
-    
+    <a href="Utilities.FiFo.html##(FIFO)">Utilities.FiFo#FIFO</a>
 <a id="#(CSAR).downedPilots" ><strong>CSAR.downedPilots</strong></a>
     
 
@@ -5115,6 +5127,20 @@ Have a look at the class <a href="Core.Event.html##(EVENT)">Core.Event#EVENT</a>
         <div class="w3-card-2 w3-padding-small w3-margin-top">
 
     #number
+<a id="#(CSAR).rescuedpilots" ><strong>CSAR.rescuedpilots</strong></a>
+    
+
+
+    
+<p> counter for saved pilots</p>
+
+</div>
+
+</div>   
+<div>   
+        <div class="w3-card-2 w3-padding-small w3-margin-top">
+
+    #number
 <a id="#(CSAR).rescuehoverdistance" ><strong>CSAR.rescuehoverdistance</strong></a>
     
 
@@ -5132,6 +5158,20 @@ Have a look at the class <a href="Core.Event.html##(EVENT)">Core.Event#EVENT</a>
 
     
 <p> added 0.1.11r1</p>
+
+</div>
+
+</div>   
+<div>   
+        <div class="w3-card-2 w3-padding-small w3-margin-top">
+
+    #number
+<a id="#(CSAR).rescues" ><strong>CSAR.rescues</strong></a>
+    
+
+
+    
+<p> counter for successful rescue landings at FARP/AFB/MASH</p>
 
 </div>
 
@@ -5182,17 +5222,6 @@ Have a look at the class <a href="Core.Event.html##(EVENT)">Core.Event#EVENT</a>
 
     
 <p> Color of smokemarker for blue side, 0 is green, 1 is red, 2 is white, 3 is orange and 4 is blue</p>
-
-</div>
-
-</div>   
-<div>   
-        <div class="w3-card-2 w3-padding-small w3-margin-top">
-
-    
-<a id="#(CSAR).speed" ><strong>CSAR.speed</strong></a>
-    
-
 
 </div>
 
@@ -5300,7 +5329,9 @@ Have a look at the class <a href="Core.Event.html##(EVENT)">Core.Event#EVENT</a>
 
 
     
-<p> contains the new group of units</p>
+<p> contains the new group of units
+ Fix: downedPilots is now a FIFO stack (Utilities.FiFo#FIFO) of #CSAR.DownedPilot entries with the group name as unique ID.
+ Order = order of ejection (oldest first), rescued/dead pilots are removed instead of only flagged, lookup by name without a loop.</p>
 
 </div>
 
@@ -5353,6 +5384,66 @@ Have a look at the class <a href="Core.Event.html##(EVENT)">Core.Event#EVENT</a>
       <div class="w3-half">
         
 <p>self</p>
+
+      </div>
+    </div>
+</div>
+
+</div>
+</div>
+
+        <div class="w3-card-2 w3-padding-small w3-margin-top">
+
+<div class="w3-theme-l2">
+<h2><a id="#(CSAR).CountDownedPilots" ><strong>CSAR:CountDownedPilots()</strong></a></h2>
+</div>
+    
+<p>[User] Get the number of downed pilots currently in the field.</p>
+
+<div id= "#Functions##CountDownedPilots" class="w3-show w3-white">
+  <div class="w3-container w3-white" id="functiontype">
+   <h2><strong>Defined in:</strong></h2>
+   <div class="w3-margin-left">
+<p>CSAR</p>
+</div>
+    <h2><strong>Return value:</strong></h2>
+    <div class="w3-row w3-border-bottom w3-margin-left">
+      <div class="w3-half">
+        <p>#number:</p>
+      </div>
+      <div class="w3-half">
+        
+<p>Number of downed pilots.</p>
+
+      </div>
+    </div>
+</div>
+
+</div>
+</div>
+
+        <div class="w3-card-2 w3-padding-small w3-margin-top">
+
+<div class="w3-theme-l2">
+<h2><a id="#(CSAR).GetDownedPilots" ><strong>CSAR:GetDownedPilots()</strong></a></h2>
+</div>
+    
+<p>[User] Get a list of all downed pilots currently in the field, in order of ejection (oldest first).</p>
+
+<div id= "#Functions##GetDownedPilots" class="w3-show w3-white">
+  <div class="w3-container w3-white" id="functiontype">
+   <h2><strong>Defined in:</strong></h2>
+   <div class="w3-margin-left">
+<p>CSAR</p>
+</div>
+    <h2><strong>Return value:</strong></h2>
+    <div class="w3-row w3-border-bottom w3-margin-left">
+      <div class="w3-half">
+        <p>#table:</p>
+      </div>
+      <div class="w3-half">
+        
+<p>Table of #CSAR.DownedPilot entries, indexed [1] to [n]. Might be empty.</p>
 
       </div>
     </div>
@@ -8625,6 +8716,9 @@ callsigns from playername or group name.</p>
     
 <p>(Internal) Check if a name is in downed pilot table and remove it.</p>
 
+    
+<p>Also stops the radio beacon of this pilot.</p>
+
 <div id= "#Functions##_RemoveNameFromDownedPilots" class="w3-show w3-white">
   <div class="w3-container w3-white" id="functiontype">
    <h2><strong>Defined in:</strong></h2>
@@ -8654,7 +8748,7 @@ callsigns from playername or group name.</p>
           </div>
           <div class="w3-half">
               
-<p>Force removal.</p>
+<p>Force removal (not used any more, entries are always removed).</p>
 
           </div>
         </div>
@@ -8665,7 +8759,7 @@ callsigns from playername or group name.</p>
       </div>
       <div class="w3-half">
         
-<p>Outcome.</p>
+<p>Outcome True if the pilot was found and removed.</p>
 
       </div>
     </div>
@@ -9246,6 +9340,50 @@ callsigns from playername or group name.</p>
 <p>alias The alias name.</p>
 
         </div>
+    </div>
+</div>
+
+</div>
+</div>
+
+        <div class="w3-card-2 w3-padding-small w3-margin-top">
+
+<div class="w3-theme-l2">
+<h2><a id="#(CSAR)._StopPilotBeacon" ><strong>CSAR:_StopPilotBeacon(Pilot)</strong></a></h2>
+</div>
+    
+<p>(Internal) Stop the radio beacon of a downed pilot, if any.</p>
+
+<div id= "#Functions##_StopPilotBeacon" class="w3-show w3-white">
+  <div class="w3-container w3-white" id="functiontype">
+   <h2><strong>Defined in:</strong></h2>
+   <div class="w3-margin-left">
+<p>CSAR</p>
+</div>
+    <h2><strong>Parameter:</strong></h2>
+        <div class="w3-row w3-margin-left w3-border-bottom w3-border-l2">
+          <div class="w3-half">
+            <p>
+                <a href="##(CSAR.DownedPilot)">#CSAR.DownedPilot</a>
+            <strong><strong>Pilot</strong></strong>
+            </p>
+          </div>
+          <div class="w3-half">
+              
+<p>The downed pilot entry.</p>
+
+          </div>
+        </div>
+    <h2><strong>Return value:</strong></h2>
+    <div class="w3-row w3-border-bottom w3-margin-left">
+      <div class="w3-half">
+        <p><a href="##(CSAR)">#CSAR</a>:</p>
+      </div>
+      <div class="w3-half">
+        
+<p>self</p>
+
+      </div>
     </div>
 </div>
 
@@ -11162,7 +11300,7 @@ callsigns from playername or group name.</p>
 <div>   
         <div class="w3-card-2 w3-padding-small w3-margin-top">
 
-    
+    <a href="Core.Point.html##(COORDINATE)">Core.Point#COORDINATE</a>
 <a id="#(CSAR).coordinate" ><strong>CSAR.coordinate</strong></a>
     
 
@@ -11279,7 +11417,7 @@ callsigns from playername or group name.</p>
 <div>   
         <div class="w3-card-2 w3-padding-small w3-margin-top">
 
-    
+    <a href="Utilities.FiFo.html##(FIFO)">Utilities.FiFo#FIFO</a>
 <a id="#(CSAR).downedPilots" ><strong>CSAR.downedPilots</strong></a>
     
 
@@ -11664,6 +11802,20 @@ callsigns from playername or group name.</p>
         <div class="w3-card-2 w3-padding-small w3-margin-top">
 
     #number
+<a id="#(CSAR).rescuedpilots" ><strong>CSAR.rescuedpilots</strong></a>
+    
+
+
+    
+<p> counter for saved pilots</p>
+
+</div>
+
+</div>   
+<div>   
+        <div class="w3-card-2 w3-padding-small w3-margin-top">
+
+    #number
 <a id="#(CSAR).rescuehoverdistance" ><strong>CSAR.rescuehoverdistance</strong></a>
     
 
@@ -11681,6 +11833,20 @@ callsigns from playername or group name.</p>
 
     
 <p> added 0.1.11r1</p>
+
+</div>
+
+</div>   
+<div>   
+        <div class="w3-card-2 w3-padding-small w3-margin-top">
+
+    #number
+<a id="#(CSAR).rescues" ><strong>CSAR.rescues</strong></a>
+    
+
+
+    
+<p> counter for successful rescue landings at FARP/AFB/MASH</p>
 
 </div>
 
@@ -11731,17 +11897,6 @@ callsigns from playername or group name.</p>
 
     
 <p> Color of smokemarker for blue side, 0 is green, 1 is red, 2 is white, 3 is orange and 4 is blue</p>
-
-</div>
-
-</div>   
-<div>   
-        <div class="w3-card-2 w3-padding-small w3-margin-top">
-
-    
-<a id="#(CSAR).speed" ><strong>CSAR.speed</strong></a>
-    
-
 
 </div>
 
@@ -11849,7 +12004,9 @@ callsigns from playername or group name.</p>
 
 
     
-<p> contains the new group of units</p>
+<p> contains the new group of units
+ Fix: downedPilots is now a FIFO stack (Utilities.FiFo#FIFO) of #CSAR.DownedPilot entries with the group name as unique ID.
+ Order = order of ejection (oldest first), rescued/dead pilots are removed instead of only flagged, lookup by name without a loop.</p>
 
 </div>
 
@@ -13849,7 +14006,7 @@ callsigns from playername or group name.</p>
 <div>   
         <div class="w3-card-2 w3-padding-small w3-margin-top">
 
-    
+    <a href="Core.Point.html##(COORDINATE)">Core.Point#COORDINATE</a>
 <a id="#(CSAR).coordinate" ><strong>CSAR.coordinate</strong></a>
     
 
@@ -13966,7 +14123,7 @@ callsigns from playername or group name.</p>
 <div>   
         <div class="w3-card-2 w3-padding-small w3-margin-top">
 
-    
+    <a href="Utilities.FiFo.html##(FIFO)">Utilities.FiFo#FIFO</a>
 <a id="#(CSAR).downedPilots" ><strong>CSAR.downedPilots</strong></a>
     
 
@@ -14351,6 +14508,20 @@ callsigns from playername or group name.</p>
         <div class="w3-card-2 w3-padding-small w3-margin-top">
 
     #number
+<a id="#(CSAR).rescuedpilots" ><strong>CSAR.rescuedpilots</strong></a>
+    
+
+
+    
+<p> counter for saved pilots</p>
+
+</div>
+
+</div>   
+<div>   
+        <div class="w3-card-2 w3-padding-small w3-margin-top">
+
+    #number
 <a id="#(CSAR).rescuehoverdistance" ><strong>CSAR.rescuehoverdistance</strong></a>
     
 
@@ -14368,6 +14539,20 @@ callsigns from playername or group name.</p>
 
     
 <p> added 0.1.11r1</p>
+
+</div>
+
+</div>   
+<div>   
+        <div class="w3-card-2 w3-padding-small w3-margin-top">
+
+    #number
+<a id="#(CSAR).rescues" ><strong>CSAR.rescues</strong></a>
+    
+
+
+    
+<p> counter for successful rescue landings at FARP/AFB/MASH</p>
 
 </div>
 
@@ -14418,17 +14603,6 @@ callsigns from playername or group name.</p>
 
     
 <p> Color of smokemarker for blue side, 0 is green, 1 is red, 2 is white, 3 is orange and 4 is blue</p>
-
-</div>
-
-</div>   
-<div>   
-        <div class="w3-card-2 w3-padding-small w3-margin-top">
-
-    
-<a id="#(CSAR).speed" ><strong>CSAR.speed</strong></a>
-    
-
 
 </div>
 
@@ -14536,7 +14710,9 @@ callsigns from playername or group name.</p>
 
 
     
-<p> contains the new group of units</p>
+<p> contains the new group of units
+ Fix: downedPilots is now a FIFO stack (Utilities.FiFo#FIFO) of #CSAR.DownedPilot entries with the group name as unique ID.
+ Order = order of ejection (oldest first), rescued/dead pilots are removed instead of only flagged, lookup by name without a loop.</p>
 
 </div>
 
