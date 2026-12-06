@@ -101,6 +101,17 @@
      <div class="w3-col s12 m6 l4">
        <div class="w3-card-4 w3-white w3-margin-16">
          <div class="w3-display-container w3-text-white w3-text-shadow">
+           <img src= "../Images/Core_Event.JPG" alt="Image">
+           <div class="w3-display-bottommiddle" style="word-break:break-word;"><h2><strong><a href="Core.Event.html">Core.Event</a></strong></h2></div>
+         </div>
+         <div class="w3-container w3-padding w3-white picturebox" style="word-break:break-word;"><p>
+<p><strong>Core</strong> - Models DCS event dispatching using a publish-subscribe model.</p>
+</p></div>
+       </div>         
+     </div>
+     <div class="w3-col s12 m6 l4">
+       <div class="w3-card-4 w3-white w3-margin-16">
+         <div class="w3-display-container w3-text-white w3-text-shadow">
            <img src= "../Images/Core_Finite_State_Machine.JPG" alt="Image">
            <div class="w3-display-bottommiddle" style="word-break:break-word;"><h2><strong><a href="Core.Fsm.html">Core.Fsm</a></strong></h2></div>
          </div>
@@ -261,7 +272,7 @@
            <div class="w3-display-bottommiddle" style="word-break:break-word;"><h2><strong><a href="Core.Spot.html">Core.Spot</a></strong></h2></div>
          </div>
          <div class="w3-container w3-padding w3-white picturebox" style="word-break:break-word;"><p>
-<p><strong>Core</strong> - Management of spotting logistics, that can be activated and deactivated upon command.</p>
+<p><strong>Core</strong> - Laser and infrared marking of units and coordinates, which can be switched on and off on command.</p>
 </p></div>
        </div>         
      </div>
@@ -316,7 +327,7 @@
            <div class="w3-display-bottommiddle" style="word-break:break-word;"><h2><strong><a href="Core.Velocity.html">Core.Velocity</a></strong></h2></div>
          </div>
          <div class="w3-container w3-padding w3-white picturebox" style="word-break:break-word;"><p>
-<p><strong>Core</strong> - Models a velocity or speed, which can be expressed in various formats according the settings.</p>
+<p><strong>Core</strong> - Stores or reads speed and formats it according to the selected settings.</p>
 </p></div>
        </div>         
      </div>
@@ -2330,7 +2341,7 @@ X is the orientation parallel to the movement of the object, Z perpendicular and
           <tr class="w3-border">
             <td class="name w3-half w3-container" style="word-wrap: break-word"><p><a href="##(DYNAMICCARGO).GetVelocity">DYNAMICCARGO:GetVelocity()</a></p></td>
             <td class="summary w3-half w3-container" style="word-wrap: break-word">
-<p>Returns the <a href="Core.Velocity.html">Core.Velocity</a> object from the POSITIONABLE.</p>
+<p>Returns a <a href="Core.Velocity.html##(VELOCITY_POSITIONABLE)">Core.Velocity#VELOCITY_POSITIONABLE</a> that reads the object's current speed.</p>
 </td>
           </tr>
           <tr class="w3-border">
@@ -2438,19 +2449,19 @@ X is the orientation parallel to the movement of the object, Z perpendicular and
           <tr class="w3-border">
             <td class="name w3-half w3-container" style="word-wrap: break-word"><p><a href="##(DYNAMICCARGO).LaseCoordinate">DYNAMICCARGO:LaseCoordinate(Coordinate, LaserCode, Duration)</a></p></td>
             <td class="summary w3-half w3-container" style="word-wrap: break-word">
-<p>Start Lasing a COORDINATE.</p>
+<p>Starts lasing a coordinate with a new <a href="Core.Spot.html##(SPOT)">Core.Spot#SPOT</a>.</p>
 </td>
           </tr>
           <tr class="w3-border">
             <td class="name w3-half w3-container" style="word-wrap: break-word"><p><a href="##(DYNAMICCARGO).LaseOff">DYNAMICCARGO:LaseOff()</a></p></td>
             <td class="summary w3-half w3-container" style="word-wrap: break-word">
-<p>Stop Lasing a POSITIONABLE.</p>
+<p>Stops the tracked spot, if any.</p>
 </td>
           </tr>
           <tr class="w3-border">
             <td class="name w3-half w3-container" style="word-wrap: break-word"><p><a href="##(DYNAMICCARGO).LaseUnit">DYNAMICCARGO:LaseUnit(Target, LaserCode, Duration)</a></p></td>
             <td class="summary w3-half w3-container" style="word-wrap: break-word">
-<p>Start Lasing a POSITIONABLE.</p>
+<p>Starts lasing a unit or static with a new <a href="Core.Spot.html##(SPOT)">Core.Spot#SPOT</a>.</p>
 </td>
           </tr>
           <tr class="w3-border">
@@ -8076,7 +8087,12 @@ Coordinates are dependent on the position of the maps origin.</p>
 <h2><a id="#(DYNAMICCARGO).GetVelocity" ><strong>DYNAMICCARGO:GetVelocity()</strong></a></h2>
 </div>
     
-<p>Returns the <a href="Core.Velocity.html">Core.Velocity</a> object from the POSITIONABLE.</p>
+<p>Returns a <a href="Core.Velocity.html##(VELOCITY_POSITIONABLE)">Core.Velocity#VELOCITY_POSITIONABLE</a> that reads the object's current speed.</p>
+
+    
+<p>Use <a href="Core.Velocity.html##(VELOCITY_POSITIONABLE).Get">Core.Velocity#VELOCITY_POSITIONABLE.Get</a>() for meters per second or
+<a href="Core.Velocity.html##(VELOCITY_POSITIONABLE).ToString">Core.Velocity#VELOCITY_POSITIONABLE.ToString</a>() for formatted speed.
+A previously returned velocity object reports 0 if the DCS object becomes unavailable.</p>
 
 <div id= "#Functions##GetVelocity" class="w3-show w3-white">
   <div class="w3-container w3-white" id="functiontype">
@@ -8084,24 +8100,16 @@ Coordinates are dependent on the position of the maps origin.</p>
    <div class="w3-margin-left">
 <p><a href="Wrapper.Positionable.html##(POSITIONABLE)">Wrapper.Positionable#POSITIONABLE</a></p>
 </div>
-    <h2><strong>Return values:</strong></h2>
+    <h2><strong>Return value:</strong></h2>
     <div class="w3-row w3-border-bottom w3-margin-left">
-        <div class="w3-half">
-          <p><a href="Core.Velocity.html##(VELOCITY)">Core.Velocity#VELOCITY</a>:</p>
-        </div>
-        <div class="w3-half">
-          
-<p>Velocity The Velocity object.</p>
+      <div class="w3-half">
+        <p><a href="Core.Velocity.html##(VELOCITY_POSITIONABLE)">Core.Velocity#VELOCITY_POSITIONABLE</a>:</p>
+      </div>
+      <div class="w3-half">
+        
+<p>The velocity object, or nil if no DCS object is available when this method is called.</p>
 
-        </div>
-        <div class="w3-half">
-          <p>#nil:</p>
-        </div>
-        <div class="w3-half">
-          
-<p>The POSITIONABLE is not existing or alive.</p>
-
-        </div>
+      </div>
     </div>
 </div>
 
@@ -8717,7 +8725,10 @@ Coordinates are dependent on the position of the maps origin.</p>
 <h2><a id="#(DYNAMICCARGO).LaseCoordinate" ><strong>DYNAMICCARGO:LaseCoordinate(Coordinate, LaserCode, Duration)</strong></a></h2>
 </div>
     
-<p>Start Lasing a COORDINATE.</p>
+<p>Starts lasing a coordinate with a new <a href="Core.Spot.html##(SPOT)">Core.Spot#SPOT</a>.</p>
+
+    
+<p>Stops the previous spot before attempting the new start. If the stop is rejected, the previous spot is retained.</p>
 
 <div id= "#Functions##LaseCoordinate" class="w3-show w3-white">
   <div class="w3-container w3-white" id="functiontype">
@@ -8735,7 +8746,7 @@ Coordinates are dependent on the position of the maps origin.</p>
           </div>
           <div class="w3-half">
               
-<p>The coordinate where the lase is pointing at.</p>
+<p>The coordinate to lase.</p>
 
           </div>
         </div>
@@ -8748,7 +8759,7 @@ Coordinates are dependent on the position of the maps origin.</p>
           </div>
           <div class="w3-half">
               
-<p>Laser code or random number in [1000, 9999].</p>
+<p>(Optional) Laser code. Defaults to a random integer from 1000 to 9999.</p>
 
           </div>
         </div>
@@ -8761,7 +8772,7 @@ Coordinates are dependent on the position of the maps origin.</p>
           </div>
           <div class="w3-half">
               
-<p>Duration of lasing in seconds.</p>
+<p>(Optional) Time limit in seconds. Omit for no time limit.</p>
 
           </div>
         </div>
@@ -8772,7 +8783,8 @@ Coordinates are dependent on the position of the maps origin.</p>
       </div>
       <div class="w3-half">
         
-
+<p>The new spot, or nil if the previous spot could not be stopped.
+Use <a href="Core.Spot.html##(SPOT).IsLasing">Core.Spot#SPOT.IsLasing</a>() on the returned spot to check whether the start succeeded.</p>
 
       </div>
     </div>
@@ -8787,7 +8799,10 @@ Coordinates are dependent on the position of the maps origin.</p>
 <h2><a id="#(DYNAMICCARGO).LaseOff" ><strong>DYNAMICCARGO:LaseOff()</strong></a></h2>
 </div>
     
-<p>Stop Lasing a POSITIONABLE.</p>
+<p>Stops the tracked spot, if any.</p>
+
+    
+<p>Clears the reference when the spot is in the Off state. A mission callback can reject the stop, in which case the spot is retained.</p>
 
 <div id= "#Functions##LaseOff" class="w3-show w3-white">
   <div class="w3-container w3-white" id="functiontype">
@@ -8802,7 +8817,7 @@ Coordinates are dependent on the position of the maps origin.</p>
       </div>
       <div class="w3-half">
         
-
+<p>self</p>
 
       </div>
     </div>
@@ -8817,7 +8832,10 @@ Coordinates are dependent on the position of the maps origin.</p>
 <h2><a id="#(DYNAMICCARGO).LaseUnit" ><strong>DYNAMICCARGO:LaseUnit(Target, LaserCode, Duration)</strong></a></h2>
 </div>
     
-<p>Start Lasing a POSITIONABLE.</p>
+<p>Starts lasing a unit or static with a new <a href="Core.Spot.html##(SPOT)">Core.Spot#SPOT</a>.</p>
+
+    
+<p>Stops the previous spot before attempting the new start. If the stop is rejected, the previous spot is retained.</p>
 
 <div id= "#Functions##LaseUnit" class="w3-show w3-white">
   <div class="w3-container w3-white" id="functiontype">
@@ -8835,7 +8853,7 @@ Coordinates are dependent on the position of the maps origin.</p>
           </div>
           <div class="w3-half">
               
-<p>The target to lase.</p>
+<p>The unit or static to lase.</p>
 
           </div>
         </div>
@@ -8848,7 +8866,7 @@ Coordinates are dependent on the position of the maps origin.</p>
           </div>
           <div class="w3-half">
               
-<p>Laser code or random number in [1000, 9999].</p>
+<p>(Optional) Laser code. Defaults to a random integer from 1000 to 9999.</p>
 
           </div>
         </div>
@@ -8861,7 +8879,7 @@ Coordinates are dependent on the position of the maps origin.</p>
           </div>
           <div class="w3-half">
               
-<p>Duration of lasing in seconds.</p>
+<p>(Optional) Time limit in seconds. Omit for no time limit.</p>
 
           </div>
         </div>
@@ -8872,7 +8890,8 @@ Coordinates are dependent on the position of the maps origin.</p>
       </div>
       <div class="w3-half">
         
-
+<p>The new spot, or nil if the previous spot could not be stopped.
+Use <a href="Core.Spot.html##(SPOT).IsLasing">Core.Spot#SPOT.IsLasing</a>() on the returned spot to check whether the start succeeded.</p>
 
       </div>
     </div>

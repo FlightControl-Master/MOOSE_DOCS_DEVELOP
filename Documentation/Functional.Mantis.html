@@ -101,6 +101,17 @@
      <div class="w3-col s12 m6 l4">
        <div class="w3-card-4 w3-white w3-margin-16">
          <div class="w3-display-container w3-text-white w3-text-shadow">
+           <img src= "../Images/Core_Event.JPG" alt="Image">
+           <div class="w3-display-bottommiddle" style="word-break:break-word;"><h2><strong><a href="Core.Event.html">Core.Event</a></strong></h2></div>
+         </div>
+         <div class="w3-container w3-padding w3-white picturebox" style="word-break:break-word;"><p>
+<p><strong>Core</strong> - Models DCS event dispatching using a publish-subscribe model.</p>
+</p></div>
+       </div>         
+     </div>
+     <div class="w3-col s12 m6 l4">
+       <div class="w3-card-4 w3-white w3-margin-16">
+         <div class="w3-display-container w3-text-white w3-text-shadow">
            <img src= "../Images/Core_Finite_State_Machine.JPG" alt="Image">
            <div class="w3-display-bottommiddle" style="word-break:break-word;"><h2><strong><a href="Core.Fsm.html">Core.Fsm</a></strong></h2></div>
          </div>
@@ -261,7 +272,7 @@
            <div class="w3-display-bottommiddle" style="word-break:break-word;"><h2><strong><a href="Core.Spot.html">Core.Spot</a></strong></h2></div>
          </div>
          <div class="w3-container w3-padding w3-white picturebox" style="word-break:break-word;"><p>
-<p><strong>Core</strong> - Management of spotting logistics, that can be activated and deactivated upon command.</p>
+<p><strong>Core</strong> - Laser and infrared marking of units and coordinates, which can be switched on and off on command.</p>
 </p></div>
        </div>         
      </div>
@@ -316,7 +327,7 @@
            <div class="w3-display-bottommiddle" style="word-break:break-word;"><h2><strong><a href="Core.Velocity.html">Core.Velocity</a></strong></h2></div>
          </div>
          <div class="w3-container w3-padding w3-white picturebox" style="word-break:break-word;"><p>
-<p><strong>Core</strong> - Models a velocity or speed, which can be expressed in various formats according the settings.</p>
+<p><strong>Core</strong> - Stores or reads speed and formats it according to the selected settings.</p>
 </p></div>
        </div>         
      </div>
@@ -6430,6 +6441,17 @@ Have a look at the class <a href="Core.Event.html##(EVENT)">Core.Event#EVENT</a>
         <div class="w3-card-2 w3-padding-small w3-margin-top">
 
     
+<a id="#(MANTIS).AWACS_Prefix" ><strong>MANTIS.AWACS_Prefix</strong></a>
+    
+
+
+</div>
+
+</div>   
+<div>   
+        <div class="w3-card-2 w3-padding-small w3-margin-top">
+
+    
 <a id="#(MANTIS).AcceptZonesNo" ><strong>MANTIS.AcceptZonesNo</strong></a>
     
 
@@ -6543,17 +6565,6 @@ Have a look at the class <a href="Core.Event.html##(EVENT)">Core.Event#EVENT</a>
 <a id="#(MANTIS).DetectAccousticCategories" ><strong>MANTIS.DetectAccousticCategories</strong></a>
     
 <p>We can hear these categories.</p>
-
-</div>
-
-</div>   
-<div>   
-        <div class="w3-card-2 w3-padding-small w3-margin-top">
-
-    
-<a id="#(MANTIS).DetectAccousticPlayersOnly" ><strong>MANTIS.DetectAccousticPlayersOnly</strong></a>
-    
-
 
 </div>
 
@@ -6853,20 +6864,6 @@ Have a look at the class <a href="Core.Event.html##(EVENT)">Core.Event#EVENT</a>
         <div class="w3-card-2 w3-padding-small w3-margin-top">
 
     #boolean
-<a id="#(MANTIS).NavalPerUnit" ><strong>MANTIS.NavalPerUnit</strong></a>
-    
-
-
-    
-<p> classify &amp; switch every ship unit individually (see SetNavalPerUnit)</p>
-
-</div>
-
-</div>   
-<div>   
-        <div class="w3-card-2 w3-padding-small w3-margin-top">
-
-    #boolean
 <a id="#(MANTIS).NavalROE" ><strong>MANTIS.NavalROE</strong></a>
     
 
@@ -6877,13 +6874,10 @@ Have a look at the class <a href="Core.Event.html##(EVENT)">Core.Event#EVENT</a>
 <div>   
         <div class="w3-card-2 w3-padding-small w3-margin-top">
 
-    #number
+    
 <a id="#(MANTIS).NavalRedHold" ><strong>MANTIS.NavalRedHold</strong></a>
     
 
-
-    
-<p> seconds; minimum time a ship stays active after its last trigger (contact, surface, hit, own missile) -- see SetNavalRedHold</p>
 
 </div>
 
@@ -7161,8 +7155,8 @@ Have a look at the class <a href="Core.Event.html##(EVENT)">Core.Event#EVENT</a>
 <div>   
         <div class="w3-card-2 w3-padding-small w3-margin-top">
 
-    
-<a id="#(MANTIS).SkateZones" ><strong>MANTIS.SkateZones</strong></a>
+    #number
+<a id="#(MANTIS).SkateNumber" ><strong>MANTIS.SkateNumber</strong></a>
     
 
 
@@ -7352,37 +7346,9 @@ Have a look at the class <a href="Core.Event.html##(EVENT)">Core.Event#EVENT</a>
         <div class="w3-card-2 w3-padding-small w3-margin-top">
 
     #table
-<a id="#(MANTIS)._navalAlertUntil" ><strong>MANTIS._navalAlertUntil</strong></a>
-    
-
-
-    
-<p> [unit or group name] = mission time until which a hold (missile alert, own shot, hit, dwell) keeps the ship active</p>
-
-</div>
-
-</div>   
-<div>   
-        <div class="w3-card-2 w3-padding-small w3-margin-top">
-
-    
-<a id="#(MANTIS)._navalMissileSched" ><strong>MANTIS._navalMissileSched</strong></a>
-    
-
-
-</div>
-
-</div>   
-<div>   
-        <div class="w3-card-2 w3-padding-small w3-margin-top">
-
-    #table
 <a id="#(MANTIS)._navalMissiles" ><strong>MANTIS._navalMissiles</strong></a>
     
 
-
-    
-<p> inbound missiles currently being tracked</p>
 
 </div>
 
@@ -7394,9 +7360,6 @@ Have a look at the class <a href="Core.Event.html##(EVENT)">Core.Event#EVENT</a>
 <a id="#(MANTIS)._navalOwnShots" ><strong>MANTIS._navalOwnShots</strong></a>
     
 
-
-    
-<p> missiles in flight fired BY managed ships (held RED until they are gone)</p>
 
 </div>
 
@@ -7693,61 +7656,6 @@ Have a look at the class <a href="Core.Event.html##(EVENT)">Core.Event#EVENT</a>
 <div>   
         <div class="w3-card-2 w3-padding-small w3-margin-top">
 
-    #number
-<a id="#(MANTIS).maxclassic" ><strong>MANTIS.maxclassic</strong></a>
-    
-
-
-</div>
-
-</div>   
-<div>   
-        <div class="w3-card-2 w3-padding-small w3-margin-top">
-
-    #number
-<a id="#(MANTIS).maxlongrange" ><strong>MANTIS.maxlongrange</strong></a>
-    
-
-
-</div>
-
-</div>   
-<div>   
-        <div class="w3-card-2 w3-padding-small w3-margin-top">
-
-    #number
-<a id="#(MANTIS).maxmidrange" ><strong>MANTIS.maxmidrange</strong></a>
-    
-
-
-</div>
-
-</div>   
-<div>   
-        <div class="w3-card-2 w3-padding-small w3-margin-top">
-
-    #number
-<a id="#(MANTIS).maxpointdefrange" ><strong>MANTIS.maxpointdefrange</strong></a>
-    
-
-
-</div>
-
-</div>   
-<div>   
-        <div class="w3-card-2 w3-padding-small w3-margin-top">
-
-    #number
-<a id="#(MANTIS).maxshortrange" ><strong>MANTIS.maxshortrange</strong></a>
-    
-
-
-</div>
-
-</div>   
-<div>   
-        <div class="w3-card-2 w3-padding-small w3-margin-top">
-
     
 <a id="#(MANTIS).mysead" ><strong>MANTIS.mysead</strong></a>
     
@@ -7810,6 +7718,9 @@ Have a look at the class <a href="Core.Event.html##(EVENT)">Core.Event#EVENT</a>
 <a id="#(MANTIS).state2flag" ><strong>MANTIS.state2flag</strong></a>
     
 
+
+    
+<p> switch alarm state RED</p>
 
 </div>
 
@@ -15703,6 +15614,17 @@ set, and drift can be detected via GetAlarmstate().</p>
         <div class="w3-card-2 w3-padding-small w3-margin-top">
 
     
+<a id="#(MANTIS).AWACS_Prefix" ><strong>MANTIS.AWACS_Prefix</strong></a>
+    
+
+
+</div>
+
+</div>   
+<div>   
+        <div class="w3-card-2 w3-padding-small w3-margin-top">
+
+    
 <a id="#(MANTIS).AcceptZonesNo" ><strong>MANTIS.AcceptZonesNo</strong></a>
     
 
@@ -15816,17 +15738,6 @@ set, and drift can be detected via GetAlarmstate().</p>
 <a id="#(MANTIS).DetectAccousticCategories" ><strong>MANTIS.DetectAccousticCategories</strong></a>
     
 <p>We can hear these categories.</p>
-
-</div>
-
-</div>   
-<div>   
-        <div class="w3-card-2 w3-padding-small w3-margin-top">
-
-    
-<a id="#(MANTIS).DetectAccousticPlayersOnly" ><strong>MANTIS.DetectAccousticPlayersOnly</strong></a>
-    
-
 
 </div>
 
@@ -16126,20 +16037,6 @@ set, and drift can be detected via GetAlarmstate().</p>
         <div class="w3-card-2 w3-padding-small w3-margin-top">
 
     #boolean
-<a id="#(MANTIS).NavalPerUnit" ><strong>MANTIS.NavalPerUnit</strong></a>
-    
-
-
-    
-<p> classify &amp; switch every ship unit individually (see SetNavalPerUnit)</p>
-
-</div>
-
-</div>   
-<div>   
-        <div class="w3-card-2 w3-padding-small w3-margin-top">
-
-    #boolean
 <a id="#(MANTIS).NavalROE" ><strong>MANTIS.NavalROE</strong></a>
     
 
@@ -16150,13 +16047,10 @@ set, and drift can be detected via GetAlarmstate().</p>
 <div>   
         <div class="w3-card-2 w3-padding-small w3-margin-top">
 
-    #number
+    
 <a id="#(MANTIS).NavalRedHold" ><strong>MANTIS.NavalRedHold</strong></a>
     
 
-
-    
-<p> seconds; minimum time a ship stays active after its last trigger (contact, surface, hit, own missile) -- see SetNavalRedHold</p>
 
 </div>
 
@@ -16434,8 +16328,8 @@ set, and drift can be detected via GetAlarmstate().</p>
 <div>   
         <div class="w3-card-2 w3-padding-small w3-margin-top">
 
-    
-<a id="#(MANTIS).SkateZones" ><strong>MANTIS.SkateZones</strong></a>
+    #number
+<a id="#(MANTIS).SkateNumber" ><strong>MANTIS.SkateNumber</strong></a>
     
 
 
@@ -16625,37 +16519,9 @@ set, and drift can be detected via GetAlarmstate().</p>
         <div class="w3-card-2 w3-padding-small w3-margin-top">
 
     #table
-<a id="#(MANTIS)._navalAlertUntil" ><strong>MANTIS._navalAlertUntil</strong></a>
-    
-
-
-    
-<p> [unit or group name] = mission time until which a hold (missile alert, own shot, hit, dwell) keeps the ship active</p>
-
-</div>
-
-</div>   
-<div>   
-        <div class="w3-card-2 w3-padding-small w3-margin-top">
-
-    
-<a id="#(MANTIS)._navalMissileSched" ><strong>MANTIS._navalMissileSched</strong></a>
-    
-
-
-</div>
-
-</div>   
-<div>   
-        <div class="w3-card-2 w3-padding-small w3-margin-top">
-
-    #table
 <a id="#(MANTIS)._navalMissiles" ><strong>MANTIS._navalMissiles</strong></a>
     
 
-
-    
-<p> inbound missiles currently being tracked</p>
 
 </div>
 
@@ -16667,9 +16533,6 @@ set, and drift can be detected via GetAlarmstate().</p>
 <a id="#(MANTIS)._navalOwnShots" ><strong>MANTIS._navalOwnShots</strong></a>
     
 
-
-    
-<p> missiles in flight fired BY managed ships (held RED until they are gone)</p>
 
 </div>
 
@@ -16966,61 +16829,6 @@ set, and drift can be detected via GetAlarmstate().</p>
 <div>   
         <div class="w3-card-2 w3-padding-small w3-margin-top">
 
-    #number
-<a id="#(MANTIS).maxclassic" ><strong>MANTIS.maxclassic</strong></a>
-    
-
-
-</div>
-
-</div>   
-<div>   
-        <div class="w3-card-2 w3-padding-small w3-margin-top">
-
-    #number
-<a id="#(MANTIS).maxlongrange" ><strong>MANTIS.maxlongrange</strong></a>
-    
-
-
-</div>
-
-</div>   
-<div>   
-        <div class="w3-card-2 w3-padding-small w3-margin-top">
-
-    #number
-<a id="#(MANTIS).maxmidrange" ><strong>MANTIS.maxmidrange</strong></a>
-    
-
-
-</div>
-
-</div>   
-<div>   
-        <div class="w3-card-2 w3-padding-small w3-margin-top">
-
-    #number
-<a id="#(MANTIS).maxpointdefrange" ><strong>MANTIS.maxpointdefrange</strong></a>
-    
-
-
-</div>
-
-</div>   
-<div>   
-        <div class="w3-card-2 w3-padding-small w3-margin-top">
-
-    #number
-<a id="#(MANTIS).maxshortrange" ><strong>MANTIS.maxshortrange</strong></a>
-    
-
-
-</div>
-
-</div>   
-<div>   
-        <div class="w3-card-2 w3-padding-small w3-margin-top">
-
     
 <a id="#(MANTIS).mysead" ><strong>MANTIS.mysead</strong></a>
     
@@ -17083,6 +16891,9 @@ set, and drift can be detected via GetAlarmstate().</p>
 <a id="#(MANTIS).state2flag" ><strong>MANTIS.state2flag</strong></a>
     
 
+
+    
+<p> switch alarm state RED</p>
 
 </div>
 

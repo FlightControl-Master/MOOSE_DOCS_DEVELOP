@@ -101,6 +101,17 @@
      <div class="w3-col s12 m6 l4">
        <div class="w3-card-4 w3-white w3-margin-16">
          <div class="w3-display-container w3-text-white w3-text-shadow">
+           <img src= "../Images/Core_Event.JPG" alt="Image">
+           <div class="w3-display-bottommiddle" style="word-break:break-word;"><h2><strong><a href="Core.Event.html">Core.Event</a></strong></h2></div>
+         </div>
+         <div class="w3-container w3-padding w3-white picturebox" style="word-break:break-word;"><p>
+<p><strong>Core</strong> - Models DCS event dispatching using a publish-subscribe model.</p>
+</p></div>
+       </div>         
+     </div>
+     <div class="w3-col s12 m6 l4">
+       <div class="w3-card-4 w3-white w3-margin-16">
+         <div class="w3-display-container w3-text-white w3-text-shadow">
            <img src= "../Images/Core_Finite_State_Machine.JPG" alt="Image">
            <div class="w3-display-bottommiddle" style="word-break:break-word;"><h2><strong><a href="Core.Fsm.html">Core.Fsm</a></strong></h2></div>
          </div>
@@ -261,7 +272,7 @@
            <div class="w3-display-bottommiddle" style="word-break:break-word;"><h2><strong><a href="Core.Spot.html">Core.Spot</a></strong></h2></div>
          </div>
          <div class="w3-container w3-padding w3-white picturebox" style="word-break:break-word;"><p>
-<p><strong>Core</strong> - Management of spotting logistics, that can be activated and deactivated upon command.</p>
+<p><strong>Core</strong> - Laser and infrared marking of units and coordinates, which can be switched on and off on command.</p>
 </p></div>
        </div>         
      </div>
@@ -316,7 +327,7 @@
            <div class="w3-display-bottommiddle" style="word-break:break-word;"><h2><strong><a href="Core.Velocity.html">Core.Velocity</a></strong></h2></div>
          </div>
          <div class="w3-container w3-padding w3-white picturebox" style="word-break:break-word;"><p>
-<p><strong>Core</strong> - Models a velocity or speed, which can be expressed in various formats according the settings.</p>
+<p><strong>Core</strong> - Stores or reads speed and formats it according to the selected settings.</p>
 </p></div>
        </div>         
      </div>
@@ -1517,17 +1528,20 @@ The total amount of player contributions can be queried using <a href="##(GOAL).
 
 <h1>4. Goal achievement.</h1>
 
-<p>Once the goal is achieved, the mission designer will need to trigger the goal achievement using the <strong>Achieved</strong> event.
-The underlying 2 examples will achieve the goals for the <code>Goal</code> object:</p>
+<p>Trigger the <strong>Achieved</strong> event when the goal's objective has been met. Use either form below.</p>
 
-<pre><code>  Goal:Achieved() -- Achieve the goal immediately.
-  Goal:__Achieved( 30 ) -- Achieve the goal within 30 seconds.
+<pre><code>  Goal:Achieved() -- Trigger the event immediately.
+  Goal:__Achieved( 30 ) -- Schedule the event for 30 seconds later.
 </code></pre>
+
+<p>An accepted <strong>Achieved</strong> event runs the completion callbacks even if the goal is already in the <strong>Achieved</strong> state.
+For example, <a href="Functional.ZoneCaptureCoalition.html##(ZONE_CAPTURE_COALITION)">Functional.ZoneCaptureCoalition#ZONE_CAPTURE_COALITION</a> triggers it on every capture of the same zone.
+Player contributions are not reset by the <strong>Achieved</strong> event. They add up over all achievements and coalitions.</p>
 
 <h1>5. Check goal achievement.</h1>
 
-<p>The method <a href="##(GOAL).IsAchieved">GOAL.IsAchieved</a>() will return true if the goal is achieved (the trigger <strong>Achieved</strong> was executed).
-You can use this method to check asynchronously if a goal has been achieved, for example using a scheduler.</p>
+<p><a href="##(GOAL).IsAchieved">GOAL.IsAchieved</a>() reports whether the goal is currently in the <strong>Achieved</strong> state.
+If a callback rejects the first <strong>Achieved</strong> event, the goal stays <strong>Pending</strong>.</p>
 
 
 </div>
@@ -1559,7 +1573,7 @@ You can use this method to check asynchronously if a goal has been achieved, for
           <tr class="w3-border">
             <td class="name w3-half w3-container" style="word-wrap: break-word"><p><a href="##(GOAL).GetPlayerContribution">GOAL:GetPlayerContribution(PlayerName)</a></p></td>
             <td class="summary w3-half w3-container" style="word-wrap: break-word">
-
+<p>Get the number of contributions of a player.</p>
 </td>
           </tr>
           <tr class="w3-border">
@@ -1577,7 +1591,7 @@ You can use this method to check asynchronously if a goal has been achieved, for
           <tr class="w3-border">
             <td class="name w3-half w3-container" style="word-wrap: break-word"><p><a href="##(GOAL).IsAchieved">GOAL:IsAchieved()</a></p></td>
             <td class="summary w3-half w3-container" style="word-wrap: break-word">
-<p>Validates if the goal is achieved.</p>
+<p>Checks the current goal state.</p>
 </td>
           </tr>
           <tr class="w3-border">
@@ -1595,7 +1609,7 @@ You can use this method to check asynchronously if a goal has been achieved, for
           <tr class="w3-border">
             <td class="name w3-half w3-container" style="word-wrap: break-word"><p><a href="##(GOAL).OnBeforeAchieved">GOAL:OnBeforeAchieved(From, Event, To)</a></p></td>
             <td class="summary w3-half w3-container" style="word-wrap: break-word">
-<p>Achieved Handler OnBefore for GOAL</p>
+<p>Runs before the Achieved transition.</p>
 </td>
           </tr>
           <tr class="w3-border">
@@ -1625,7 +1639,7 @@ You can use this method to check asynchronously if a goal has been achieved, for
           <tr class="w3-border">
             <td class="name w3-half w3-container" style="word-wrap: break-word"><p><a href="##(GOAL).__Achieved">GOAL:__Achieved(Delay)</a></p></td>
             <td class="summary w3-half w3-container" style="word-wrap: break-word">
-<p>Achieved Asynchronous Trigger for GOAL</p>
+<p>Schedules the Achieved event for a later time.</p>
 </td>
           </tr>
         </table>
@@ -1687,6 +1701,9 @@ You can use this method to check asynchronously if a goal has been achieved, for
     
 <p>Add a new contribution by a player.</p>
 
+    
+<p>A missing player name is logged and not counted.</p>
+
 <div id= "#Functions##AddPlayerContribution" class="w3-show w3-white">
   <div class="w3-container w3-white" id="functiontype">
    <h2><strong>Defined in:</strong></h2>
@@ -1718,11 +1735,7 @@ You can use this method to check asynchronously if a goal has been achieved, for
 <h2><a id="#(GOAL).GetPlayerContribution" ><strong>GOAL:GetPlayerContribution(PlayerName)</strong></a></h2>
 </div>
     
-
-
-    
-<p> @param #GOAL self
- @param #number Player contribution.</p>
+<p>Get the number of contributions of a player.</p>
 
 <div id= "#Functions##GetPlayerContribution" class="w3-show w3-white">
   <div class="w3-container w3-white" id="functiontype">
@@ -1734,13 +1747,27 @@ You can use this method to check asynchronously if a goal has been achieved, for
         <div class="w3-row w3-margin-left w3-border-bottom w3-border-l2">
           <div class="w3-half">
             <p>
+                #string
             <strong><strong>PlayerName</strong></strong>
             </p>
           </div>
           <div class="w3-half">
-              <p></p>
+              
+<p>The name of the player.</p>
+
           </div>
         </div>
+    <h2><strong>Return value:</strong></h2>
+    <div class="w3-row w3-border-bottom w3-margin-left">
+      <div class="w3-half">
+        <p>#number:</p>
+      </div>
+      <div class="w3-half">
+        
+<p>The number of contributions of the player. 0 is returned if the player did not contribute (yet).</p>
+
+      </div>
+    </div>
 </div>
 
 </div>
@@ -1755,7 +1782,7 @@ You can use this method to check asynchronously if a goal has been achieved, for
 <p>Get the players who contributed to achieve the goal.</p>
 
     
-<p>The result is a list of players, sorted by the name of the players.</p>
+<p>The result is a copy. Changing it does not change the contributions of the goal.</p>
 
 <div id= "#Functions##GetPlayerContributions" class="w3-show w3-white">
   <div class="w3-container w3-white" id="functiontype">
@@ -1766,10 +1793,11 @@ You can use this method to check asynchronously if a goal has been achieved, for
     <h2><strong>Return value:</strong></h2>
     <div class="w3-row w3-border-bottom w3-margin-left">
       <div class="w3-half">
+        <p>#table:</p>
       </div>
       <div class="w3-half">
         
-<h1>list The list of players, indexed by the player name.</h1>
+<p>Unsorted table of the number of contributions, indexed by the player name. The table is empty if there were no contributions (yet).</p>
 
       </div>
     </div>
@@ -1817,7 +1845,7 @@ You can use this method to check asynchronously if a goal has been achieved, for
 <h2><a id="#(GOAL).IsAchieved" ><strong>GOAL:IsAchieved()</strong></a></h2>
 </div>
     
-<p>Validates if the goal is achieved.</p>
+<p>Checks the current goal state.</p>
 
 <div id= "#Functions##IsAchieved" class="w3-show w3-white">
   <div class="w3-container w3-white" id="functiontype">
@@ -1832,7 +1860,7 @@ You can use this method to check asynchronously if a goal has been achieved, for
       </div>
       <div class="w3-half">
         
-<p>true if the goal is achieved.</p>
+<p>True if the current state is Achieved, otherwise false.</p>
 
       </div>
     </div>
@@ -1930,7 +1958,7 @@ You can use this method to check asynchronously if a goal has been achieved, for
 <h2><a id="#(GOAL).OnBeforeAchieved" ><strong>GOAL:OnBeforeAchieved(From, Event, To)</strong></a></h2>
 </div>
     
-<p>Achieved Handler OnBefore for GOAL</p>
+<p>Runs before the Achieved transition.</p>
 
 <div id= "#Functions##OnBeforeAchieved" class="w3-show w3-white">
   <div class="w3-container w3-white" id="functiontype">
@@ -1979,7 +2007,7 @@ You can use this method to check asynchronously if a goal has been achieved, for
       </div>
       <div class="w3-half">
         
-
+<p>Return false to cancel the transition.</p>
 
       </div>
     </div>
@@ -2111,7 +2139,7 @@ You can use this method to check asynchronously if a goal has been achieved, for
 <h2><a id="#(GOAL).__Achieved" ><strong>GOAL:__Achieved(Delay)</strong></a></h2>
 </div>
     
-<p>Achieved Asynchronous Trigger for GOAL</p>
+<p>Schedules the Achieved event for a later time.</p>
 
 <div id= "#Functions##__Achieved" class="w3-show w3-white">
   <div class="w3-container w3-white" id="functiontype">
@@ -2128,7 +2156,9 @@ You can use this method to check asynchronously if a goal has been achieved, for
             </p>
           </div>
           <div class="w3-half">
-              <p></p>
+              
+<p>Delay in seconds, following the asynchronous event conventions of <a href="Core.Fsm.html##(FSM)">Core.Fsm#FSM</a>.</p>
+
           </div>
         </div>
 </div>

@@ -101,6 +101,17 @@
      <div class="w3-col s12 m6 l4">
        <div class="w3-card-4 w3-white w3-margin-16">
          <div class="w3-display-container w3-text-white w3-text-shadow">
+           <img src= "../Images/Core_Event.JPG" alt="Image">
+           <div class="w3-display-bottommiddle" style="word-break:break-word;"><h2><strong><a href="Core.Event.html">Core.Event</a></strong></h2></div>
+         </div>
+         <div class="w3-container w3-padding w3-white picturebox" style="word-break:break-word;"><p>
+<p><strong>Core</strong> - Models DCS event dispatching using a publish-subscribe model.</p>
+</p></div>
+       </div>         
+     </div>
+     <div class="w3-col s12 m6 l4">
+       <div class="w3-card-4 w3-white w3-margin-16">
+         <div class="w3-display-container w3-text-white w3-text-shadow">
            <img src= "../Images/Core_Finite_State_Machine.JPG" alt="Image">
            <div class="w3-display-bottommiddle" style="word-break:break-word;"><h2><strong><a href="Core.Fsm.html">Core.Fsm</a></strong></h2></div>
          </div>
@@ -261,7 +272,7 @@
            <div class="w3-display-bottommiddle" style="word-break:break-word;"><h2><strong><a href="Core.Spot.html">Core.Spot</a></strong></h2></div>
          </div>
          <div class="w3-container w3-padding w3-white picturebox" style="word-break:break-word;"><p>
-<p><strong>Core</strong> - Management of spotting logistics, that can be activated and deactivated upon command.</p>
+<p><strong>Core</strong> - Laser and infrared marking of units and coordinates, which can be switched on and off on command.</p>
 </p></div>
        </div>         
      </div>
@@ -316,7 +327,7 @@
            <div class="w3-display-bottommiddle" style="word-break:break-word;"><h2><strong><a href="Core.Velocity.html">Core.Velocity</a></strong></h2></div>
          </div>
          <div class="w3-container w3-padding w3-white picturebox" style="word-break:break-word;"><p>
-<p><strong>Core</strong> - Models a velocity or speed, which can be expressed in various formats according the settings.</p>
+<p><strong>Core</strong> - Stores or reads speed and formats it according to the selected settings.</p>
 </p></div>
        </div>         
      </div>
@@ -2585,12 +2596,6 @@ Dropped troop noMessage and forcedesc parameters aren't saved.</p>
 </td>
           </tr>
           <tr class="w3-border">
-            <td class="name w3-half w3-container" style="word-wrap: break-word"><p><a href="##(CSAR).index">CSAR.index</a></p></td>
-            <td class="summary w3-half w3-container" style="word-wrap: break-word">
-
-</td>
-          </tr>
-          <tr class="w3-border">
             <td class="name w3-half w3-container" style="word-wrap: break-word"><p><a href="##(CSAR).invisiblecrew">CSAR.invisiblecrew</a></p></td>
             <td class="summary w3-half w3-container" style="word-wrap: break-word">
 
@@ -2814,12 +2819,6 @@ Dropped troop noMessage and forcedesc parameters aren't saved.</p>
           </tr>
           <tr class="w3-border">
             <td class="name w3-half w3-container" style="word-wrap: break-word"><p><a href="##(CSAR).smokecolor">CSAR.smokecolor</a></p></td>
-            <td class="summary w3-half w3-container" style="word-wrap: break-word">
-
-</td>
-          </tr>
-          <tr class="w3-border">
-            <td class="name w3-half w3-container" style="word-wrap: break-word"><p><a href="##(CSAR).speed">CSAR.speed</a></p></td>
             <td class="summary w3-half w3-container" style="word-wrap: break-word">
 
 </td>
@@ -4183,7 +4182,7 @@ Have a look at the class <a href="Core.Event.html##(EVENT)">Core.Event#EVENT</a>
 <div>   
         <div class="w3-card-2 w3-padding-small w3-margin-top">
 
-    
+    #table
 <a id="#(CSAR).FreeVHFFrequencies" ><strong>CSAR.FreeVHFFrequencies</strong></a>
     
 
@@ -4584,7 +4583,7 @@ Have a look at the class <a href="Core.Event.html##(EVENT)">Core.Event#EVENT</a>
 <div>   
         <div class="w3-card-2 w3-padding-small w3-margin-top">
 
-    
+    <a href="Core.Point.html##(COORDINATE)">Core.Point#COORDINATE</a>
 <a id="#(CSAR).coordinate" ><strong>CSAR.coordinate</strong></a>
     
 
@@ -4673,10 +4672,13 @@ Have a look at the class <a href="Core.Event.html##(EVENT)">Core.Event#EVENT</a>
 <div>   
         <div class="w3-card-2 w3-padding-small w3-margin-top">
 
-    
+    #table
 <a id="#(CSAR).csarUnits" ><strong>CSAR.csarUnits</strong></a>
     
 
+
+    
+<p> table of CSAR unit names</p>
 
 </div>
 
@@ -4698,8 +4700,22 @@ Have a look at the class <a href="Core.Event.html##(EVENT)">Core.Event#EVENT</a>
 <div>   
         <div class="w3-card-2 w3-padding-small w3-margin-top">
 
-    
+    #table
 <a id="#(CSAR).downedPilots" ><strong>CSAR.downedPilots</strong></a>
+    
+
+
+    
+<p> Replacement woundedGroups</p>
+
+</div>
+
+</div>   
+<div>   
+        <div class="w3-card-2 w3-padding-small w3-margin-top">
+
+    #number
+<a id="#(CSAR).downedpilotcounter" ><strong>CSAR.downedpilotcounter</strong></a>
     
 
 
@@ -4836,17 +4852,6 @@ Have a look at the class <a href="Core.Event.html##(EVENT)">Core.Event#EVENT</a>
 
     
 <p> contain a table for each SAR with all units he has with the original names</p>
-
-</div>
-
-</div>   
-<div>   
-        <div class="w3-card-2 w3-padding-small w3-margin-top">
-
-    
-<a id="#(CSAR).index" ><strong>CSAR.index</strong></a>
-    
-
 
 </div>
 
@@ -5069,6 +5074,20 @@ Have a look at the class <a href="Core.Event.html##(EVENT)">Core.Event#EVENT</a>
         <div class="w3-card-2 w3-padding-small w3-margin-top">
 
     #number
+<a id="#(CSAR).rescuedpilots" ><strong>CSAR.rescuedpilots</strong></a>
+    
+
+
+    
+<p> counter for saved pilots</p>
+
+</div>
+
+</div>   
+<div>   
+        <div class="w3-card-2 w3-padding-small w3-margin-top">
+
+    #number
 <a id="#(CSAR).rescuehoverdistance" ><strong>CSAR.rescuehoverdistance</strong></a>
     
 
@@ -5086,6 +5105,20 @@ Have a look at the class <a href="Core.Event.html##(EVENT)">Core.Event#EVENT</a>
 
     
 <p> added 0.1.11r1</p>
+
+</div>
+
+</div>   
+<div>   
+        <div class="w3-card-2 w3-padding-small w3-margin-top">
+
+    #number
+<a id="#(CSAR).rescues" ><strong>CSAR.rescues</strong></a>
+    
+
+
+    
+<p> counter for successful rescue landings at FARP/AFB/MASH</p>
 
 </div>
 
@@ -5125,17 +5158,6 @@ Have a look at the class <a href="Core.Event.html##(EVENT)">Core.Event#EVENT</a>
 
     
 <p> Color of smokemarker for blue side, 0 is green, 1 is red, 2 is white, 3 is orange and 4 is blue</p>
-
-</div>
-
-</div>   
-<div>   
-        <div class="w3-card-2 w3-padding-small w3-margin-top">
-
-    
-<a id="#(CSAR).speed" ><strong>CSAR.speed</strong></a>
-    
-
 
 </div>
 
@@ -10635,7 +10657,7 @@ callsigns from playername or group name.</p>
 <div>   
         <div class="w3-card-2 w3-padding-small w3-margin-top">
 
-    
+    #table
 <a id="#(CSAR).FreeVHFFrequencies" ><strong>CSAR.FreeVHFFrequencies</strong></a>
     
 
@@ -11036,7 +11058,7 @@ callsigns from playername or group name.</p>
 <div>   
         <div class="w3-card-2 w3-padding-small w3-margin-top">
 
-    
+    <a href="Core.Point.html##(COORDINATE)">Core.Point#COORDINATE</a>
 <a id="#(CSAR).coordinate" ><strong>CSAR.coordinate</strong></a>
     
 
@@ -11125,10 +11147,13 @@ callsigns from playername or group name.</p>
 <div>   
         <div class="w3-card-2 w3-padding-small w3-margin-top">
 
-    
+    #table
 <a id="#(CSAR).csarUnits" ><strong>CSAR.csarUnits</strong></a>
     
 
+
+    
+<p> table of CSAR unit names</p>
 
 </div>
 
@@ -11150,8 +11175,22 @@ callsigns from playername or group name.</p>
 <div>   
         <div class="w3-card-2 w3-padding-small w3-margin-top">
 
-    
+    #table
 <a id="#(CSAR).downedPilots" ><strong>CSAR.downedPilots</strong></a>
+    
+
+
+    
+<p> Replacement woundedGroups</p>
+
+</div>
+
+</div>   
+<div>   
+        <div class="w3-card-2 w3-padding-small w3-margin-top">
+
+    #number
+<a id="#(CSAR).downedpilotcounter" ><strong>CSAR.downedpilotcounter</strong></a>
     
 
 
@@ -11288,17 +11327,6 @@ callsigns from playername or group name.</p>
 
     
 <p> contain a table for each SAR with all units he has with the original names</p>
-
-</div>
-
-</div>   
-<div>   
-        <div class="w3-card-2 w3-padding-small w3-margin-top">
-
-    
-<a id="#(CSAR).index" ><strong>CSAR.index</strong></a>
-    
-
 
 </div>
 
@@ -11521,6 +11549,20 @@ callsigns from playername or group name.</p>
         <div class="w3-card-2 w3-padding-small w3-margin-top">
 
     #number
+<a id="#(CSAR).rescuedpilots" ><strong>CSAR.rescuedpilots</strong></a>
+    
+
+
+    
+<p> counter for saved pilots</p>
+
+</div>
+
+</div>   
+<div>   
+        <div class="w3-card-2 w3-padding-small w3-margin-top">
+
+    #number
 <a id="#(CSAR).rescuehoverdistance" ><strong>CSAR.rescuehoverdistance</strong></a>
     
 
@@ -11538,6 +11580,20 @@ callsigns from playername or group name.</p>
 
     
 <p> added 0.1.11r1</p>
+
+</div>
+
+</div>   
+<div>   
+        <div class="w3-card-2 w3-padding-small w3-margin-top">
+
+    #number
+<a id="#(CSAR).rescues" ><strong>CSAR.rescues</strong></a>
+    
+
+
+    
+<p> counter for successful rescue landings at FARP/AFB/MASH</p>
 
 </div>
 
@@ -11577,17 +11633,6 @@ callsigns from playername or group name.</p>
 
     
 <p> Color of smokemarker for blue side, 0 is green, 1 is red, 2 is white, 3 is orange and 4 is blue</p>
-
-</div>
-
-</div>   
-<div>   
-        <div class="w3-card-2 w3-padding-small w3-margin-top">
-
-    
-<a id="#(CSAR).speed" ><strong>CSAR.speed</strong></a>
-    
-
 
 </div>
 
@@ -13294,7 +13339,7 @@ callsigns from playername or group name.</p>
 <div>   
         <div class="w3-card-2 w3-padding-small w3-margin-top">
 
-    
+    #table
 <a id="#(CSAR).FreeVHFFrequencies" ><strong>CSAR.FreeVHFFrequencies</strong></a>
     
 
@@ -13695,7 +13740,7 @@ callsigns from playername or group name.</p>
 <div>   
         <div class="w3-card-2 w3-padding-small w3-margin-top">
 
-    
+    <a href="Core.Point.html##(COORDINATE)">Core.Point#COORDINATE</a>
 <a id="#(CSAR).coordinate" ><strong>CSAR.coordinate</strong></a>
     
 
@@ -13784,10 +13829,13 @@ callsigns from playername or group name.</p>
 <div>   
         <div class="w3-card-2 w3-padding-small w3-margin-top">
 
-    
+    #table
 <a id="#(CSAR).csarUnits" ><strong>CSAR.csarUnits</strong></a>
     
 
+
+    
+<p> table of CSAR unit names</p>
 
 </div>
 
@@ -13809,8 +13857,22 @@ callsigns from playername or group name.</p>
 <div>   
         <div class="w3-card-2 w3-padding-small w3-margin-top">
 
-    
+    #table
 <a id="#(CSAR).downedPilots" ><strong>CSAR.downedPilots</strong></a>
+    
+
+
+    
+<p> Replacement woundedGroups</p>
+
+</div>
+
+</div>   
+<div>   
+        <div class="w3-card-2 w3-padding-small w3-margin-top">
+
+    #number
+<a id="#(CSAR).downedpilotcounter" ><strong>CSAR.downedpilotcounter</strong></a>
     
 
 
@@ -13947,17 +14009,6 @@ callsigns from playername or group name.</p>
 
     
 <p> contain a table for each SAR with all units he has with the original names</p>
-
-</div>
-
-</div>   
-<div>   
-        <div class="w3-card-2 w3-padding-small w3-margin-top">
-
-    
-<a id="#(CSAR).index" ><strong>CSAR.index</strong></a>
-    
-
 
 </div>
 
@@ -14180,6 +14231,20 @@ callsigns from playername or group name.</p>
         <div class="w3-card-2 w3-padding-small w3-margin-top">
 
     #number
+<a id="#(CSAR).rescuedpilots" ><strong>CSAR.rescuedpilots</strong></a>
+    
+
+
+    
+<p> counter for saved pilots</p>
+
+</div>
+
+</div>   
+<div>   
+        <div class="w3-card-2 w3-padding-small w3-margin-top">
+
+    #number
 <a id="#(CSAR).rescuehoverdistance" ><strong>CSAR.rescuehoverdistance</strong></a>
     
 
@@ -14197,6 +14262,20 @@ callsigns from playername or group name.</p>
 
     
 <p> added 0.1.11r1</p>
+
+</div>
+
+</div>   
+<div>   
+        <div class="w3-card-2 w3-padding-small w3-margin-top">
+
+    #number
+<a id="#(CSAR).rescues" ><strong>CSAR.rescues</strong></a>
+    
+
+
+    
+<p> counter for successful rescue landings at FARP/AFB/MASH</p>
 
 </div>
 
@@ -14236,17 +14315,6 @@ callsigns from playername or group name.</p>
 
     
 <p> Color of smokemarker for blue side, 0 is green, 1 is red, 2 is white, 3 is orange and 4 is blue</p>
-
-</div>
-
-</div>   
-<div>   
-        <div class="w3-card-2 w3-padding-small w3-margin-top">
-
-    
-<a id="#(CSAR).speed" ><strong>CSAR.speed</strong></a>
-    
-
 
 </div>
 
