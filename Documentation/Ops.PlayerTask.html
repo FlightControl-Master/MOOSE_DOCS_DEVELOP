@@ -3361,9 +3361,9 @@ Have a look at the class <a href="Core.Event.html##(EVENT)">Core.Event#EVENT</a>
 </td>
           </tr>
           <tr class="w3-border">
-            <td class="name w3-half w3-container" style="word-wrap: break-word"><p><a href="##(PLAYERTASK).ScheduleStop">PLAYERTASK:ScheduleStop(SchedulerID)</a></p></td>
+            <td class="name w3-half w3-container" style="word-wrap: break-word"><p><a href="##(PLAYERTASK).ScheduleStop">PLAYERTASK:ScheduleStop(SchedulerID, Remove)</a></p></td>
             <td class="summary w3-half w3-container" style="word-wrap: break-word">
-<p>Stops the Schedule.</p>
+<p>Stops a schedule of the object, or all schedules of the object.</p>
 </td>
           </tr>
           <tr class="w3-border">
@@ -5671,9 +5671,9 @@ Have a look at the class <a href="Core.Event.html##(EVENT)">Core.Event#EVENT</a>
 </td>
           </tr>
           <tr class="w3-border">
-            <td class="name w3-half w3-container" style="word-wrap: break-word"><p><a href="##(PLAYERTASKCONTROLLER).ScheduleStop">PLAYERTASKCONTROLLER:ScheduleStop(SchedulerID)</a></p></td>
+            <td class="name w3-half w3-container" style="word-wrap: break-word"><p><a href="##(PLAYERTASKCONTROLLER).ScheduleStop">PLAYERTASKCONTROLLER:ScheduleStop(SchedulerID, Remove)</a></p></td>
             <td class="summary w3-half w3-container" style="word-wrap: break-word">
-<p>Stops the Schedule.</p>
+<p>Stops a schedule of the object, or all schedules of the object.</p>
 </td>
           </tr>
           <tr class="w3-border">
@@ -6119,6 +6119,17 @@ Have a look at the class <a href="Core.Event.html##(EVENT)">Core.Event#EVENT</a>
 
     #number
 <a id="#(PLAYERTASK).SmokeColor" ><strong>PLAYERTASK.SmokeColor</strong></a>
+    
+
+
+</div>
+
+</div>   
+<div>   
+        <div class="w3-card-2 w3-padding-small w3-margin-top">
+
+    
+<a id="#(PLAYERTASK).StartTime" ><strong>PLAYERTASK.StartTime</strong></a>
     
 
 
@@ -9987,6 +9998,17 @@ playerTaskManager:AddPlayerTaskToQueue(mytask)</code></pre>
 <div>   
         <div class="w3-card-2 w3-padding-small w3-margin-top">
 
+    
+<a id="#(PLAYERTASK).StartTime" ><strong>PLAYERTASK.StartTime</strong></a>
+    
+
+
+</div>
+
+</div>   
+<div>   
+        <div class="w3-card-2 w3-padding-small w3-margin-top">
+
     <a href="Ops.Target.html##(TARGET)">Ops.Target#TARGET</a>
 <a id="#(PLAYERTASK).Target" ><strong>PLAYERTASK.Target</strong></a>
     
@@ -11797,6 +11819,17 @@ playerTaskManager:AddPlayerTaskToQueue(mytask)</code></pre>
 
     #number
 <a id="#(PLAYERTASK).SmokeColor" ><strong>PLAYERTASK.SmokeColor</strong></a>
+    
+
+
+</div>
+
+</div>   
+<div>   
+        <div class="w3-card-2 w3-padding-small w3-margin-top">
+
+    
+<a id="#(PLAYERTASK).StartTime" ><strong>PLAYERTASK.StartTime</strong></a>
     
 
 
@@ -15132,10 +15165,15 @@ The dispatcher checks the limit after each call, so a call that was already sche
         <div class="w3-card-2 w3-padding-small w3-margin-top">
 
 <div class="w3-theme-l2">
-<h2><a id="#(PLAYERTASK).ScheduleStop" ><strong>PLAYERTASK:ScheduleStop(SchedulerID)</strong></a></h2>
+<h2><a id="#(PLAYERTASK).ScheduleStop" ><strong>PLAYERTASK:ScheduleStop(SchedulerID, Remove)</strong></a></h2>
 </div>
     
-<p>Stops the Schedule.</p>
+<p>Stops a schedule of the object, or all schedules of the object.</p>
+
+    
+<p>Without Remove, a stopped schedule stays registered and keeps its function and arguments in memory.
+It can be restarted with <code>self.Scheduler:Start( SchedulerID )</code>.
+With Remove, the schedule is also released. Use this when the schedule is no longer needed.</p>
 
 <div id= "#Functions##ScheduleStop" class="w3-show w3-white">
   <div class="w3-container w3-white" id="functiontype">
@@ -15143,7 +15181,7 @@ The dispatcher checks the limit after each call, so a call that was already sche
    <div class="w3-margin-left">
 <p><a href="Core.Base.html##(BASE)">Core.Base#BASE</a></p>
 </div>
-    <h2><strong>Parameter:</strong></h2>
+    <h2><strong>Parameters:</strong></h2>
         <div class="w3-row w3-margin-left w3-border-bottom w3-border-l2">
           <div class="w3-half">
             <p>
@@ -15153,7 +15191,20 @@ The dispatcher checks the limit after each call, so a call that was already sche
           </div>
           <div class="w3-half">
               
-<p>(Optional) Scheduler ID to be stopped. If nil, all pending schedules are stopped.</p>
+<p>(Optional) Schedule ID returned by <a href="##(BASE).ScheduleOnce">BASE.ScheduleOnce</a>() or <a href="##(BASE).ScheduleRepeat">BASE.ScheduleRepeat</a>(). If nil, all schedules of the object are stopped.</p>
+
+          </div>
+        </div>
+        <div class="w3-row w3-margin-left w3-border-bottom w3-border-l2">
+          <div class="w3-half">
+            <p>
+                #boolean
+            <strong><strong>Remove</strong></strong>
+            </p>
+          </div>
+          <div class="w3-half">
+              
+<p>(Optional) If true, the schedule is also released. With SchedulerID nil, all schedules of the object are released. Default false. See <a href="Core.Scheduler.html##(SCHEDULER).Stop">Core.Scheduler#SCHEDULER.Stop</a>().</p>
 
           </div>
         </div>
@@ -16272,10 +16323,13 @@ BASE:TraceOn()</code></pre>
 <div>   
         <div class="w3-card-2 w3-padding-small w3-margin-top">
 
-    
+    <a href="Core.Set.html##(SET_OPSGROUP)">Core.Set#SET_OPSGROUP</a>
 <a id="#(PLAYERTASKCONTROLLER).LasingDroneSet" ><strong>PLAYERTASKCONTROLLER.LasingDroneSet</strong></a>
     
 
+
+    
+<p>self.PlayerMenu = {} -- #table</p>
 
 </div>
 
@@ -16907,17 +16961,6 @@ BASE:TraceOn()</code></pre>
 
     #boolean
 <a id="#(PLAYERTASKCONTROLLER).repeatonfailed" ><strong>PLAYERTASKCONTROLLER.repeatonfailed</strong></a>
-    
-
-
-</div>
-
-</div>   
-<div>   
-        <div class="w3-card-2 w3-padding-small w3-margin-top">
-
-    #number
-<a id="#(PLAYERTASKCONTROLLER).repeattimes" ><strong>PLAYERTASKCONTROLLER.repeattimes</strong></a>
     
 
 
@@ -23992,10 +24035,13 @@ Objects already dead are skipped.</p>
 <div>   
         <div class="w3-card-2 w3-padding-small w3-margin-top">
 
-    
+    <a href="Core.Set.html##(SET_OPSGROUP)">Core.Set#SET_OPSGROUP</a>
 <a id="#(PLAYERTASKCONTROLLER).LasingDroneSet" ><strong>PLAYERTASKCONTROLLER.LasingDroneSet</strong></a>
     
 
+
+    
+<p>self.PlayerMenu = {} -- #table</p>
 
 </div>
 
@@ -24627,17 +24673,6 @@ Objects already dead are skipped.</p>
 
     #boolean
 <a id="#(PLAYERTASKCONTROLLER).repeatonfailed" ><strong>PLAYERTASKCONTROLLER.repeatonfailed</strong></a>
-    
-
-
-</div>
-
-</div>   
-<div>   
-        <div class="w3-card-2 w3-padding-small w3-margin-top">
-
-    #number
-<a id="#(PLAYERTASKCONTROLLER).repeattimes" ><strong>PLAYERTASKCONTROLLER.repeattimes</strong></a>
     
 
 
@@ -26488,10 +26523,13 @@ Objects already dead are skipped.</p>
 <div>   
         <div class="w3-card-2 w3-padding-small w3-margin-top">
 
-    
+    <a href="Core.Set.html##(SET_OPSGROUP)">Core.Set#SET_OPSGROUP</a>
 <a id="#(PLAYERTASKCONTROLLER).LasingDroneSet" ><strong>PLAYERTASKCONTROLLER.LasingDroneSet</strong></a>
     
 
+
+    
+<p>self.PlayerMenu = {} -- #table</p>
 
 </div>
 
@@ -27123,17 +27161,6 @@ Objects already dead are skipped.</p>
 
     #boolean
 <a id="#(PLAYERTASKCONTROLLER).repeatonfailed" ><strong>PLAYERTASKCONTROLLER.repeatonfailed</strong></a>
-    
-
-
-</div>
-
-</div>   
-<div>   
-        <div class="w3-card-2 w3-padding-small w3-margin-top">
-
-    #number
-<a id="#(PLAYERTASKCONTROLLER).repeattimes" ><strong>PLAYERTASKCONTROLLER.repeattimes</strong></a>
     
 
 
@@ -30348,10 +30375,15 @@ The dispatcher checks the limit after each call, so a call that was already sche
         <div class="w3-card-2 w3-padding-small w3-margin-top">
 
 <div class="w3-theme-l2">
-<h2><a id="#(PLAYERTASKCONTROLLER).ScheduleStop" ><strong>PLAYERTASKCONTROLLER:ScheduleStop(SchedulerID)</strong></a></h2>
+<h2><a id="#(PLAYERTASKCONTROLLER).ScheduleStop" ><strong>PLAYERTASKCONTROLLER:ScheduleStop(SchedulerID, Remove)</strong></a></h2>
 </div>
     
-<p>Stops the Schedule.</p>
+<p>Stops a schedule of the object, or all schedules of the object.</p>
+
+    
+<p>Without Remove, a stopped schedule stays registered and keeps its function and arguments in memory.
+It can be restarted with <code>self.Scheduler:Start( SchedulerID )</code>.
+With Remove, the schedule is also released. Use this when the schedule is no longer needed.</p>
 
 <div id= "#Functions##ScheduleStop" class="w3-show w3-white">
   <div class="w3-container w3-white" id="functiontype">
@@ -30359,7 +30391,7 @@ The dispatcher checks the limit after each call, so a call that was already sche
    <div class="w3-margin-left">
 <p><a href="Core.Base.html##(BASE)">Core.Base#BASE</a></p>
 </div>
-    <h2><strong>Parameter:</strong></h2>
+    <h2><strong>Parameters:</strong></h2>
         <div class="w3-row w3-margin-left w3-border-bottom w3-border-l2">
           <div class="w3-half">
             <p>
@@ -30369,7 +30401,20 @@ The dispatcher checks the limit after each call, so a call that was already sche
           </div>
           <div class="w3-half">
               
-<p>(Optional) Scheduler ID to be stopped. If nil, all pending schedules are stopped.</p>
+<p>(Optional) Schedule ID returned by <a href="##(BASE).ScheduleOnce">BASE.ScheduleOnce</a>() or <a href="##(BASE).ScheduleRepeat">BASE.ScheduleRepeat</a>(). If nil, all schedules of the object are stopped.</p>
+
+          </div>
+        </div>
+        <div class="w3-row w3-margin-left w3-border-bottom w3-border-l2">
+          <div class="w3-half">
+            <p>
+                #boolean
+            <strong><strong>Remove</strong></strong>
+            </p>
+          </div>
+          <div class="w3-half">
+              
+<p>(Optional) If true, the schedule is also released. With SchedulerID nil, all schedules of the object are released. Default false. See <a href="Core.Scheduler.html##(SCHEDULER).Stop">Core.Scheduler#SCHEDULER.Stop</a>().</p>
 
           </div>
         </div>

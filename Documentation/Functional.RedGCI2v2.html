@@ -1594,13 +1594,7 @@ REDGCI2v2 adds the flight level logic on top:</p>
 </td>
           </tr>
           <tr class="w3-border">
-            <td class="name w3-half w3-container" style="word-wrap: break-word"><p><a href="##(REDGCI).TargetGroupName">REDGCI.TargetGroupName</a></p></td>
-            <td class="summary w3-half w3-container" style="word-wrap: break-word">
-
-</td>
-          </tr>
-          <tr class="w3-border">
-            <td class="name w3-half w3-container" style="word-wrap: break-word"><p><a href="##(REDGCI)._target_count">REDGCI._target_count</a></p></td>
+            <td class="name w3-half w3-container" style="word-wrap: break-word"><p><a href="##(REDGCI)._wp_override">REDGCI._wp_override</a></p></td>
             <td class="summary w3-half w3-container" style="word-wrap: break-word">
 
 </td>
@@ -2061,6 +2055,12 @@ to normal intercept guidance (default 7 ticks = 70s at 10s interval)</p>
           </tr>
           <tr class="w3-border">
             <td class="name w3-half w3-container" style="word-wrap: break-word"><p><a href="##(REDGCI2v2).TargetCount">REDGCI2v2.TargetCount</a></p></td>
+            <td class="summary w3-half w3-container" style="word-wrap: break-word">
+
+</td>
+          </tr>
+          <tr class="w3-border">
+            <td class="name w3-half w3-container" style="word-wrap: break-word"><p><a href="##(REDGCI2v2).TargetGroupName">REDGCI2v2.TargetGroupName</a></p></td>
             <td class="summary w3-half w3-container" style="word-wrap: break-word">
 
 </td>
@@ -3017,9 +3017,9 @@ Have a look at the class <a href="Core.Event.html##(EVENT)">Core.Event#EVENT</a>
 </td>
           </tr>
           <tr class="w3-border">
-            <td class="name w3-half w3-container" style="word-wrap: break-word"><p><a href="##(REDGCI2v2).ScheduleStop">REDGCI2v2:ScheduleStop(SchedulerID)</a></p></td>
+            <td class="name w3-half w3-container" style="word-wrap: break-word"><p><a href="##(REDGCI2v2).ScheduleStop">REDGCI2v2:ScheduleStop(SchedulerID, Remove)</a></p></td>
             <td class="summary w3-half w3-container" style="word-wrap: break-word">
-<p>Stops the Schedule.</p>
+<p>Stops a schedule of the object, or all schedules of the object.</p>
 </td>
           </tr>
           <tr class="w3-border">
@@ -3220,21 +3220,15 @@ Have a look at the class <a href="Core.Event.html##(EVENT)">Core.Event#EVENT</a>
 <div>   
         <div class="w3-card-2 w3-padding-small w3-margin-top">
 
-    
-<a id="#(REDGCI).TargetGroupName" ><strong>REDGCI.TargetGroupName</strong></a>
-    
-
-
-</div>
-
-</div>   
-<div>   
-        <div class="w3-card-2 w3-padding-small w3-margin-top">
-
-    
-<a id="#(REDGCI)._target_count" ><strong>REDGCI._target_count</strong></a>
+    #table
+<a id="#(REDGCI)._wp_override" ><strong>REDGCI._wp_override</strong></a>
     
 
+
+    
+<p> Set <em>wp</em>override on sub-instances.
+ REDGCI:<em>ResolveTarget() checks this each tick and uses it instead
+ of ip</em>x/ip_z/ip_y for OVERRIDE_TICKS ticks, then reverts.</p>
 
 </div>
 
@@ -3271,28 +3265,6 @@ Have a look at the class <a href="Core.Event.html##(EVENT)">Core.Event#EVENT</a>
         <div class="w3-card-2 w3-padding-small w3-margin-top">
 
     
-<a id="#(REDGCI2v2).Callsign1" ><strong>REDGCI2v2.Callsign1</strong></a>
-    
-
-
-</div>
-
-</div>   
-<div>   
-        <div class="w3-card-2 w3-padding-small w3-margin-top">
-
-    
-<a id="#(REDGCI2v2).Callsign2" ><strong>REDGCI2v2.Callsign2</strong></a>
-    
-
-
-</div>
-
-</div>   
-<div>   
-        <div class="w3-card-2 w3-padding-small w3-margin-top">
-
-    
 <a id="#(REDGCI2v2).ChannelCallFreq" ><strong>REDGCI2v2.ChannelCallFreq</strong></a>
     
 
@@ -3316,17 +3288,6 @@ Have a look at the class <a href="Core.Event.html##(EVENT)">Core.Event#EVENT</a>
 
     #string
 <a id="#(REDGCI2v2).ClassName" ><strong>REDGCI2v2.ClassName</strong></a>
-    
-
-
-</div>
-
-</div>   
-<div>   
-        <div class="w3-card-2 w3-padding-small w3-margin-top">
-
-    #boolean
-<a id="#(REDGCI2v2).Debug" ><strong>REDGCI2v2.Debug</strong></a>
     
 
 
@@ -3384,6 +3345,20 @@ Have a look at the class <a href="Core.Event.html##(EVENT)">Core.Event#EVENT</a>
 <a id="#(REDGCI2v2).HomeBaseName" ><strong>REDGCI2v2.HomeBaseName</strong></a>
     
 
+
+</div>
+
+</div>   
+<div>   
+        <div class="w3-card-2 w3-padding-small w3-margin-top">
+
+    #string
+<a id="#(REDGCI2v2).Locale" ><strong>REDGCI2v2.Locale</strong></a>
+    
+
+
+    
+<p> ── Shared configuration defaults (mirrored to sub-instances) ──</p>
 
 </div>
 
@@ -3530,52 +3505,8 @@ to normal intercept guidance (default 7 ticks = 70s at 10s interval)</p>
 <div>   
         <div class="w3-card-2 w3-padding-small w3-margin-top">
 
-    #string
-<a id="#(REDGCI2v2).SRSCulture" ><strong>REDGCI2v2.SRSCulture</strong></a>
     
-
-
-</div>
-
-</div>   
-<div>   
-        <div class="w3-card-2 w3-padding-small w3-margin-top">
-
-    #number
-<a id="#(REDGCI2v2).SRSFreq" ><strong>REDGCI2v2.SRSFreq</strong></a>
-    
-
-
-</div>
-
-</div>   
-<div>   
-        <div class="w3-card-2 w3-padding-small w3-margin-top">
-
-    
-<a id="#(REDGCI2v2).SRSMod" ><strong>REDGCI2v2.SRSMod</strong></a>
-    
-
-
-</div>
-
-</div>   
-<div>   
-        <div class="w3-card-2 w3-padding-small w3-margin-top">
-
-    #number
-<a id="#(REDGCI2v2).SRSPort" ><strong>REDGCI2v2.SRSPort</strong></a>
-    
-
-
-</div>
-
-</div>   
-<div>   
-        <div class="w3-card-2 w3-padding-small w3-margin-top">
-
-    
-<a id="#(REDGCI2v2).SRSVoice" ><strong>REDGCI2v2.SRSVoice</strong></a>
+<a id="#(REDGCI2v2).SRSPath" ><strong>REDGCI2v2.SRSPath</strong></a>
     
 
 
@@ -3646,8 +3577,19 @@ to normal intercept guidance (default 7 ticks = 70s at 10s interval)</p>
 <div>   
         <div class="w3-card-2 w3-padding-small w3-margin-top">
 
+    
+<a id="#(REDGCI2v2).TargetGroupName" ><strong>REDGCI2v2.TargetGroupName</strong></a>
+    
+
+
+</div>
+
+</div>   
+<div>   
+        <div class="w3-card-2 w3-padding-small w3-margin-top">
+
     #number
-<a id="#(REDGCI2v2).TxRepeatInterval" ><strong>REDGCI2v2.TxRepeatInterval</strong></a>
+<a id="#(REDGCI2v2).TickInterval" ><strong>REDGCI2v2.TickInterval</strong></a>
     
 
 
@@ -3661,6 +3603,20 @@ to normal intercept guidance (default 7 ticks = 70s at 10s interval)</p>
 <a id="#(REDGCI2v2)._Fixed_Tactic" ><strong>REDGCI2v2._Fixed_Tactic</strong></a>
     
 
+
+</div>
+
+</div>   
+<div>   
+        <div class="w3-card-2 w3-padding-small w3-margin-top">
+
+    #table
+<a id="#(REDGCI2v2)._assignment" ><strong>REDGCI2v2._assignment</strong></a>
+    
+
+
+    
+<p> 2v1: both fighters on single target</p>
 
 </div>
 
@@ -3690,6 +3646,28 @@ to normal intercept guidance (default 7 ticks = 70s at 10s interval)</p>
 <div>   
         <div class="w3-card-2 w3-padding-small w3-margin-top">
 
+    #number
+<a id="#(REDGCI2v2)._missilerangeflag" ><strong>REDGCI2v2._missilerangeflag</strong></a>
+    
+
+
+</div>
+
+</div>   
+<div>   
+        <div class="w3-card-2 w3-padding-small w3-margin-top">
+
+    
+<a id="#(REDGCI2v2)._tactic" ><strong>REDGCI2v2._tactic</strong></a>
+    
+
+
+</div>
+
+</div>   
+<div>   
+        <div class="w3-card-2 w3-padding-small w3-margin-top">
+
     #boolean
 <a id="#(REDGCI2v2)._tactic_applied" ><strong>REDGCI2v2._tactic_applied</strong></a>
     
@@ -3701,13 +3679,13 @@ to normal intercept guidance (default 7 ticks = 70s at 10s interval)</p>
 <div>   
         <div class="w3-card-2 w3-padding-small w3-margin-top">
 
-    #number
+    
 <a id="#(REDGCI2v2)._variation" ><strong>REDGCI2v2._variation</strong></a>
     
 
 
     
-<p> 0.0–1.0 random variation (kernel clamps to [0,1])</p>
+<p> Kernel expects 0..1 (values > 1 were clamped, i.e. always max spread)</p>
 
 </div>
 
@@ -5718,28 +5696,6 @@ Handles: target reassignment, tactic selection, formation VECTOR, split at COMMI
         <div class="w3-card-2 w3-padding-small w3-margin-top">
 
     
-<a id="#(REDGCI2v2).Callsign1" ><strong>REDGCI2v2.Callsign1</strong></a>
-    
-
-
-</div>
-
-</div>   
-<div>   
-        <div class="w3-card-2 w3-padding-small w3-margin-top">
-
-    
-<a id="#(REDGCI2v2).Callsign2" ><strong>REDGCI2v2.Callsign2</strong></a>
-    
-
-
-</div>
-
-</div>   
-<div>   
-        <div class="w3-card-2 w3-padding-small w3-margin-top">
-
-    
 <a id="#(REDGCI2v2).ChannelCallFreq" ><strong>REDGCI2v2.ChannelCallFreq</strong></a>
     
 
@@ -5763,17 +5719,6 @@ Handles: target reassignment, tactic selection, formation VECTOR, split at COMMI
 
     #string
 <a id="#(REDGCI2v2).ClassName" ><strong>REDGCI2v2.ClassName</strong></a>
-    
-
-
-</div>
-
-</div>   
-<div>   
-        <div class="w3-card-2 w3-padding-small w3-margin-top">
-
-    #boolean
-<a id="#(REDGCI2v2).Debug" ><strong>REDGCI2v2.Debug</strong></a>
     
 
 
@@ -5831,6 +5776,20 @@ Handles: target reassignment, tactic selection, formation VECTOR, split at COMMI
 <a id="#(REDGCI2v2).HomeBaseName" ><strong>REDGCI2v2.HomeBaseName</strong></a>
     
 
+
+</div>
+
+</div>   
+<div>   
+        <div class="w3-card-2 w3-padding-small w3-margin-top">
+
+    #string
+<a id="#(REDGCI2v2).Locale" ><strong>REDGCI2v2.Locale</strong></a>
+    
+
+
+    
+<p> ── Shared configuration defaults (mirrored to sub-instances) ──</p>
 
 </div>
 
@@ -5977,52 +5936,8 @@ to normal intercept guidance (default 7 ticks = 70s at 10s interval)</p>
 <div>   
         <div class="w3-card-2 w3-padding-small w3-margin-top">
 
-    #string
-<a id="#(REDGCI2v2).SRSCulture" ><strong>REDGCI2v2.SRSCulture</strong></a>
     
-
-
-</div>
-
-</div>   
-<div>   
-        <div class="w3-card-2 w3-padding-small w3-margin-top">
-
-    #number
-<a id="#(REDGCI2v2).SRSFreq" ><strong>REDGCI2v2.SRSFreq</strong></a>
-    
-
-
-</div>
-
-</div>   
-<div>   
-        <div class="w3-card-2 w3-padding-small w3-margin-top">
-
-    
-<a id="#(REDGCI2v2).SRSMod" ><strong>REDGCI2v2.SRSMod</strong></a>
-    
-
-
-</div>
-
-</div>   
-<div>   
-        <div class="w3-card-2 w3-padding-small w3-margin-top">
-
-    #number
-<a id="#(REDGCI2v2).SRSPort" ><strong>REDGCI2v2.SRSPort</strong></a>
-    
-
-
-</div>
-
-</div>   
-<div>   
-        <div class="w3-card-2 w3-padding-small w3-margin-top">
-
-    
-<a id="#(REDGCI2v2).SRSVoice" ><strong>REDGCI2v2.SRSVoice</strong></a>
+<a id="#(REDGCI2v2).SRSPath" ><strong>REDGCI2v2.SRSPath</strong></a>
     
 
 
@@ -6093,8 +6008,19 @@ to normal intercept guidance (default 7 ticks = 70s at 10s interval)</p>
 <div>   
         <div class="w3-card-2 w3-padding-small w3-margin-top">
 
+    
+<a id="#(REDGCI2v2).TargetGroupName" ><strong>REDGCI2v2.TargetGroupName</strong></a>
+    
+
+
+</div>
+
+</div>   
+<div>   
+        <div class="w3-card-2 w3-padding-small w3-margin-top">
+
     #number
-<a id="#(REDGCI2v2).TxRepeatInterval" ><strong>REDGCI2v2.TxRepeatInterval</strong></a>
+<a id="#(REDGCI2v2).TickInterval" ><strong>REDGCI2v2.TickInterval</strong></a>
     
 
 
@@ -6108,6 +6034,20 @@ to normal intercept guidance (default 7 ticks = 70s at 10s interval)</p>
 <a id="#(REDGCI2v2)._Fixed_Tactic" ><strong>REDGCI2v2._Fixed_Tactic</strong></a>
     
 
+
+</div>
+
+</div>   
+<div>   
+        <div class="w3-card-2 w3-padding-small w3-margin-top">
+
+    #table
+<a id="#(REDGCI2v2)._assignment" ><strong>REDGCI2v2._assignment</strong></a>
+    
+
+
+    
+<p> 2v1: both fighters on single target</p>
 
 </div>
 
@@ -6137,6 +6077,28 @@ to normal intercept guidance (default 7 ticks = 70s at 10s interval)</p>
 <div>   
         <div class="w3-card-2 w3-padding-small w3-margin-top">
 
+    #number
+<a id="#(REDGCI2v2)._missilerangeflag" ><strong>REDGCI2v2._missilerangeflag</strong></a>
+    
+
+
+</div>
+
+</div>   
+<div>   
+        <div class="w3-card-2 w3-padding-small w3-margin-top">
+
+    
+<a id="#(REDGCI2v2)._tactic" ><strong>REDGCI2v2._tactic</strong></a>
+    
+
+
+</div>
+
+</div>   
+<div>   
+        <div class="w3-card-2 w3-padding-small w3-margin-top">
+
     #boolean
 <a id="#(REDGCI2v2)._tactic_applied" ><strong>REDGCI2v2._tactic_applied</strong></a>
     
@@ -6148,13 +6110,13 @@ to normal intercept guidance (default 7 ticks = 70s at 10s interval)</p>
 <div>   
         <div class="w3-card-2 w3-padding-small w3-margin-top">
 
-    #number
+    
 <a id="#(REDGCI2v2)._variation" ><strong>REDGCI2v2._variation</strong></a>
     
 
 
     
-<p> 0.0–1.0 random variation (kernel clamps to [0,1])</p>
+<p> Kernel expects 0..1 (values > 1 were clamped, i.e. always max spread)</p>
 
 </div>
 
@@ -7685,28 +7647,6 @@ to normal intercept guidance (default 7 ticks = 70s at 10s interval)</p>
         <div class="w3-card-2 w3-padding-small w3-margin-top">
 
     
-<a id="#(REDGCI2v2).Callsign1" ><strong>REDGCI2v2.Callsign1</strong></a>
-    
-
-
-</div>
-
-</div>   
-<div>   
-        <div class="w3-card-2 w3-padding-small w3-margin-top">
-
-    
-<a id="#(REDGCI2v2).Callsign2" ><strong>REDGCI2v2.Callsign2</strong></a>
-    
-
-
-</div>
-
-</div>   
-<div>   
-        <div class="w3-card-2 w3-padding-small w3-margin-top">
-
-    
 <a id="#(REDGCI2v2).ChannelCallFreq" ><strong>REDGCI2v2.ChannelCallFreq</strong></a>
     
 
@@ -7730,17 +7670,6 @@ to normal intercept guidance (default 7 ticks = 70s at 10s interval)</p>
 
     #string
 <a id="#(REDGCI2v2).ClassName" ><strong>REDGCI2v2.ClassName</strong></a>
-    
-
-
-</div>
-
-</div>   
-<div>   
-        <div class="w3-card-2 w3-padding-small w3-margin-top">
-
-    #boolean
-<a id="#(REDGCI2v2).Debug" ><strong>REDGCI2v2.Debug</strong></a>
     
 
 
@@ -7798,6 +7727,20 @@ to normal intercept guidance (default 7 ticks = 70s at 10s interval)</p>
 <a id="#(REDGCI2v2).HomeBaseName" ><strong>REDGCI2v2.HomeBaseName</strong></a>
     
 
+
+</div>
+
+</div>   
+<div>   
+        <div class="w3-card-2 w3-padding-small w3-margin-top">
+
+    #string
+<a id="#(REDGCI2v2).Locale" ><strong>REDGCI2v2.Locale</strong></a>
+    
+
+
+    
+<p> ── Shared configuration defaults (mirrored to sub-instances) ──</p>
 
 </div>
 
@@ -7944,52 +7887,8 @@ to normal intercept guidance (default 7 ticks = 70s at 10s interval)</p>
 <div>   
         <div class="w3-card-2 w3-padding-small w3-margin-top">
 
-    #string
-<a id="#(REDGCI2v2).SRSCulture" ><strong>REDGCI2v2.SRSCulture</strong></a>
     
-
-
-</div>
-
-</div>   
-<div>   
-        <div class="w3-card-2 w3-padding-small w3-margin-top">
-
-    #number
-<a id="#(REDGCI2v2).SRSFreq" ><strong>REDGCI2v2.SRSFreq</strong></a>
-    
-
-
-</div>
-
-</div>   
-<div>   
-        <div class="w3-card-2 w3-padding-small w3-margin-top">
-
-    
-<a id="#(REDGCI2v2).SRSMod" ><strong>REDGCI2v2.SRSMod</strong></a>
-    
-
-
-</div>
-
-</div>   
-<div>   
-        <div class="w3-card-2 w3-padding-small w3-margin-top">
-
-    #number
-<a id="#(REDGCI2v2).SRSPort" ><strong>REDGCI2v2.SRSPort</strong></a>
-    
-
-
-</div>
-
-</div>   
-<div>   
-        <div class="w3-card-2 w3-padding-small w3-margin-top">
-
-    
-<a id="#(REDGCI2v2).SRSVoice" ><strong>REDGCI2v2.SRSVoice</strong></a>
+<a id="#(REDGCI2v2).SRSPath" ><strong>REDGCI2v2.SRSPath</strong></a>
     
 
 
@@ -8060,8 +7959,19 @@ to normal intercept guidance (default 7 ticks = 70s at 10s interval)</p>
 <div>   
         <div class="w3-card-2 w3-padding-small w3-margin-top">
 
+    
+<a id="#(REDGCI2v2).TargetGroupName" ><strong>REDGCI2v2.TargetGroupName</strong></a>
+    
+
+
+</div>
+
+</div>   
+<div>   
+        <div class="w3-card-2 w3-padding-small w3-margin-top">
+
     #number
-<a id="#(REDGCI2v2).TxRepeatInterval" ><strong>REDGCI2v2.TxRepeatInterval</strong></a>
+<a id="#(REDGCI2v2).TickInterval" ><strong>REDGCI2v2.TickInterval</strong></a>
     
 
 
@@ -8075,6 +7985,20 @@ to normal intercept guidance (default 7 ticks = 70s at 10s interval)</p>
 <a id="#(REDGCI2v2)._Fixed_Tactic" ><strong>REDGCI2v2._Fixed_Tactic</strong></a>
     
 
+
+</div>
+
+</div>   
+<div>   
+        <div class="w3-card-2 w3-padding-small w3-margin-top">
+
+    #table
+<a id="#(REDGCI2v2)._assignment" ><strong>REDGCI2v2._assignment</strong></a>
+    
+
+
+    
+<p> 2v1: both fighters on single target</p>
 
 </div>
 
@@ -8104,6 +8028,28 @@ to normal intercept guidance (default 7 ticks = 70s at 10s interval)</p>
 <div>   
         <div class="w3-card-2 w3-padding-small w3-margin-top">
 
+    #number
+<a id="#(REDGCI2v2)._missilerangeflag" ><strong>REDGCI2v2._missilerangeflag</strong></a>
+    
+
+
+</div>
+
+</div>   
+<div>   
+        <div class="w3-card-2 w3-padding-small w3-margin-top">
+
+    
+<a id="#(REDGCI2v2)._tactic" ><strong>REDGCI2v2._tactic</strong></a>
+    
+
+
+</div>
+
+</div>   
+<div>   
+        <div class="w3-card-2 w3-padding-small w3-margin-top">
+
     #boolean
 <a id="#(REDGCI2v2)._tactic_applied" ><strong>REDGCI2v2._tactic_applied</strong></a>
     
@@ -8115,13 +8061,13 @@ to normal intercept guidance (default 7 ticks = 70s at 10s interval)</p>
 <div>   
         <div class="w3-card-2 w3-padding-small w3-margin-top">
 
-    #number
+    
 <a id="#(REDGCI2v2)._variation" ><strong>REDGCI2v2._variation</strong></a>
     
 
 
     
-<p> 0.0–1.0 random variation (kernel clamps to [0,1])</p>
+<p> Kernel expects 0..1 (values > 1 were clamped, i.e. always max spread)</p>
 
 </div>
 
@@ -11323,10 +11269,15 @@ The dispatcher checks the limit after each call, so a call that was already sche
         <div class="w3-card-2 w3-padding-small w3-margin-top">
 
 <div class="w3-theme-l2">
-<h2><a id="#(REDGCI2v2).ScheduleStop" ><strong>REDGCI2v2:ScheduleStop(SchedulerID)</strong></a></h2>
+<h2><a id="#(REDGCI2v2).ScheduleStop" ><strong>REDGCI2v2:ScheduleStop(SchedulerID, Remove)</strong></a></h2>
 </div>
     
-<p>Stops the Schedule.</p>
+<p>Stops a schedule of the object, or all schedules of the object.</p>
+
+    
+<p>Without Remove, a stopped schedule stays registered and keeps its function and arguments in memory.
+It can be restarted with <code>self.Scheduler:Start( SchedulerID )</code>.
+With Remove, the schedule is also released. Use this when the schedule is no longer needed.</p>
 
 <div id= "#Functions##ScheduleStop" class="w3-show w3-white">
   <div class="w3-container w3-white" id="functiontype">
@@ -11334,7 +11285,7 @@ The dispatcher checks the limit after each call, so a call that was already sche
    <div class="w3-margin-left">
 <p><a href="Core.Base.html##(BASE)">Core.Base#BASE</a></p>
 </div>
-    <h2><strong>Parameter:</strong></h2>
+    <h2><strong>Parameters:</strong></h2>
         <div class="w3-row w3-margin-left w3-border-bottom w3-border-l2">
           <div class="w3-half">
             <p>
@@ -11344,7 +11295,20 @@ The dispatcher checks the limit after each call, so a call that was already sche
           </div>
           <div class="w3-half">
               
-<p>(Optional) Scheduler ID to be stopped. If nil, all pending schedules are stopped.</p>
+<p>(Optional) Schedule ID returned by <a href="##(BASE).ScheduleOnce">BASE.ScheduleOnce</a>() or <a href="##(BASE).ScheduleRepeat">BASE.ScheduleRepeat</a>(). If nil, all schedules of the object are stopped.</p>
+
+          </div>
+        </div>
+        <div class="w3-row w3-margin-left w3-border-bottom w3-border-l2">
+          <div class="w3-half">
+            <p>
+                #boolean
+            <strong><strong>Remove</strong></strong>
+            </p>
+          </div>
+          <div class="w3-half">
+              
+<p>(Optional) If true, the schedule is also released. With SchedulerID nil, all schedules of the object are released. Default false. See <a href="Core.Scheduler.html##(SCHEDULER).Stop">Core.Scheduler#SCHEDULER.Stop</a>().</p>
 
           </div>
         </div>

@@ -5431,6 +5431,12 @@ If enabled, status and debug text messages will be displayed on the screen. Also
 </td>
           </tr>
           <tr class="w3-border">
+            <td class="name w3-half w3-container" style="word-wrap: break-word"><p><a href="##(AIRBOSS).debriefIDs">AIRBOSS.debriefIDs</a></p></td>
+            <td class="summary w3-half w3-container" style="word-wrap: break-word">
+<p>Schedule IDs of pending debriefs (ID -> true). Kept independent of the player data, so that Stop() can release them.</p>
+</td>
+          </tr>
+          <tr class="w3-border">
             <td class="name w3-half w3-container" style="word-wrap: break-word"><p><a href="##(AIRBOSS).defaultcase">AIRBOSS.defaultcase</a></p></td>
             <td class="summary w3-half w3-container" style="word-wrap: break-word">
 <p>Default recovery case policy: 0 for automatic selection, or a fixed case 1, 2 or 3.</p>
@@ -6735,9 +6741,9 @@ Have a look at the class <a href="Core.Event.html##(EVENT)">Core.Event#EVENT</a>
 </td>
           </tr>
           <tr class="w3-border">
-            <td class="name w3-half w3-container" style="word-wrap: break-word"><p><a href="##(AIRBOSS).ScheduleStop">AIRBOSS:ScheduleStop(SchedulerID)</a></p></td>
+            <td class="name w3-half w3-container" style="word-wrap: break-word"><p><a href="##(AIRBOSS).ScheduleStop">AIRBOSS:ScheduleStop(SchedulerID, Remove)</a></p></td>
             <td class="summary w3-half w3-container" style="word-wrap: break-word">
-<p>Stops the Schedule.</p>
+<p>Stops a schedule of the object, or all schedules of the object.</p>
 </td>
           </tr>
           <tr class="w3-border">
@@ -10326,6 +10332,17 @@ Have a look at the class <a href="Core.Event.html##(EVENT)">Core.Event#EVENT</a>
 <a id="#(AIRBOSS).dTstatus" ><strong>AIRBOSS.dTstatus</strong></a>
     
 <p>Time interval for call FSM status updates.</p>
+
+</div>
+
+</div>   
+<div>   
+        <div class="w3-card-2 w3-padding-small w3-margin-top">
+
+    #table
+<a id="#(AIRBOSS).debriefIDs" ><strong>AIRBOSS.debriefIDs</strong></a>
+    
+<p>Schedule IDs of pending debriefs (ID -> true). Kept independent of the player data, so that Stop() can release them.</p>
 
 </div>
 
@@ -31085,6 +31102,17 @@ If removed flight is the section lead, we try to find a new leader.</p>
 <div>   
         <div class="w3-card-2 w3-padding-small w3-margin-top">
 
+    #table
+<a id="#(AIRBOSS).debriefIDs" ><strong>AIRBOSS.debriefIDs</strong></a>
+    
+<p>Schedule IDs of pending debriefs (ID -> true). Kept independent of the player data, so that Stop() can release them.</p>
+
+</div>
+
+</div>   
+<div>   
+        <div class="w3-card-2 w3-padding-small w3-margin-top">
+
     #number
 <a id="#(AIRBOSS).defaultcase" ><strong>AIRBOSS.defaultcase</strong></a>
     
@@ -34202,6 +34230,17 @@ If removed flight is the section lead, we try to find a new leader.</p>
 <a id="#(AIRBOSS).dTstatus" ><strong>AIRBOSS.dTstatus</strong></a>
     
 <p>Time interval for call FSM status updates.</p>
+
+</div>
+
+</div>   
+<div>   
+        <div class="w3-card-2 w3-padding-small w3-margin-top">
+
+    #table
+<a id="#(AIRBOSS).debriefIDs" ><strong>AIRBOSS.debriefIDs</strong></a>
+    
+<p>Schedule IDs of pending debriefs (ID -> true). Kept independent of the player data, so that Stop() can release them.</p>
 
 </div>
 
@@ -38077,10 +38116,15 @@ The dispatcher checks the limit after each call, so a call that was already sche
         <div class="w3-card-2 w3-padding-small w3-margin-top">
 
 <div class="w3-theme-l2">
-<h2><a id="#(AIRBOSS).ScheduleStop" ><strong>AIRBOSS:ScheduleStop(SchedulerID)</strong></a></h2>
+<h2><a id="#(AIRBOSS).ScheduleStop" ><strong>AIRBOSS:ScheduleStop(SchedulerID, Remove)</strong></a></h2>
 </div>
     
-<p>Stops the Schedule.</p>
+<p>Stops a schedule of the object, or all schedules of the object.</p>
+
+    
+<p>Without Remove, a stopped schedule stays registered and keeps its function and arguments in memory.
+It can be restarted with <code>self.Scheduler:Start( SchedulerID )</code>.
+With Remove, the schedule is also released. Use this when the schedule is no longer needed.</p>
 
 <div id= "#Functions##ScheduleStop" class="w3-show w3-white">
   <div class="w3-container w3-white" id="functiontype">
@@ -38088,7 +38132,7 @@ The dispatcher checks the limit after each call, so a call that was already sche
    <div class="w3-margin-left">
 <p><a href="Core.Base.html##(BASE)">Core.Base#BASE</a></p>
 </div>
-    <h2><strong>Parameter:</strong></h2>
+    <h2><strong>Parameters:</strong></h2>
         <div class="w3-row w3-margin-left w3-border-bottom w3-border-l2">
           <div class="w3-half">
             <p>
@@ -38098,7 +38142,20 @@ The dispatcher checks the limit after each call, so a call that was already sche
           </div>
           <div class="w3-half">
               
-<p>(Optional) Scheduler ID to be stopped. If nil, all pending schedules are stopped.</p>
+<p>(Optional) Schedule ID returned by <a href="##(BASE).ScheduleOnce">BASE.ScheduleOnce</a>() or <a href="##(BASE).ScheduleRepeat">BASE.ScheduleRepeat</a>(). If nil, all schedules of the object are stopped.</p>
+
+          </div>
+        </div>
+        <div class="w3-row w3-margin-left w3-border-bottom w3-border-l2">
+          <div class="w3-half">
+            <p>
+                #boolean
+            <strong><strong>Remove</strong></strong>
+            </p>
+          </div>
+          <div class="w3-half">
+              
+<p>(Optional) If true, the schedule is also released. With SchedulerID nil, all schedules of the object are released. Default false. See <a href="Core.Scheduler.html##(SCHEDULER).Stop">Core.Scheduler#SCHEDULER.Stop</a>().</p>
 
           </div>
         </div>
@@ -42289,7 +42346,7 @@ BASE:TraceOn()</code></pre>
 
 
     
-<p> VNAO Edit - Added </p>
+<p> VNAO Edit - Added</p>
 
 </div>
 
@@ -42469,7 +42526,7 @@ BASE:TraceOn()</code></pre>
 
 
     
-<p> Decrease stack/flag. Human player needs to take care himself.</p>
+<p> Also decrease flag for section members of flight.</p>
 
 </div>
 
@@ -42828,7 +42885,7 @@ BASE:TraceOn()</code></pre>
 
 
     
-<p> VNAO Edit - Added</p>
+<p> VNAO Edit - Added </p>
 
 </div>
 
@@ -42933,17 +42990,6 @@ BASE:TraceOn()</code></pre>
 <a id="#(AIRBOSS.Radio).modulation" ><strong>AIRBOSS.Radio.modulation</strong></a>
     
 <p>Band modulation.</p>
-
-</div>
-
-</div>   
-<div>   
-        <div class="w3-card-2 w3-padding-small w3-margin-top">
-
-    
-<a id="#(AIRBOSS.Radio).voice" ><strong>AIRBOSS.Radio.voice</strong></a>
-    
-
 
 </div>
 
