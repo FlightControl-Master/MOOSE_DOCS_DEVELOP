@@ -6717,17 +6717,6 @@ Have a look at the class <a href="Core.Event.html##(EVENT)">Core.Event#EVENT</a>
 <div>   
         <div class="w3-card-2 w3-padding-small w3-margin-top">
 
-    
-<a id="#(MANTIS).AWACS_Prefix" ><strong>MANTIS.AWACS_Prefix</strong></a>
-    
-
-
-</div>
-
-</div>   
-<div>   
-        <div class="w3-card-2 w3-padding-small w3-margin-top">
-
     #table
 <a id="#(MANTIS).AcceptZones" ><strong>MANTIS.AcceptZones</strong></a>
     
@@ -6849,10 +6838,13 @@ Have a look at the class <a href="Core.Event.html##(EVENT)">Core.Event#EVENT</a>
 <div>   
         <div class="w3-card-2 w3-padding-small w3-margin-top">
 
-    
+    #number
 <a id="#(MANTIS).DecoyHold" ><strong>MANTIS.DecoyHold</strong></a>
     
 
+
+    
+<p> seconds a decoy keeps radiating after its protected site went dark or was attacked by ARMs</p>
 
 </div>
 
@@ -6875,17 +6867,6 @@ Have a look at the class <a href="Core.Event.html##(EVENT)">Core.Event#EVENT</a>
 <a id="#(MANTIS).DetectAccousticCategories" ><strong>MANTIS.DetectAccousticCategories</strong></a>
     
 <p>We can hear these categories.</p>
-
-</div>
-
-</div>   
-<div>   
-        <div class="w3-card-2 w3-padding-small w3-margin-top">
-
-    
-<a id="#(MANTIS).DetectAccousticPlayersOnly" ><strong>MANTIS.DetectAccousticPlayersOnly</strong></a>
-    
-
 
 </div>
 
@@ -7076,34 +7057,6 @@ Have a look at the class <a href="Core.Event.html##(EVENT)">Core.Event#EVENT</a>
         <div class="w3-card-2 w3-padding-small w3-margin-top">
 
     #boolean
-<a id="#(MANTIS).NavalAutonomy" ><strong>MANTIS.NavalAutonomy</strong></a>
-    
-
-
-    
-<p> ship groups outside EWR radar coverage go alarm RED and search autonomously (see SetNavalAutonomy)</p>
-
-</div>
-
-</div>   
-<div>   
-        <div class="w3-card-2 w3-padding-small w3-margin-top">
-
-    #number
-<a id="#(MANTIS).NavalAutonomyRadius" ><strong>MANTIS.NavalAutonomyRadius</strong></a>
-    
-
-
-    
-<p> meters; a ship group within this distance of an alive EWR group counts as covered</p>
-
-</div>
-
-</div>   
-<div>   
-        <div class="w3-card-2 w3-padding-small w3-margin-top">
-
-    #boolean
 <a id="#(MANTIS).NavalMissileDefense" ><strong>MANTIS.NavalMissileDefense</strong></a>
     
 
@@ -7187,10 +7140,13 @@ Have a look at the class <a href="Core.Event.html##(EVENT)">Core.Event#EVENT</a>
 <div>   
         <div class="w3-card-2 w3-padding-small w3-margin-top">
 
-    #boolean
+    #number
 <a id="#(MANTIS).NavalROE" ><strong>MANTIS.NavalROE</strong></a>
     
 
+
+    
+<p> ENUMS.ROE.OpenFire; ROE MANTIS gives managed NAVYGROUPs (false = do not touch ROE) -- see SetNavalROE</p>
 
 </div>
 
@@ -7198,13 +7154,10 @@ Have a look at the class <a href="Core.Event.html##(EVENT)">Core.Event#EVENT</a>
 <div>   
         <div class="w3-card-2 w3-padding-small w3-margin-top">
 
-    #number
+    
 <a id="#(MANTIS).NavalRedHold" ><strong>MANTIS.NavalRedHold</strong></a>
     
 
-
-    
-<p> seconds; minimum time a ship stays active after its last trigger (contact, surface, hit, own missile) -- see SetNavalRedHold</p>
 
 </div>
 
@@ -7259,43 +7212,69 @@ Have a look at the class <a href="Core.Event.html##(EVENT)">Core.Event#EVENT</a>
 <div>   
         <div class="w3-card-2 w3-padding-small w3-margin-top">
 
+    #boolean
+<a id="#(MANTIS).SAMScoot" ><strong>MANTIS.SAMScoot</strong></a>
     
+
+
+    
+<p> shoot and scoot for mobile SAM sites, see SetSAMShootAndScoot</p>
+
+</div>
+
+</div>   
+<div>   
+        <div class="w3-card-2 w3-padding-small w3-margin-top">
+
+    #number
 <a id="#(MANTIS).SAMScootDelay" ><strong>MANTIS.SAMScootDelay</strong></a>
     
 
 
+    
+<p> seconds after the last own shot before the site moves</p>
+
 </div>
 
 </div>   
 <div>   
         <div class="w3-card-2 w3-padding-small w3-margin-top">
 
-    
+    #number
 <a id="#(MANTIS).SAMScootHold" ><strong>MANTIS.SAMScootHold</strong></a>
     
 
 
+    
+<p> seconds the site stays dark and unmanaged while moving</p>
+
 </div>
 
 </div>   
 <div>   
         <div class="w3-card-2 w3-padding-small w3-margin-top">
 
-    
+    #number
 <a id="#(MANTIS).SAMScootRadius" ><strong>MANTIS.SAMScootRadius</strong></a>
     
 
 
+    
+<p> meters</p>
+
 </div>
 
 </div>   
 <div>   
         <div class="w3-card-2 w3-padding-small w3-margin-top">
 
-    
+    #number
 <a id="#(MANTIS).SAMScootSpeed" ><strong>MANTIS.SAMScootSpeed</strong></a>
     
 
+
+    
+<p> km/h</p>
 
 </div>
 
@@ -7791,9 +7770,6 @@ Have a look at the class <a href="Core.Event.html##(EVENT)">Core.Event#EVENT</a>
     
 
 
-    
-<p> inbound missiles currently being tracked</p>
-
 </div>
 
 </div>   
@@ -7804,9 +7780,6 @@ Have a look at the class <a href="Core.Event.html##(EVENT)">Core.Event#EVENT</a>
 <a id="#(MANTIS)._navalOwnShots" ><strong>MANTIS._navalOwnShots</strong></a>
     
 
-
-    
-<p> missiles in flight fired BY managed ships (held RED until they are gone)</p>
 
 </div>
 
@@ -8124,61 +8097,6 @@ Have a look at the class <a href="Core.Event.html##(EVENT)">Core.Event#EVENT</a>
 <a id="#(MANTIS).logsamstatus" ><strong>MANTIS.logsamstatus</strong></a>
     
 <p>Log SAM status in dcs.log every cycle if true.</p>
-
-</div>
-
-</div>   
-<div>   
-        <div class="w3-card-2 w3-padding-small w3-margin-top">
-
-    #number
-<a id="#(MANTIS).maxclassic" ><strong>MANTIS.maxclassic</strong></a>
-    
-
-
-</div>
-
-</div>   
-<div>   
-        <div class="w3-card-2 w3-padding-small w3-margin-top">
-
-    #number
-<a id="#(MANTIS).maxlongrange" ><strong>MANTIS.maxlongrange</strong></a>
-    
-
-
-</div>
-
-</div>   
-<div>   
-        <div class="w3-card-2 w3-padding-small w3-margin-top">
-
-    #number
-<a id="#(MANTIS).maxmidrange" ><strong>MANTIS.maxmidrange</strong></a>
-    
-
-
-</div>
-
-</div>   
-<div>   
-        <div class="w3-card-2 w3-padding-small w3-margin-top">
-
-    #number
-<a id="#(MANTIS).maxpointdefrange" ><strong>MANTIS.maxpointdefrange</strong></a>
-    
-
-
-</div>
-
-</div>   
-<div>   
-        <div class="w3-card-2 w3-padding-small w3-margin-top">
-
-    #number
-<a id="#(MANTIS).maxshortrange" ><strong>MANTIS.maxshortrange</strong></a>
-    
-
 
 </div>
 
@@ -17309,17 +17227,6 @@ set, and drift can be detected via GetAlarmstate().</p>
 <div>   
         <div class="w3-card-2 w3-padding-small w3-margin-top">
 
-    
-<a id="#(MANTIS).AWACS_Prefix" ><strong>MANTIS.AWACS_Prefix</strong></a>
-    
-
-
-</div>
-
-</div>   
-<div>   
-        <div class="w3-card-2 w3-padding-small w3-margin-top">
-
     #table
 <a id="#(MANTIS).AcceptZones" ><strong>MANTIS.AcceptZones</strong></a>
     
@@ -17441,10 +17348,13 @@ set, and drift can be detected via GetAlarmstate().</p>
 <div>   
         <div class="w3-card-2 w3-padding-small w3-margin-top">
 
-    
+    #number
 <a id="#(MANTIS).DecoyHold" ><strong>MANTIS.DecoyHold</strong></a>
     
 
+
+    
+<p> seconds a decoy keeps radiating after its protected site went dark or was attacked by ARMs</p>
 
 </div>
 
@@ -17467,17 +17377,6 @@ set, and drift can be detected via GetAlarmstate().</p>
 <a id="#(MANTIS).DetectAccousticCategories" ><strong>MANTIS.DetectAccousticCategories</strong></a>
     
 <p>We can hear these categories.</p>
-
-</div>
-
-</div>   
-<div>   
-        <div class="w3-card-2 w3-padding-small w3-margin-top">
-
-    
-<a id="#(MANTIS).DetectAccousticPlayersOnly" ><strong>MANTIS.DetectAccousticPlayersOnly</strong></a>
-    
-
 
 </div>
 
@@ -17668,34 +17567,6 @@ set, and drift can be detected via GetAlarmstate().</p>
         <div class="w3-card-2 w3-padding-small w3-margin-top">
 
     #boolean
-<a id="#(MANTIS).NavalAutonomy" ><strong>MANTIS.NavalAutonomy</strong></a>
-    
-
-
-    
-<p> ship groups outside EWR radar coverage go alarm RED and search autonomously (see SetNavalAutonomy)</p>
-
-</div>
-
-</div>   
-<div>   
-        <div class="w3-card-2 w3-padding-small w3-margin-top">
-
-    #number
-<a id="#(MANTIS).NavalAutonomyRadius" ><strong>MANTIS.NavalAutonomyRadius</strong></a>
-    
-
-
-    
-<p> meters; a ship group within this distance of an alive EWR group counts as covered</p>
-
-</div>
-
-</div>   
-<div>   
-        <div class="w3-card-2 w3-padding-small w3-margin-top">
-
-    #boolean
 <a id="#(MANTIS).NavalMissileDefense" ><strong>MANTIS.NavalMissileDefense</strong></a>
     
 
@@ -17779,10 +17650,13 @@ set, and drift can be detected via GetAlarmstate().</p>
 <div>   
         <div class="w3-card-2 w3-padding-small w3-margin-top">
 
-    #boolean
+    #number
 <a id="#(MANTIS).NavalROE" ><strong>MANTIS.NavalROE</strong></a>
     
 
+
+    
+<p> ENUMS.ROE.OpenFire; ROE MANTIS gives managed NAVYGROUPs (false = do not touch ROE) -- see SetNavalROE</p>
 
 </div>
 
@@ -17790,13 +17664,10 @@ set, and drift can be detected via GetAlarmstate().</p>
 <div>   
         <div class="w3-card-2 w3-padding-small w3-margin-top">
 
-    #number
+    
 <a id="#(MANTIS).NavalRedHold" ><strong>MANTIS.NavalRedHold</strong></a>
     
 
-
-    
-<p> seconds; minimum time a ship stays active after its last trigger (contact, surface, hit, own missile) -- see SetNavalRedHold</p>
 
 </div>
 
@@ -17851,43 +17722,69 @@ set, and drift can be detected via GetAlarmstate().</p>
 <div>   
         <div class="w3-card-2 w3-padding-small w3-margin-top">
 
+    #boolean
+<a id="#(MANTIS).SAMScoot" ><strong>MANTIS.SAMScoot</strong></a>
     
+
+
+    
+<p> shoot and scoot for mobile SAM sites, see SetSAMShootAndScoot</p>
+
+</div>
+
+</div>   
+<div>   
+        <div class="w3-card-2 w3-padding-small w3-margin-top">
+
+    #number
 <a id="#(MANTIS).SAMScootDelay" ><strong>MANTIS.SAMScootDelay</strong></a>
     
 
 
+    
+<p> seconds after the last own shot before the site moves</p>
+
 </div>
 
 </div>   
 <div>   
         <div class="w3-card-2 w3-padding-small w3-margin-top">
 
-    
+    #number
 <a id="#(MANTIS).SAMScootHold" ><strong>MANTIS.SAMScootHold</strong></a>
     
 
 
+    
+<p> seconds the site stays dark and unmanaged while moving</p>
+
 </div>
 
 </div>   
 <div>   
         <div class="w3-card-2 w3-padding-small w3-margin-top">
 
-    
+    #number
 <a id="#(MANTIS).SAMScootRadius" ><strong>MANTIS.SAMScootRadius</strong></a>
     
 
 
+    
+<p> meters</p>
+
 </div>
 
 </div>   
 <div>   
         <div class="w3-card-2 w3-padding-small w3-margin-top">
 
-    
+    #number
 <a id="#(MANTIS).SAMScootSpeed" ><strong>MANTIS.SAMScootSpeed</strong></a>
     
 
+
+    
+<p> km/h</p>
 
 </div>
 
@@ -18383,9 +18280,6 @@ set, and drift can be detected via GetAlarmstate().</p>
     
 
 
-    
-<p> inbound missiles currently being tracked</p>
-
 </div>
 
 </div>   
@@ -18396,9 +18290,6 @@ set, and drift can be detected via GetAlarmstate().</p>
 <a id="#(MANTIS)._navalOwnShots" ><strong>MANTIS._navalOwnShots</strong></a>
     
 
-
-    
-<p> missiles in flight fired BY managed ships (held RED until they are gone)</p>
 
 </div>
 
@@ -18716,61 +18607,6 @@ set, and drift can be detected via GetAlarmstate().</p>
 <a id="#(MANTIS).logsamstatus" ><strong>MANTIS.logsamstatus</strong></a>
     
 <p>Log SAM status in dcs.log every cycle if true.</p>
-
-</div>
-
-</div>   
-<div>   
-        <div class="w3-card-2 w3-padding-small w3-margin-top">
-
-    #number
-<a id="#(MANTIS).maxclassic" ><strong>MANTIS.maxclassic</strong></a>
-    
-
-
-</div>
-
-</div>   
-<div>   
-        <div class="w3-card-2 w3-padding-small w3-margin-top">
-
-    #number
-<a id="#(MANTIS).maxlongrange" ><strong>MANTIS.maxlongrange</strong></a>
-    
-
-
-</div>
-
-</div>   
-<div>   
-        <div class="w3-card-2 w3-padding-small w3-margin-top">
-
-    #number
-<a id="#(MANTIS).maxmidrange" ><strong>MANTIS.maxmidrange</strong></a>
-    
-
-
-</div>
-
-</div>   
-<div>   
-        <div class="w3-card-2 w3-padding-small w3-margin-top">
-
-    #number
-<a id="#(MANTIS).maxpointdefrange" ><strong>MANTIS.maxpointdefrange</strong></a>
-    
-
-
-</div>
-
-</div>   
-<div>   
-        <div class="w3-card-2 w3-padding-small w3-margin-top">
-
-    #number
-<a id="#(MANTIS).maxshortrange" ><strong>MANTIS.maxshortrange</strong></a>
-    
-
 
 </div>
 

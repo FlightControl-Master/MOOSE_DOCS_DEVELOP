@@ -2118,7 +2118,7 @@ with a lateral offset to maintain 2 km spacing.</p>
           <tr class="w3-border">
             <td class="name w3-half w3-container" style="word-wrap: break-word"><p><a href="##(REDGCI2v2)._perp_left">REDGCI2v2:_perp_left(dx, dz)</a></p></td>
             <td class="summary w3-half w3-container" style="word-wrap: break-word">
-<p>[Internal]Compute perpendicular vector (90° left of heading dx,dz), normalised.</p>
+<p>[Internal] Compute the unit vector perpendicular to (dx, dz): (-dz, dx) / length.</p>
 </td>
           </tr>
           <tr class="w3-border">
@@ -3179,6 +3179,28 @@ Have a look at the class <a href="Core.Event.html##(EVENT)">Core.Event#EVENT</a>
         <div class="w3-card-2 w3-padding-small w3-margin-top">
 
     
+<a id="#(REDGCI2v2).Callsign1" ><strong>REDGCI2v2.Callsign1</strong></a>
+    
+
+
+</div>
+
+</div>   
+<div>   
+        <div class="w3-card-2 w3-padding-small w3-margin-top">
+
+    
+<a id="#(REDGCI2v2).Callsign2" ><strong>REDGCI2v2.Callsign2</strong></a>
+    
+
+
+</div>
+
+</div>   
+<div>   
+        <div class="w3-card-2 w3-padding-small w3-margin-top">
+
+    
 <a id="#(REDGCI2v2).ChannelCallFreq" ><strong>REDGCI2v2.ChannelCallFreq</strong></a>
     
 
@@ -3202,17 +3224,6 @@ Have a look at the class <a href="Core.Event.html##(EVENT)">Core.Event#EVENT</a>
 
     #string
 <a id="#(REDGCI2v2).ClassName" ><strong>REDGCI2v2.ClassName</strong></a>
-    
-
-
-</div>
-
-</div>   
-<div>   
-        <div class="w3-card-2 w3-padding-small w3-margin-top">
-
-    #boolean
-<a id="#(REDGCI2v2).Debug" ><strong>REDGCI2v2.Debug</strong></a>
     
 
 
@@ -3266,10 +3277,24 @@ Have a look at the class <a href="Core.Event.html##(EVENT)">Core.Event#EVENT</a>
 <div>   
         <div class="w3-card-2 w3-padding-small w3-margin-top">
 
-    
-<a id="#(REDGCI2v2).HomeBaseName" ><strong>REDGCI2v2.HomeBaseName</strong></a>
+    #boolean
+<a id="#(REDGCI2v2).IsAIPlane" ><strong>REDGCI2v2.IsAIPlane</strong></a>
     
 
+
+</div>
+
+</div>   
+<div>   
+        <div class="w3-card-2 w3-padding-small w3-margin-top">
+
+    #string
+<a id="#(REDGCI2v2).Locale" ><strong>REDGCI2v2.Locale</strong></a>
+    
+
+
+    
+<p> ── Shared configuration defaults (mirrored to sub-instances) ──</p>
 
 </div>
 
@@ -3529,6 +3554,28 @@ to normal intercept guidance (default 7 ticks = 70s at 10s interval)</p>
 <div>   
         <div class="w3-card-2 w3-padding-small w3-margin-top">
 
+    #number
+<a id="#(REDGCI2v2).TickInterval" ><strong>REDGCI2v2.TickInterval</strong></a>
+    
+
+
+</div>
+
+</div>   
+<div>   
+        <div class="w3-card-2 w3-padding-small w3-margin-top">
+
+    #number
+<a id="#(REDGCI2v2).TxRepeatInterval" ><strong>REDGCI2v2.TxRepeatInterval</strong></a>
+    
+
+
+</div>
+
+</div>   
+<div>   
+        <div class="w3-card-2 w3-padding-small w3-margin-top">
+
     #string
 <a id="#(REDGCI2v2)._Fixed_Tactic" ><strong>REDGCI2v2._Fixed_Tactic</strong></a>
     
@@ -3572,6 +3619,17 @@ to normal intercept guidance (default 7 ticks = 70s at 10s interval)</p>
 
     
 <p>if self.IsAIPlane == true then FreqOffset = 0.5 end</p>
+
+</div>
+
+</div>   
+<div>   
+        <div class="w3-card-2 w3-padding-small w3-margin-top">
+
+    #number
+<a id="#(REDGCI2v2)._missilerangeflag" ><strong>REDGCI2v2._missilerangeflag</strong></a>
+    
+
 
 </div>
 
@@ -5268,7 +5326,11 @@ with a lateral offset to maintain 2 km spacing.</p>
 <h2><a id="#(REDGCI2v2)._perp_left" ><strong>REDGCI2v2:_perp_left(dx, dz)</strong></a></h2>
 </div>
     
-<p>[Internal]Compute perpendicular vector (90° left of heading dx,dz), normalised.</p>
+<p>[Internal] Compute the unit vector perpendicular to (dx, dz): (-dz, dx) / length.</p>
+
+    
+<p>Note: in DCS coordinates (x = North, z = East) this is 90° to the <strong>right</strong> of the direction (North → East),
+despite the name. Only used by _PushFormationVector (which is currently not called).</p>
 
 <div id= "#Functions##_perp_left" class="w3-show w3-white">
   <div class="w3-container w3-white" id="functiontype">
@@ -5570,6 +5632,28 @@ Handles: target reassignment, tactic selection, formation VECTOR, split at COMMI
         <div class="w3-card-2 w3-padding-small w3-margin-top">
 
     
+<a id="#(REDGCI2v2).Callsign1" ><strong>REDGCI2v2.Callsign1</strong></a>
+    
+
+
+</div>
+
+</div>   
+<div>   
+        <div class="w3-card-2 w3-padding-small w3-margin-top">
+
+    
+<a id="#(REDGCI2v2).Callsign2" ><strong>REDGCI2v2.Callsign2</strong></a>
+    
+
+
+</div>
+
+</div>   
+<div>   
+        <div class="w3-card-2 w3-padding-small w3-margin-top">
+
+    
 <a id="#(REDGCI2v2).ChannelCallFreq" ><strong>REDGCI2v2.ChannelCallFreq</strong></a>
     
 
@@ -5593,17 +5677,6 @@ Handles: target reassignment, tactic selection, formation VECTOR, split at COMMI
 
     #string
 <a id="#(REDGCI2v2).ClassName" ><strong>REDGCI2v2.ClassName</strong></a>
-    
-
-
-</div>
-
-</div>   
-<div>   
-        <div class="w3-card-2 w3-padding-small w3-margin-top">
-
-    #boolean
-<a id="#(REDGCI2v2).Debug" ><strong>REDGCI2v2.Debug</strong></a>
     
 
 
@@ -5657,10 +5730,24 @@ Handles: target reassignment, tactic selection, formation VECTOR, split at COMMI
 <div>   
         <div class="w3-card-2 w3-padding-small w3-margin-top">
 
-    
-<a id="#(REDGCI2v2).HomeBaseName" ><strong>REDGCI2v2.HomeBaseName</strong></a>
+    #boolean
+<a id="#(REDGCI2v2).IsAIPlane" ><strong>REDGCI2v2.IsAIPlane</strong></a>
     
 
+
+</div>
+
+</div>   
+<div>   
+        <div class="w3-card-2 w3-padding-small w3-margin-top">
+
+    #string
+<a id="#(REDGCI2v2).Locale" ><strong>REDGCI2v2.Locale</strong></a>
+    
+
+
+    
+<p> ── Shared configuration defaults (mirrored to sub-instances) ──</p>
 
 </div>
 
@@ -5920,6 +6007,28 @@ to normal intercept guidance (default 7 ticks = 70s at 10s interval)</p>
 <div>   
         <div class="w3-card-2 w3-padding-small w3-margin-top">
 
+    #number
+<a id="#(REDGCI2v2).TickInterval" ><strong>REDGCI2v2.TickInterval</strong></a>
+    
+
+
+</div>
+
+</div>   
+<div>   
+        <div class="w3-card-2 w3-padding-small w3-margin-top">
+
+    #number
+<a id="#(REDGCI2v2).TxRepeatInterval" ><strong>REDGCI2v2.TxRepeatInterval</strong></a>
+    
+
+
+</div>
+
+</div>   
+<div>   
+        <div class="w3-card-2 w3-padding-small w3-margin-top">
+
     #string
 <a id="#(REDGCI2v2)._Fixed_Tactic" ><strong>REDGCI2v2._Fixed_Tactic</strong></a>
     
@@ -5963,6 +6072,17 @@ to normal intercept guidance (default 7 ticks = 70s at 10s interval)</p>
 
     
 <p>if self.IsAIPlane == true then FreqOffset = 0.5 end</p>
+
+</div>
+
+</div>   
+<div>   
+        <div class="w3-card-2 w3-padding-small w3-margin-top">
+
+    #number
+<a id="#(REDGCI2v2)._missilerangeflag" ><strong>REDGCI2v2._missilerangeflag</strong></a>
+    
+
 
 </div>
 
@@ -7529,6 +7649,28 @@ to normal intercept guidance (default 7 ticks = 70s at 10s interval)</p>
         <div class="w3-card-2 w3-padding-small w3-margin-top">
 
     
+<a id="#(REDGCI2v2).Callsign1" ><strong>REDGCI2v2.Callsign1</strong></a>
+    
+
+
+</div>
+
+</div>   
+<div>   
+        <div class="w3-card-2 w3-padding-small w3-margin-top">
+
+    
+<a id="#(REDGCI2v2).Callsign2" ><strong>REDGCI2v2.Callsign2</strong></a>
+    
+
+
+</div>
+
+</div>   
+<div>   
+        <div class="w3-card-2 w3-padding-small w3-margin-top">
+
+    
 <a id="#(REDGCI2v2).ChannelCallFreq" ><strong>REDGCI2v2.ChannelCallFreq</strong></a>
     
 
@@ -7552,17 +7694,6 @@ to normal intercept guidance (default 7 ticks = 70s at 10s interval)</p>
 
     #string
 <a id="#(REDGCI2v2).ClassName" ><strong>REDGCI2v2.ClassName</strong></a>
-    
-
-
-</div>
-
-</div>   
-<div>   
-        <div class="w3-card-2 w3-padding-small w3-margin-top">
-
-    #boolean
-<a id="#(REDGCI2v2).Debug" ><strong>REDGCI2v2.Debug</strong></a>
     
 
 
@@ -7616,10 +7747,24 @@ to normal intercept guidance (default 7 ticks = 70s at 10s interval)</p>
 <div>   
         <div class="w3-card-2 w3-padding-small w3-margin-top">
 
-    
-<a id="#(REDGCI2v2).HomeBaseName" ><strong>REDGCI2v2.HomeBaseName</strong></a>
+    #boolean
+<a id="#(REDGCI2v2).IsAIPlane" ><strong>REDGCI2v2.IsAIPlane</strong></a>
     
 
+
+</div>
+
+</div>   
+<div>   
+        <div class="w3-card-2 w3-padding-small w3-margin-top">
+
+    #string
+<a id="#(REDGCI2v2).Locale" ><strong>REDGCI2v2.Locale</strong></a>
+    
+
+
+    
+<p> ── Shared configuration defaults (mirrored to sub-instances) ──</p>
 
 </div>
 
@@ -7879,6 +8024,28 @@ to normal intercept guidance (default 7 ticks = 70s at 10s interval)</p>
 <div>   
         <div class="w3-card-2 w3-padding-small w3-margin-top">
 
+    #number
+<a id="#(REDGCI2v2).TickInterval" ><strong>REDGCI2v2.TickInterval</strong></a>
+    
+
+
+</div>
+
+</div>   
+<div>   
+        <div class="w3-card-2 w3-padding-small w3-margin-top">
+
+    #number
+<a id="#(REDGCI2v2).TxRepeatInterval" ><strong>REDGCI2v2.TxRepeatInterval</strong></a>
+    
+
+
+</div>
+
+</div>   
+<div>   
+        <div class="w3-card-2 w3-padding-small w3-margin-top">
+
     #string
 <a id="#(REDGCI2v2)._Fixed_Tactic" ><strong>REDGCI2v2._Fixed_Tactic</strong></a>
     
@@ -7922,6 +8089,17 @@ to normal intercept guidance (default 7 ticks = 70s at 10s interval)</p>
 
     
 <p>if self.IsAIPlane == true then FreqOffset = 0.5 end</p>
+
+</div>
+
+</div>   
+<div>   
+        <div class="w3-card-2 w3-padding-small w3-margin-top">
+
+    #number
+<a id="#(REDGCI2v2)._missilerangeflag" ><strong>REDGCI2v2._missilerangeflag</strong></a>
+    
+
 
 </div>
 
