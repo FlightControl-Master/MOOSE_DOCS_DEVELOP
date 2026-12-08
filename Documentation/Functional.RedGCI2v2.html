@@ -1636,7 +1636,7 @@ REDGCI2v2 adds the flight level logic on top:</p>
           <tr class="w3-border">
             <td class="name w3-half w3-container" style="word-wrap: break-word"><p><a href="##(REDGCI2v2).EnableSRSAutoTranslate">REDGCI2v2:EnableSRSAutoTranslate(languagecode, provider)</a></p></td>
             <td class="summary w3-half w3-container" style="word-wrap: break-word">
-<p>Enable SRS autotranslation, do not forget to set voices according to language! Requires HOUND as SRS backend!</p>
+<p>Enable SRS autotranslation, do not forget to set voices according to language! Requires HOUND as SRS backend (see SetSRSBackend)!</p>
 </td>
           </tr>
           <tr class="w3-border">
@@ -1803,6 +1803,12 @@ to normal intercept guidance (default 7 ticks = 70s at 10s interval)</p>
 </td>
           </tr>
           <tr class="w3-border">
+            <td class="name w3-half w3-container" style="word-wrap: break-word"><p><a href="##(REDGCI2v2).SRSBackend">REDGCI2v2.SRSBackend</a></p></td>
+            <td class="summary w3-half w3-container" style="word-wrap: break-word">
+
+</td>
+          </tr>
+          <tr class="w3-border">
             <td class="name w3-half w3-container" style="word-wrap: break-word"><p><a href="##(REDGCI2v2).SRSCulture">REDGCI2v2.SRSCulture</a></p></td>
             <td class="summary w3-half w3-container" style="word-wrap: break-word">
 
@@ -1938,6 +1944,12 @@ to normal intercept guidance (default 7 ticks = 70s at 10s interval)</p>
             <td class="name w3-half w3-container" style="word-wrap: break-word"><p><a href="##(REDGCI2v2).SetSRS">REDGCI2v2:SetSRS(Path, Frequency, Modulation, Culture, Voice, Port, Speed)</a></p></td>
             <td class="summary w3-half w3-container" style="word-wrap: break-word">
 <p> Set SRS</p>
+</td>
+          </tr>
+          <tr class="w3-border">
+            <td class="name w3-half w3-container" style="word-wrap: break-word"><p><a href="##(REDGCI2v2).SetSRSBackend">REDGCI2v2:SetSRSBackend(Backend)</a></p></td>
+            <td class="summary w3-half w3-container" style="word-wrap: break-word">
+<p>Set the SRS backend for both GCIs (see REDGCI:SetSRSBackend).</p>
 </td>
           </tr>
           <tr class="w3-border">
@@ -3179,28 +3191,6 @@ Have a look at the class <a href="Core.Event.html##(EVENT)">Core.Event#EVENT</a>
         <div class="w3-card-2 w3-padding-small w3-margin-top">
 
     
-<a id="#(REDGCI2v2).Callsign1" ><strong>REDGCI2v2.Callsign1</strong></a>
-    
-
-
-</div>
-
-</div>   
-<div>   
-        <div class="w3-card-2 w3-padding-small w3-margin-top">
-
-    
-<a id="#(REDGCI2v2).Callsign2" ><strong>REDGCI2v2.Callsign2</strong></a>
-    
-
-
-</div>
-
-</div>   
-<div>   
-        <div class="w3-card-2 w3-padding-small w3-margin-top">
-
-    
 <a id="#(REDGCI2v2).ChannelCallFreq" ><strong>REDGCI2v2.ChannelCallFreq</strong></a>
     
 
@@ -3277,24 +3267,10 @@ Have a look at the class <a href="Core.Event.html##(EVENT)">Core.Event#EVENT</a>
 <div>   
         <div class="w3-card-2 w3-padding-small w3-margin-top">
 
-    #boolean
-<a id="#(REDGCI2v2).IsAIPlane" ><strong>REDGCI2v2.IsAIPlane</strong></a>
+    
+<a id="#(REDGCI2v2).HomeBaseName" ><strong>REDGCI2v2.HomeBaseName</strong></a>
     
 
-
-</div>
-
-</div>   
-<div>   
-        <div class="w3-card-2 w3-padding-small w3-margin-top">
-
-    #string
-<a id="#(REDGCI2v2).Locale" ><strong>REDGCI2v2.Locale</strong></a>
-    
-
-
-    
-<p> ── Shared configuration defaults (mirrored to sub-instances) ──</p>
 
 </div>
 
@@ -3427,21 +3403,13 @@ to normal intercept guidance (default 7 ticks = 70s at 10s interval)</p>
 <div>   
         <div class="w3-card-2 w3-padding-small w3-margin-top">
 
-    #string
-<a id="#(REDGCI2v2).SRSCulture" ><strong>REDGCI2v2.SRSCulture</strong></a>
+    
+<a id="#(REDGCI2v2).SRSBackend" ><strong>REDGCI2v2.SRSBackend</strong></a>
     
 
 
-</div>
-
-</div>   
-<div>   
-        <div class="w3-card-2 w3-padding-small w3-margin-top">
-
-    #number
-<a id="#(REDGCI2v2).SRSFreq" ><strong>REDGCI2v2.SRSFreq</strong></a>
     
-
+<p> Fix: new. Passed on to the sub-GCIs in _MakeGCI.</p>
 
 </div>
 
@@ -3450,29 +3418,7 @@ to normal intercept guidance (default 7 ticks = 70s at 10s interval)</p>
         <div class="w3-card-2 w3-padding-small w3-margin-top">
 
     
-<a id="#(REDGCI2v2).SRSMod" ><strong>REDGCI2v2.SRSMod</strong></a>
-    
-
-
-</div>
-
-</div>   
-<div>   
-        <div class="w3-card-2 w3-padding-small w3-margin-top">
-
-    #number
-<a id="#(REDGCI2v2).SRSPort" ><strong>REDGCI2v2.SRSPort</strong></a>
-    
-
-
-</div>
-
-</div>   
-<div>   
-        <div class="w3-card-2 w3-padding-small w3-margin-top">
-
-    
-<a id="#(REDGCI2v2).SRSVoice" ><strong>REDGCI2v2.SRSVoice</strong></a>
+<a id="#(REDGCI2v2).SRSPath" ><strong>REDGCI2v2.SRSPath</strong></a>
     
 
 
@@ -3554,28 +3500,6 @@ to normal intercept guidance (default 7 ticks = 70s at 10s interval)</p>
 <div>   
         <div class="w3-card-2 w3-padding-small w3-margin-top">
 
-    #number
-<a id="#(REDGCI2v2).TickInterval" ><strong>REDGCI2v2.TickInterval</strong></a>
-    
-
-
-</div>
-
-</div>   
-<div>   
-        <div class="w3-card-2 w3-padding-small w3-margin-top">
-
-    #number
-<a id="#(REDGCI2v2).TxRepeatInterval" ><strong>REDGCI2v2.TxRepeatInterval</strong></a>
-    
-
-
-</div>
-
-</div>   
-<div>   
-        <div class="w3-card-2 w3-padding-small w3-margin-top">
-
     #string
 <a id="#(REDGCI2v2)._Fixed_Tactic" ><strong>REDGCI2v2._Fixed_Tactic</strong></a>
     
@@ -3593,7 +3517,7 @@ to normal intercept guidance (default 7 ticks = 70s at 10s interval)</p>
 
 
     
-<p> Initial target assignment (may be reassigned later)</p>
+<p> 2v1: both fighters on single target</p>
 
 </div>
 
@@ -3619,17 +3543,6 @@ to normal intercept guidance (default 7 ticks = 70s at 10s interval)</p>
 
     
 <p>if self.IsAIPlane == true then FreqOffset = 0.5 end</p>
-
-</div>
-
-</div>   
-<div>   
-        <div class="w3-card-2 w3-padding-small w3-margin-top">
-
-    #number
-<a id="#(REDGCI2v2)._missilerangeflag" ><strong>REDGCI2v2._missilerangeflag</strong></a>
-    
-
 
 </div>
 
@@ -3712,7 +3625,7 @@ to normal intercept guidance (default 7 ticks = 70s at 10s interval)</p>
 <h2><a id="#(REDGCI2v2).EnableSRSAutoTranslate" ><strong>REDGCI2v2:EnableSRSAutoTranslate(languagecode, provider)</strong></a></h2>
 </div>
     
-<p>Enable SRS autotranslation, do not forget to set voices according to language! Requires HOUND as SRS backend!</p>
+<p>Enable SRS autotranslation, do not forget to set voices according to language! Requires HOUND as SRS backend (see SetSRSBackend)!</p>
 
 <div id= "#Functions##EnableSRSAutoTranslate" class="w3-show w3-white">
   <div class="w3-container w3-white" id="functiontype">
@@ -4620,6 +4533,50 @@ Set PilotCallsign to nil (default) to disable pilot ACKs entirely.</p>
               <p></p>
           </div>
         </div>
+</div>
+
+</div>
+</div>
+
+        <div class="w3-card-2 w3-padding-small w3-margin-top">
+
+<div class="w3-theme-l2">
+<h2><a id="#(REDGCI2v2).SetSRSBackend" ><strong>REDGCI2v2:SetSRSBackend(Backend)</strong></a></h2>
+</div>
+    
+<p>Set the SRS backend for both GCIs (see REDGCI:SetSRSBackend).</p>
+
+<div id= "#Functions##SetSRSBackend" class="w3-show w3-white">
+  <div class="w3-container w3-white" id="functiontype">
+   <h2><strong>Defined in:</strong></h2>
+   <div class="w3-margin-left">
+<p>REDGCI2v2</p>
+</div>
+    <h2><strong>Parameter:</strong></h2>
+        <div class="w3-row w3-margin-left w3-border-bottom w3-border-l2">
+          <div class="w3-half">
+            <p>
+                #string
+            <strong><strong>Backend</strong></strong>
+            </p>
+          </div>
+          <div class="w3-half">
+              
+<p><code>MSRS.Backend.SRSEXE</code>, <code>MSRS.Backend.GRPC</code> or <code>MSRS.Backend.HOUND</code>. nil = MSRS default.</p>
+
+          </div>
+        </div>
+    <h2><strong>Return value:</strong></h2>
+    <div class="w3-row w3-border-bottom w3-margin-left">
+      <div class="w3-half">
+        <p><a href="##(REDGCI2v2)">#REDGCI2v2</a>:</p>
+      </div>
+      <div class="w3-half">
+        
+<p>self</p>
+
+      </div>
+    </div>
 </div>
 
 </div>
@@ -5632,28 +5589,6 @@ Handles: target reassignment, tactic selection, formation VECTOR, split at COMMI
         <div class="w3-card-2 w3-padding-small w3-margin-top">
 
     
-<a id="#(REDGCI2v2).Callsign1" ><strong>REDGCI2v2.Callsign1</strong></a>
-    
-
-
-</div>
-
-</div>   
-<div>   
-        <div class="w3-card-2 w3-padding-small w3-margin-top">
-
-    
-<a id="#(REDGCI2v2).Callsign2" ><strong>REDGCI2v2.Callsign2</strong></a>
-    
-
-
-</div>
-
-</div>   
-<div>   
-        <div class="w3-card-2 w3-padding-small w3-margin-top">
-
-    
 <a id="#(REDGCI2v2).ChannelCallFreq" ><strong>REDGCI2v2.ChannelCallFreq</strong></a>
     
 
@@ -5730,24 +5665,10 @@ Handles: target reassignment, tactic selection, formation VECTOR, split at COMMI
 <div>   
         <div class="w3-card-2 w3-padding-small w3-margin-top">
 
-    #boolean
-<a id="#(REDGCI2v2).IsAIPlane" ><strong>REDGCI2v2.IsAIPlane</strong></a>
+    
+<a id="#(REDGCI2v2).HomeBaseName" ><strong>REDGCI2v2.HomeBaseName</strong></a>
     
 
-
-</div>
-
-</div>   
-<div>   
-        <div class="w3-card-2 w3-padding-small w3-margin-top">
-
-    #string
-<a id="#(REDGCI2v2).Locale" ><strong>REDGCI2v2.Locale</strong></a>
-    
-
-
-    
-<p> ── Shared configuration defaults (mirrored to sub-instances) ──</p>
 
 </div>
 
@@ -5880,21 +5801,13 @@ to normal intercept guidance (default 7 ticks = 70s at 10s interval)</p>
 <div>   
         <div class="w3-card-2 w3-padding-small w3-margin-top">
 
-    #string
-<a id="#(REDGCI2v2).SRSCulture" ><strong>REDGCI2v2.SRSCulture</strong></a>
+    
+<a id="#(REDGCI2v2).SRSBackend" ><strong>REDGCI2v2.SRSBackend</strong></a>
     
 
 
-</div>
-
-</div>   
-<div>   
-        <div class="w3-card-2 w3-padding-small w3-margin-top">
-
-    #number
-<a id="#(REDGCI2v2).SRSFreq" ><strong>REDGCI2v2.SRSFreq</strong></a>
     
-
+<p> Fix: new. Passed on to the sub-GCIs in _MakeGCI.</p>
 
 </div>
 
@@ -5903,29 +5816,7 @@ to normal intercept guidance (default 7 ticks = 70s at 10s interval)</p>
         <div class="w3-card-2 w3-padding-small w3-margin-top">
 
     
-<a id="#(REDGCI2v2).SRSMod" ><strong>REDGCI2v2.SRSMod</strong></a>
-    
-
-
-</div>
-
-</div>   
-<div>   
-        <div class="w3-card-2 w3-padding-small w3-margin-top">
-
-    #number
-<a id="#(REDGCI2v2).SRSPort" ><strong>REDGCI2v2.SRSPort</strong></a>
-    
-
-
-</div>
-
-</div>   
-<div>   
-        <div class="w3-card-2 w3-padding-small w3-margin-top">
-
-    
-<a id="#(REDGCI2v2).SRSVoice" ><strong>REDGCI2v2.SRSVoice</strong></a>
+<a id="#(REDGCI2v2).SRSPath" ><strong>REDGCI2v2.SRSPath</strong></a>
     
 
 
@@ -6007,28 +5898,6 @@ to normal intercept guidance (default 7 ticks = 70s at 10s interval)</p>
 <div>   
         <div class="w3-card-2 w3-padding-small w3-margin-top">
 
-    #number
-<a id="#(REDGCI2v2).TickInterval" ><strong>REDGCI2v2.TickInterval</strong></a>
-    
-
-
-</div>
-
-</div>   
-<div>   
-        <div class="w3-card-2 w3-padding-small w3-margin-top">
-
-    #number
-<a id="#(REDGCI2v2).TxRepeatInterval" ><strong>REDGCI2v2.TxRepeatInterval</strong></a>
-    
-
-
-</div>
-
-</div>   
-<div>   
-        <div class="w3-card-2 w3-padding-small w3-margin-top">
-
     #string
 <a id="#(REDGCI2v2)._Fixed_Tactic" ><strong>REDGCI2v2._Fixed_Tactic</strong></a>
     
@@ -6046,7 +5915,7 @@ to normal intercept guidance (default 7 ticks = 70s at 10s interval)</p>
 
 
     
-<p> Initial target assignment (may be reassigned later)</p>
+<p> 2v1: both fighters on single target</p>
 
 </div>
 
@@ -6072,17 +5941,6 @@ to normal intercept guidance (default 7 ticks = 70s at 10s interval)</p>
 
     
 <p>if self.IsAIPlane == true then FreqOffset = 0.5 end</p>
-
-</div>
-
-</div>   
-<div>   
-        <div class="w3-card-2 w3-padding-small w3-margin-top">
-
-    #number
-<a id="#(REDGCI2v2)._missilerangeflag" ><strong>REDGCI2v2._missilerangeflag</strong></a>
-    
-
 
 </div>
 
@@ -7649,28 +7507,6 @@ to normal intercept guidance (default 7 ticks = 70s at 10s interval)</p>
         <div class="w3-card-2 w3-padding-small w3-margin-top">
 
     
-<a id="#(REDGCI2v2).Callsign1" ><strong>REDGCI2v2.Callsign1</strong></a>
-    
-
-
-</div>
-
-</div>   
-<div>   
-        <div class="w3-card-2 w3-padding-small w3-margin-top">
-
-    
-<a id="#(REDGCI2v2).Callsign2" ><strong>REDGCI2v2.Callsign2</strong></a>
-    
-
-
-</div>
-
-</div>   
-<div>   
-        <div class="w3-card-2 w3-padding-small w3-margin-top">
-
-    
 <a id="#(REDGCI2v2).ChannelCallFreq" ><strong>REDGCI2v2.ChannelCallFreq</strong></a>
     
 
@@ -7747,24 +7583,10 @@ to normal intercept guidance (default 7 ticks = 70s at 10s interval)</p>
 <div>   
         <div class="w3-card-2 w3-padding-small w3-margin-top">
 
-    #boolean
-<a id="#(REDGCI2v2).IsAIPlane" ><strong>REDGCI2v2.IsAIPlane</strong></a>
+    
+<a id="#(REDGCI2v2).HomeBaseName" ><strong>REDGCI2v2.HomeBaseName</strong></a>
     
 
-
-</div>
-
-</div>   
-<div>   
-        <div class="w3-card-2 w3-padding-small w3-margin-top">
-
-    #string
-<a id="#(REDGCI2v2).Locale" ><strong>REDGCI2v2.Locale</strong></a>
-    
-
-
-    
-<p> ── Shared configuration defaults (mirrored to sub-instances) ──</p>
 
 </div>
 
@@ -7897,21 +7719,13 @@ to normal intercept guidance (default 7 ticks = 70s at 10s interval)</p>
 <div>   
         <div class="w3-card-2 w3-padding-small w3-margin-top">
 
-    #string
-<a id="#(REDGCI2v2).SRSCulture" ><strong>REDGCI2v2.SRSCulture</strong></a>
+    
+<a id="#(REDGCI2v2).SRSBackend" ><strong>REDGCI2v2.SRSBackend</strong></a>
     
 
 
-</div>
-
-</div>   
-<div>   
-        <div class="w3-card-2 w3-padding-small w3-margin-top">
-
-    #number
-<a id="#(REDGCI2v2).SRSFreq" ><strong>REDGCI2v2.SRSFreq</strong></a>
     
-
+<p> Fix: new. Passed on to the sub-GCIs in _MakeGCI.</p>
 
 </div>
 
@@ -7920,29 +7734,7 @@ to normal intercept guidance (default 7 ticks = 70s at 10s interval)</p>
         <div class="w3-card-2 w3-padding-small w3-margin-top">
 
     
-<a id="#(REDGCI2v2).SRSMod" ><strong>REDGCI2v2.SRSMod</strong></a>
-    
-
-
-</div>
-
-</div>   
-<div>   
-        <div class="w3-card-2 w3-padding-small w3-margin-top">
-
-    #number
-<a id="#(REDGCI2v2).SRSPort" ><strong>REDGCI2v2.SRSPort</strong></a>
-    
-
-
-</div>
-
-</div>   
-<div>   
-        <div class="w3-card-2 w3-padding-small w3-margin-top">
-
-    
-<a id="#(REDGCI2v2).SRSVoice" ><strong>REDGCI2v2.SRSVoice</strong></a>
+<a id="#(REDGCI2v2).SRSPath" ><strong>REDGCI2v2.SRSPath</strong></a>
     
 
 
@@ -8024,28 +7816,6 @@ to normal intercept guidance (default 7 ticks = 70s at 10s interval)</p>
 <div>   
         <div class="w3-card-2 w3-padding-small w3-margin-top">
 
-    #number
-<a id="#(REDGCI2v2).TickInterval" ><strong>REDGCI2v2.TickInterval</strong></a>
-    
-
-
-</div>
-
-</div>   
-<div>   
-        <div class="w3-card-2 w3-padding-small w3-margin-top">
-
-    #number
-<a id="#(REDGCI2v2).TxRepeatInterval" ><strong>REDGCI2v2.TxRepeatInterval</strong></a>
-    
-
-
-</div>
-
-</div>   
-<div>   
-        <div class="w3-card-2 w3-padding-small w3-margin-top">
-
     #string
 <a id="#(REDGCI2v2)._Fixed_Tactic" ><strong>REDGCI2v2._Fixed_Tactic</strong></a>
     
@@ -8063,7 +7833,7 @@ to normal intercept guidance (default 7 ticks = 70s at 10s interval)</p>
 
 
     
-<p> Initial target assignment (may be reassigned later)</p>
+<p> 2v1: both fighters on single target</p>
 
 </div>
 
@@ -8089,17 +7859,6 @@ to normal intercept guidance (default 7 ticks = 70s at 10s interval)</p>
 
     
 <p>if self.IsAIPlane == true then FreqOffset = 0.5 end</p>
-
-</div>
-
-</div>   
-<div>   
-        <div class="w3-card-2 w3-padding-small w3-margin-top">
-
-    #number
-<a id="#(REDGCI2v2)._missilerangeflag" ><strong>REDGCI2v2._missilerangeflag</strong></a>
-    
-
 
 </div>
 

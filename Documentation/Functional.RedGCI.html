@@ -1805,7 +1805,7 @@ Soviet airspace demanded centralized, efficient, high-throughput GCI control. Re
           <tr class="w3-border">
             <td class="name w3-half w3-container" style="word-wrap: break-word"><p><a href="##(REDGCI).EnableSRSAutoTranslate">REDGCI:EnableSRSAutoTranslate(languagecode, provider)</a></p></td>
             <td class="summary w3-half w3-container" style="word-wrap: break-word">
-<p>Enable SRS autotranslation, do not forget to set voices according to language! Requires HOUND as SRS backend!</p>
+<p>Enable SRS autotranslation, do not forget to set voices according to language! Requires HOUND as SRS backend (see SetSRSBackend)!</p>
 </td>
           </tr>
           <tr class="w3-border">
@@ -1930,6 +1930,12 @@ Soviet airspace demanded centralized, efficient, high-throughput GCI control. Re
           </tr>
           <tr class="w3-border">
             <td class="name w3-half w3-container" style="word-wrap: break-word"><p><a href="##(REDGCI).ReturnChannel">REDGCI.ReturnChannel</a></p></td>
+            <td class="summary w3-half w3-container" style="word-wrap: break-word">
+
+</td>
+          </tr>
+          <tr class="w3-border">
+            <td class="name w3-half w3-container" style="word-wrap: break-word"><p><a href="##(REDGCI).SRSBackend">REDGCI.SRSBackend</a></p></td>
             <td class="summary w3-half w3-container" style="word-wrap: break-word">
 
 </td>
@@ -2089,6 +2095,12 @@ before the GCI declares the intercept over.</p>
             <td class="name w3-half w3-container" style="word-wrap: break-word"><p><a href="##(REDGCI).SetSRS">REDGCI:SetSRS(Path, Frequency, Modulation, Culture, Voice, Port, Speed)</a></p></td>
             <td class="summary w3-half w3-container" style="word-wrap: break-word">
 <p>Configure SRS radio output.</p>
+</td>
+          </tr>
+          <tr class="w3-border">
+            <td class="name w3-half w3-container" style="word-wrap: break-word"><p><a href="##(REDGCI).SetSRSBackend">REDGCI:SetSRSBackend(Backend)</a></p></td>
+            <td class="summary w3-half w3-container" style="word-wrap: break-word">
+<p>Set the SRS backend used for the GCI and pilot voices.</p>
 </td>
           </tr>
           <tr class="w3-border">
@@ -3640,6 +3652,20 @@ Have a look at the class <a href="Core.Event.html##(EVENT)">Core.Event#EVENT</a>
 <div>   
         <div class="w3-card-2 w3-padding-small w3-margin-top">
 
+    #number
+<a id="#(REDGCI).EscapeTicks" ><strong>REDGCI.EscapeTicks</strong></a>
+    
+
+
+    
+<p> consecutive ticks with opening closure before the target counts as escaped</p>
+
+</div>
+
+</div>   
+<div>   
+        <div class="w3-card-2 w3-padding-small w3-margin-top">
+
     
 <a id="#(REDGCI).HomeBase" ><strong>REDGCI.HomeBase</strong></a>
     
@@ -3698,13 +3724,13 @@ Have a look at the class <a href="Core.Event.html##(EVENT)">Core.Event#EVENT</a>
 <div>   
         <div class="w3-card-2 w3-padding-small w3-margin-top">
 
-    #string
-<a id="#(REDGCI).Locale" ><strong>REDGCI.Locale</strong></a>
+    #number
+<a id="#(REDGCI).MaxPursuitRange" ><strong>REDGCI.MaxPursuitRange</strong></a>
     
 
 
     
-<p> ── Defaults ─────────────────────────────────────────────</p>
+<p> metres: beyond this range with opening closure the target counts as escaped</p>
 
 </div>
 
@@ -3723,8 +3749,8 @@ Have a look at the class <a href="Core.Event.html##(EVENT)">Core.Event#EVENT</a>
 <div>   
         <div class="w3-card-2 w3-padding-small w3-margin-top">
 
-    #string
-<a id="#(REDGCI).PilotSRSCulture" ><strong>REDGCI.PilotSRSCulture</strong></a>
+    
+<a id="#(REDGCI).PilotCallsign" ><strong>REDGCI.PilotCallsign</strong></a>
     
 
 
@@ -3736,17 +3762,6 @@ Have a look at the class <a href="Core.Event.html##(EVENT)">Core.Event#EVENT</a>
 
     
 <a id="#(REDGCI).PilotSRSSpeaker" ><strong>REDGCI.PilotSRSSpeaker</strong></a>
-    
-
-
-</div>
-
-</div>   
-<div>   
-        <div class="w3-card-2 w3-padding-small w3-margin-top">
-
-    
-<a id="#(REDGCI).PilotSRSVoice" ><strong>REDGCI.PilotSRSVoice</strong></a>
     
 
 
@@ -3808,7 +3823,51 @@ Have a look at the class <a href="Core.Event.html##(EVENT)">Core.Event#EVENT</a>
         <div class="w3-card-2 w3-padding-small w3-margin-top">
 
     
-<a id="#(REDGCI).SRSPath" ><strong>REDGCI.SRSPath</strong></a>
+<a id="#(REDGCI).SRSBackend" ><strong>REDGCI.SRSBackend</strong></a>
+    
+
+
+</div>
+
+</div>   
+<div>   
+        <div class="w3-card-2 w3-padding-small w3-margin-top">
+
+    #string
+<a id="#(REDGCI).SRSCulture" ><strong>REDGCI.SRSCulture</strong></a>
+    
+
+
+</div>
+
+</div>   
+<div>   
+        <div class="w3-card-2 w3-padding-small w3-margin-top">
+
+    #number
+<a id="#(REDGCI).SRSFreq" ><strong>REDGCI.SRSFreq</strong></a>
+    
+
+
+</div>
+
+</div>   
+<div>   
+        <div class="w3-card-2 w3-padding-small w3-margin-top">
+
+    
+<a id="#(REDGCI).SRSMod" ><strong>REDGCI.SRSMod</strong></a>
+    
+
+
+</div>
+
+</div>   
+<div>   
+        <div class="w3-card-2 w3-padding-small w3-margin-top">
+
+    #number
+<a id="#(REDGCI).SRSPort" ><strong>REDGCI.SRSPort</strong></a>
     
 
 
@@ -3820,6 +3879,17 @@ Have a look at the class <a href="Core.Event.html##(EVENT)">Core.Event#EVENT</a>
 
     
 <a id="#(REDGCI).SRSSpeaker" ><strong>REDGCI.SRSSpeaker</strong></a>
+    
+
+
+</div>
+
+</div>   
+<div>   
+        <div class="w3-card-2 w3-padding-small w3-margin-top">
+
+    
+<a id="#(REDGCI).SRSVoice" ><strong>REDGCI.SRSVoice</strong></a>
     
 
 
@@ -3898,6 +3968,17 @@ Have a look at the class <a href="Core.Event.html##(EVENT)">Core.Event#EVENT</a>
 <div>   
         <div class="w3-card-2 w3-padding-small w3-margin-top">
 
+    
+<a id="#(REDGCI)._gettext" ><strong>REDGCI._gettext</strong></a>
+    
+
+
+</div>
+
+</div>   
+<div>   
+        <div class="w3-card-2 w3-padding-small w3-margin-top">
+
     #table
 <a id="#(REDGCI)._last_tx" ><strong>REDGCI._last_tx</strong></a>
     
@@ -3956,58 +4037,8 @@ Have a look at the class <a href="Core.Event.html##(EVENT)">Core.Event#EVENT</a>
 <div>   
         <div class="w3-card-2 w3-padding-small w3-margin-top">
 
-    #number
-<a id="#(REDGCI)._missilerangeflag" ><strong>REDGCI._missilerangeflag</strong></a>
-    
-
-
-    
-<p> MAX_RANGE = 0, NEZ_RANGE = 1, HALF_WAY_RMAX_NEZ = 2, TARGET_THREAT_EST = 3, RANDOM_RANGE = 4. Defaults to 2.</p>
-
-</div>
-
-</div>   
-<div>   
-        <div class="w3-card-2 w3-padding-small w3-margin-top">
-
-    
-<a id="#(REDGCI)._msrs" ><strong>REDGCI._msrs</strong></a>
-    
-
-
-    
-<p> GCI controller voice</p>
-
-</div>
-
-</div>   
-<div>   
-        <div class="w3-card-2 w3-padding-small w3-margin-top">
-
     #table
 <a id="#(REDGCI)._pilot_flags" ><strong>REDGCI._pilot_flags</strong></a>
-    
-
-
-</div>
-
-</div>   
-<div>   
-        <div class="w3-card-2 w3-padding-small w3-margin-top">
-
-    
-<a id="#(REDGCI)._pilot_msrs" ><strong>REDGCI._pilot_msrs</strong></a>
-    
-
-
-</div>
-
-</div>   
-<div>   
-        <div class="w3-card-2 w3-padding-small w3-margin-top">
-
-    
-<a id="#(REDGCI)._pilot_queue" ><strong>REDGCI._pilot_queue</strong></a>
     
 
 
@@ -4030,39 +4061,6 @@ Have a look at the class <a href="Core.Event.html##(EVENT)">Core.Event#EVENT</a>
 
     #boolean
 <a id="#(REDGCI)._prev_wf" ><strong>REDGCI._prev_wf</strong></a>
-    
-
-
-</div>
-
-</div>   
-<div>   
-        <div class="w3-card-2 w3-padding-small w3-margin-top">
-
-    <a href="Sound.MSRS.html##(MSRSQUEUE)">Sound.MSRS#MSRSQUEUE</a>
-<a id="#(REDGCI)._srs_queue" ><strong>REDGCI._srs_queue</strong></a>
-    
-
-
-</div>
-
-</div>   
-<div>   
-        <div class="w3-card-2 w3-padding-small w3-margin-top">
-
-    
-<a id="#(REDGCI)._target_count" ><strong>REDGCI._target_count</strong></a>
-    
-
-
-</div>
-
-</div>   
-<div>   
-        <div class="w3-card-2 w3-padding-small w3-margin-top">
-
-    #string
-<a id="#(REDGCI)._target_type" ><strong>REDGCI._target_type</strong></a>
     
 
 
@@ -4125,7 +4123,7 @@ Have a look at the class <a href="Core.Event.html##(EVENT)">Core.Event#EVENT</a>
 <h2><a id="#(REDGCI).EnableSRSAutoTranslate" ><strong>REDGCI:EnableSRSAutoTranslate(languagecode, provider)</strong></a></h2>
 </div>
     
-<p>Enable SRS autotranslation, do not forget to set voices according to language! Requires HOUND as SRS backend!</p>
+<p>Enable SRS autotranslation, do not forget to set voices according to language! Requires HOUND as SRS backend (see SetSRSBackend)!</p>
 
 <div id= "#Functions##EnableSRSAutoTranslate" class="w3-show w3-white">
   <div class="w3-container w3-white" id="functiontype">
@@ -5284,6 +5282,51 @@ If not set, no such call is made.</p>
               
 <pre><code> Speach speed, default 1.
 </code></pre>
+
+          </div>
+        </div>
+    <h2><strong>Return value:</strong></h2>
+    <div class="w3-row w3-border-bottom w3-margin-left">
+      <div class="w3-half">
+        <p><a href="##(REDGCI)">#REDGCI</a>:</p>
+      </div>
+      <div class="w3-half">
+        
+<p>self</p>
+
+      </div>
+    </div>
+</div>
+
+</div>
+</div>
+
+        <div class="w3-card-2 w3-padding-small w3-margin-top">
+
+<div class="w3-theme-l2">
+<h2><a id="#(REDGCI).SetSRSBackend" ><strong>REDGCI:SetSRSBackend(Backend)</strong></a></h2>
+</div>
+    
+<p>Set the SRS backend used for the GCI and pilot voices.</p>
+
+<div id= "#Functions##SetSRSBackend" class="w3-show w3-white">
+  <div class="w3-container w3-white" id="functiontype">
+   <h2><strong>Defined in:</strong></h2>
+   <div class="w3-margin-left">
+<p>REDGCI</p>
+</div>
+    <h2><strong>Parameter:</strong></h2>
+        <div class="w3-row w3-margin-left w3-border-bottom w3-border-l2">
+          <div class="w3-half">
+            <p>
+                #string
+            <strong><strong>Backend</strong></strong>
+            </p>
+          </div>
+          <div class="w3-half">
+              
+<p><code>MSRS.Backend.SRSEXE</code> (DCS-SR-ExternalAudio.exe), <code>MSRS.Backend.GRPC</code> (DCS-gRPC) or
+  <code>MSRS.Backend.HOUND</code> (Hound-TTS, needed for EnableSRSAutoTranslate). nil = MSRS default (config file or SRSEXE).</p>
 
           </div>
         </div>
@@ -7098,6 +7141,20 @@ No-op when PilotCallsign is nil or pilot SRS is not initialised.</p>
 <div>   
         <div class="w3-card-2 w3-padding-small w3-margin-top">
 
+    #number
+<a id="#(REDGCI).EscapeTicks" ><strong>REDGCI.EscapeTicks</strong></a>
+    
+
+
+    
+<p> consecutive ticks with opening closure before the target counts as escaped</p>
+
+</div>
+
+</div>   
+<div>   
+        <div class="w3-card-2 w3-padding-small w3-margin-top">
+
     
 <a id="#(REDGCI).HomeBase" ><strong>REDGCI.HomeBase</strong></a>
     
@@ -7156,13 +7213,13 @@ No-op when PilotCallsign is nil or pilot SRS is not initialised.</p>
 <div>   
         <div class="w3-card-2 w3-padding-small w3-margin-top">
 
-    #string
-<a id="#(REDGCI).Locale" ><strong>REDGCI.Locale</strong></a>
+    #number
+<a id="#(REDGCI).MaxPursuitRange" ><strong>REDGCI.MaxPursuitRange</strong></a>
     
 
 
     
-<p> ── Defaults ─────────────────────────────────────────────</p>
+<p> metres: beyond this range with opening closure the target counts as escaped</p>
 
 </div>
 
@@ -7181,8 +7238,8 @@ No-op when PilotCallsign is nil or pilot SRS is not initialised.</p>
 <div>   
         <div class="w3-card-2 w3-padding-small w3-margin-top">
 
-    #string
-<a id="#(REDGCI).PilotSRSCulture" ><strong>REDGCI.PilotSRSCulture</strong></a>
+    
+<a id="#(REDGCI).PilotCallsign" ><strong>REDGCI.PilotCallsign</strong></a>
     
 
 
@@ -7194,17 +7251,6 @@ No-op when PilotCallsign is nil or pilot SRS is not initialised.</p>
 
     
 <a id="#(REDGCI).PilotSRSSpeaker" ><strong>REDGCI.PilotSRSSpeaker</strong></a>
-    
-
-
-</div>
-
-</div>   
-<div>   
-        <div class="w3-card-2 w3-padding-small w3-margin-top">
-
-    
-<a id="#(REDGCI).PilotSRSVoice" ><strong>REDGCI.PilotSRSVoice</strong></a>
     
 
 
@@ -7266,7 +7312,51 @@ No-op when PilotCallsign is nil or pilot SRS is not initialised.</p>
         <div class="w3-card-2 w3-padding-small w3-margin-top">
 
     
-<a id="#(REDGCI).SRSPath" ><strong>REDGCI.SRSPath</strong></a>
+<a id="#(REDGCI).SRSBackend" ><strong>REDGCI.SRSBackend</strong></a>
+    
+
+
+</div>
+
+</div>   
+<div>   
+        <div class="w3-card-2 w3-padding-small w3-margin-top">
+
+    #string
+<a id="#(REDGCI).SRSCulture" ><strong>REDGCI.SRSCulture</strong></a>
+    
+
+
+</div>
+
+</div>   
+<div>   
+        <div class="w3-card-2 w3-padding-small w3-margin-top">
+
+    #number
+<a id="#(REDGCI).SRSFreq" ><strong>REDGCI.SRSFreq</strong></a>
+    
+
+
+</div>
+
+</div>   
+<div>   
+        <div class="w3-card-2 w3-padding-small w3-margin-top">
+
+    
+<a id="#(REDGCI).SRSMod" ><strong>REDGCI.SRSMod</strong></a>
+    
+
+
+</div>
+
+</div>   
+<div>   
+        <div class="w3-card-2 w3-padding-small w3-margin-top">
+
+    #number
+<a id="#(REDGCI).SRSPort" ><strong>REDGCI.SRSPort</strong></a>
     
 
 
@@ -7278,6 +7368,17 @@ No-op when PilotCallsign is nil or pilot SRS is not initialised.</p>
 
     
 <a id="#(REDGCI).SRSSpeaker" ><strong>REDGCI.SRSSpeaker</strong></a>
+    
+
+
+</div>
+
+</div>   
+<div>   
+        <div class="w3-card-2 w3-padding-small w3-margin-top">
+
+    
+<a id="#(REDGCI).SRSVoice" ><strong>REDGCI.SRSVoice</strong></a>
     
 
 
@@ -7356,6 +7457,17 @@ No-op when PilotCallsign is nil or pilot SRS is not initialised.</p>
 <div>   
         <div class="w3-card-2 w3-padding-small w3-margin-top">
 
+    
+<a id="#(REDGCI)._gettext" ><strong>REDGCI._gettext</strong></a>
+    
+
+
+</div>
+
+</div>   
+<div>   
+        <div class="w3-card-2 w3-padding-small w3-margin-top">
+
     #table
 <a id="#(REDGCI)._last_tx" ><strong>REDGCI._last_tx</strong></a>
     
@@ -7414,58 +7526,8 @@ No-op when PilotCallsign is nil or pilot SRS is not initialised.</p>
 <div>   
         <div class="w3-card-2 w3-padding-small w3-margin-top">
 
-    #number
-<a id="#(REDGCI)._missilerangeflag" ><strong>REDGCI._missilerangeflag</strong></a>
-    
-
-
-    
-<p> MAX_RANGE = 0, NEZ_RANGE = 1, HALF_WAY_RMAX_NEZ = 2, TARGET_THREAT_EST = 3, RANDOM_RANGE = 4. Defaults to 2.</p>
-
-</div>
-
-</div>   
-<div>   
-        <div class="w3-card-2 w3-padding-small w3-margin-top">
-
-    
-<a id="#(REDGCI)._msrs" ><strong>REDGCI._msrs</strong></a>
-    
-
-
-    
-<p> GCI controller voice</p>
-
-</div>
-
-</div>   
-<div>   
-        <div class="w3-card-2 w3-padding-small w3-margin-top">
-
     #table
 <a id="#(REDGCI)._pilot_flags" ><strong>REDGCI._pilot_flags</strong></a>
-    
-
-
-</div>
-
-</div>   
-<div>   
-        <div class="w3-card-2 w3-padding-small w3-margin-top">
-
-    
-<a id="#(REDGCI)._pilot_msrs" ><strong>REDGCI._pilot_msrs</strong></a>
-    
-
-
-</div>
-
-</div>   
-<div>   
-        <div class="w3-card-2 w3-padding-small w3-margin-top">
-
-    
-<a id="#(REDGCI)._pilot_queue" ><strong>REDGCI._pilot_queue</strong></a>
     
 
 
@@ -7488,39 +7550,6 @@ No-op when PilotCallsign is nil or pilot SRS is not initialised.</p>
 
     #boolean
 <a id="#(REDGCI)._prev_wf" ><strong>REDGCI._prev_wf</strong></a>
-    
-
-
-</div>
-
-</div>   
-<div>   
-        <div class="w3-card-2 w3-padding-small w3-margin-top">
-
-    <a href="Sound.MSRS.html##(MSRSQUEUE)">Sound.MSRS#MSRSQUEUE</a>
-<a id="#(REDGCI)._srs_queue" ><strong>REDGCI._srs_queue</strong></a>
-    
-
-
-</div>
-
-</div>   
-<div>   
-        <div class="w3-card-2 w3-padding-small w3-margin-top">
-
-    
-<a id="#(REDGCI)._target_count" ><strong>REDGCI._target_count</strong></a>
-    
-
-
-</div>
-
-</div>   
-<div>   
-        <div class="w3-card-2 w3-padding-small w3-margin-top">
-
-    #string
-<a id="#(REDGCI)._target_type" ><strong>REDGCI._target_type</strong></a>
     
 
 
@@ -9110,6 +9139,20 @@ No-op when PilotCallsign is nil or pilot SRS is not initialised.</p>
 <div>   
         <div class="w3-card-2 w3-padding-small w3-margin-top">
 
+    #number
+<a id="#(REDGCI).EscapeTicks" ><strong>REDGCI.EscapeTicks</strong></a>
+    
+
+
+    
+<p> consecutive ticks with opening closure before the target counts as escaped</p>
+
+</div>
+
+</div>   
+<div>   
+        <div class="w3-card-2 w3-padding-small w3-margin-top">
+
     
 <a id="#(REDGCI).HomeBase" ><strong>REDGCI.HomeBase</strong></a>
     
@@ -9168,13 +9211,13 @@ No-op when PilotCallsign is nil or pilot SRS is not initialised.</p>
 <div>   
         <div class="w3-card-2 w3-padding-small w3-margin-top">
 
-    #string
-<a id="#(REDGCI).Locale" ><strong>REDGCI.Locale</strong></a>
+    #number
+<a id="#(REDGCI).MaxPursuitRange" ><strong>REDGCI.MaxPursuitRange</strong></a>
     
 
 
     
-<p> ── Defaults ─────────────────────────────────────────────</p>
+<p> metres: beyond this range with opening closure the target counts as escaped</p>
 
 </div>
 
@@ -9193,8 +9236,8 @@ No-op when PilotCallsign is nil or pilot SRS is not initialised.</p>
 <div>   
         <div class="w3-card-2 w3-padding-small w3-margin-top">
 
-    #string
-<a id="#(REDGCI).PilotSRSCulture" ><strong>REDGCI.PilotSRSCulture</strong></a>
+    
+<a id="#(REDGCI).PilotCallsign" ><strong>REDGCI.PilotCallsign</strong></a>
     
 
 
@@ -9206,17 +9249,6 @@ No-op when PilotCallsign is nil or pilot SRS is not initialised.</p>
 
     
 <a id="#(REDGCI).PilotSRSSpeaker" ><strong>REDGCI.PilotSRSSpeaker</strong></a>
-    
-
-
-</div>
-
-</div>   
-<div>   
-        <div class="w3-card-2 w3-padding-small w3-margin-top">
-
-    
-<a id="#(REDGCI).PilotSRSVoice" ><strong>REDGCI.PilotSRSVoice</strong></a>
     
 
 
@@ -9278,7 +9310,51 @@ No-op when PilotCallsign is nil or pilot SRS is not initialised.</p>
         <div class="w3-card-2 w3-padding-small w3-margin-top">
 
     
-<a id="#(REDGCI).SRSPath" ><strong>REDGCI.SRSPath</strong></a>
+<a id="#(REDGCI).SRSBackend" ><strong>REDGCI.SRSBackend</strong></a>
+    
+
+
+</div>
+
+</div>   
+<div>   
+        <div class="w3-card-2 w3-padding-small w3-margin-top">
+
+    #string
+<a id="#(REDGCI).SRSCulture" ><strong>REDGCI.SRSCulture</strong></a>
+    
+
+
+</div>
+
+</div>   
+<div>   
+        <div class="w3-card-2 w3-padding-small w3-margin-top">
+
+    #number
+<a id="#(REDGCI).SRSFreq" ><strong>REDGCI.SRSFreq</strong></a>
+    
+
+
+</div>
+
+</div>   
+<div>   
+        <div class="w3-card-2 w3-padding-small w3-margin-top">
+
+    
+<a id="#(REDGCI).SRSMod" ><strong>REDGCI.SRSMod</strong></a>
+    
+
+
+</div>
+
+</div>   
+<div>   
+        <div class="w3-card-2 w3-padding-small w3-margin-top">
+
+    #number
+<a id="#(REDGCI).SRSPort" ><strong>REDGCI.SRSPort</strong></a>
     
 
 
@@ -9290,6 +9366,17 @@ No-op when PilotCallsign is nil or pilot SRS is not initialised.</p>
 
     
 <a id="#(REDGCI).SRSSpeaker" ><strong>REDGCI.SRSSpeaker</strong></a>
+    
+
+
+</div>
+
+</div>   
+<div>   
+        <div class="w3-card-2 w3-padding-small w3-margin-top">
+
+    
+<a id="#(REDGCI).SRSVoice" ><strong>REDGCI.SRSVoice</strong></a>
     
 
 
@@ -9368,6 +9455,17 @@ No-op when PilotCallsign is nil or pilot SRS is not initialised.</p>
 <div>   
         <div class="w3-card-2 w3-padding-small w3-margin-top">
 
+    
+<a id="#(REDGCI)._gettext" ><strong>REDGCI._gettext</strong></a>
+    
+
+
+</div>
+
+</div>   
+<div>   
+        <div class="w3-card-2 w3-padding-small w3-margin-top">
+
     #table
 <a id="#(REDGCI)._last_tx" ><strong>REDGCI._last_tx</strong></a>
     
@@ -9426,58 +9524,8 @@ No-op when PilotCallsign is nil or pilot SRS is not initialised.</p>
 <div>   
         <div class="w3-card-2 w3-padding-small w3-margin-top">
 
-    #number
-<a id="#(REDGCI)._missilerangeflag" ><strong>REDGCI._missilerangeflag</strong></a>
-    
-
-
-    
-<p> MAX_RANGE = 0, NEZ_RANGE = 1, HALF_WAY_RMAX_NEZ = 2, TARGET_THREAT_EST = 3, RANDOM_RANGE = 4. Defaults to 2.</p>
-
-</div>
-
-</div>   
-<div>   
-        <div class="w3-card-2 w3-padding-small w3-margin-top">
-
-    
-<a id="#(REDGCI)._msrs" ><strong>REDGCI._msrs</strong></a>
-    
-
-
-    
-<p> GCI controller voice</p>
-
-</div>
-
-</div>   
-<div>   
-        <div class="w3-card-2 w3-padding-small w3-margin-top">
-
     #table
 <a id="#(REDGCI)._pilot_flags" ><strong>REDGCI._pilot_flags</strong></a>
-    
-
-
-</div>
-
-</div>   
-<div>   
-        <div class="w3-card-2 w3-padding-small w3-margin-top">
-
-    
-<a id="#(REDGCI)._pilot_msrs" ><strong>REDGCI._pilot_msrs</strong></a>
-    
-
-
-</div>
-
-</div>   
-<div>   
-        <div class="w3-card-2 w3-padding-small w3-margin-top">
-
-    
-<a id="#(REDGCI)._pilot_queue" ><strong>REDGCI._pilot_queue</strong></a>
     
 
 
@@ -9500,39 +9548,6 @@ No-op when PilotCallsign is nil or pilot SRS is not initialised.</p>
 
     #boolean
 <a id="#(REDGCI)._prev_wf" ><strong>REDGCI._prev_wf</strong></a>
-    
-
-
-</div>
-
-</div>   
-<div>   
-        <div class="w3-card-2 w3-padding-small w3-margin-top">
-
-    <a href="Sound.MSRS.html##(MSRSQUEUE)">Sound.MSRS#MSRSQUEUE</a>
-<a id="#(REDGCI)._srs_queue" ><strong>REDGCI._srs_queue</strong></a>
-    
-
-
-</div>
-
-</div>   
-<div>   
-        <div class="w3-card-2 w3-padding-small w3-margin-top">
-
-    
-<a id="#(REDGCI)._target_count" ><strong>REDGCI._target_count</strong></a>
-    
-
-
-</div>
-
-</div>   
-<div>   
-        <div class="w3-card-2 w3-padding-small w3-margin-top">
-
-    #string
-<a id="#(REDGCI)._target_type" ><strong>REDGCI._target_type</strong></a>
     
 
 
