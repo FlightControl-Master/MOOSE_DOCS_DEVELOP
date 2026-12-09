@@ -3706,10 +3706,13 @@ Have a look at the class <a href="Core.Event.html##(EVENT)">Core.Event#EVENT</a>
 <div>   
         <div class="w3-card-2 w3-padding-small w3-margin-top">
 
-    <a href="##(REDGCI.CountTokens)">#REDGCI.CountTokens</a>
-<a id="#(REDGCI).CountTokens" ><strong>REDGCI.CountTokens</strong></a>
+    #number
+<a id="#(REDGCI).ContactLostTimeout" ><strong>REDGCI.ContactLostTimeout</strong></a>
     
 
+
+    
+<p> ticks without contact before declaring target gone</p>
 
 </div>
 
@@ -3717,8 +3720,8 @@ Have a look at the class <a href="Core.Event.html##(EVENT)">Core.Event#EVENT</a>
 <div>   
         <div class="w3-card-2 w3-padding-small w3-margin-top">
 
-    #boolean
-<a id="#(REDGCI).Debug" ><strong>REDGCI.Debug</strong></a>
+    <a href="##(REDGCI.CountTokens)">#REDGCI.CountTokens</a>
+<a id="#(REDGCI).CountTokens" ><strong>REDGCI.CountTokens</strong></a>
     
 
 
@@ -3732,6 +3735,20 @@ Have a look at the class <a href="Core.Event.html##(EVENT)">Core.Event#EVENT</a>
 <a id="#(REDGCI).DirTokens" ><strong>REDGCI.DirTokens</strong></a>
     
 
+
+</div>
+
+</div>   
+<div>   
+        <div class="w3-card-2 w3-padding-small w3-margin-top">
+
+    #number
+<a id="#(REDGCI).EscapeTicks" ><strong>REDGCI.EscapeTicks</strong></a>
+    
+
+
+    
+<p> consecutive ticks with opening closure before the target counts as escaped</p>
 
 </div>
 
@@ -3783,10 +3800,41 @@ Have a look at the class <a href="Core.Event.html##(EVENT)">Core.Event#EVENT</a>
 <div>   
         <div class="w3-card-2 w3-padding-small w3-margin-top">
 
+    #number
+<a id="#(REDGCI).InterceptSpeed" ><strong>REDGCI.InterceptSpeed</strong></a>
     
+
+
+    
+<p> km/h TAS: minimum AI speed during VECTOR/COMMIT. Use SetInterceptSpeed() to override.</p>
+
+</div>
+
+</div>   
+<div>   
+        <div class="w3-card-2 w3-padding-small w3-margin-top">
+
+    #string
 <a id="#(REDGCI).Locale" ><strong>REDGCI.Locale</strong></a>
     
 
+
+    
+<p> ── Defaults ─────────────────────────────────────────────</p>
+
+</div>
+
+</div>   
+<div>   
+        <div class="w3-card-2 w3-padding-small w3-margin-top">
+
+    #number
+<a id="#(REDGCI).MaxPursuitRange" ><strong>REDGCI.MaxPursuitRange</strong></a>
+    
+
+
+    
+<p> metres: beyond this range with opening closure the target counts as escaped</p>
 
 </div>
 
@@ -3805,8 +3853,8 @@ Have a look at the class <a href="Core.Event.html##(EVENT)">Core.Event#EVENT</a>
 <div>   
         <div class="w3-card-2 w3-padding-small w3-margin-top">
 
-    
-<a id="#(REDGCI).PilotCallsign" ><strong>REDGCI.PilotCallsign</strong></a>
+    #string
+<a id="#(REDGCI).PilotSRSCulture" ><strong>REDGCI.PilotSRSCulture</strong></a>
     
 
 
@@ -3818,6 +3866,17 @@ Have a look at the class <a href="Core.Event.html##(EVENT)">Core.Event#EVENT</a>
 
     
 <a id="#(REDGCI).PilotSRSSpeaker" ><strong>REDGCI.PilotSRSSpeaker</strong></a>
+    
+
+
+</div>
+
+</div>   
+<div>   
+        <div class="w3-card-2 w3-padding-small w3-margin-top">
+
+    
+<a id="#(REDGCI).PilotSRSVoice" ><strong>REDGCI.PilotSRSVoice</strong></a>
     
 
 
@@ -3924,17 +3983,6 @@ Have a look at the class <a href="Core.Event.html##(EVENT)">Core.Event#EVENT</a>
 
     
 <a id="#(REDGCI).TargetGroupName" ><strong>REDGCI.TargetGroupName</strong></a>
-    
-
-
-</div>
-
-</div>   
-<div>   
-        <div class="w3-card-2 w3-padding-small w3-margin-top">
-
-    #number
-<a id="#(REDGCI).TxRepeatInterval" ><strong>REDGCI.TxRepeatInterval</strong></a>
     
 
 
@@ -4138,10 +4186,49 @@ Have a look at the class <a href="Core.Event.html##(EVENT)">Core.Event#EVENT</a>
 <div>   
         <div class="w3-card-2 w3-padding-small w3-margin-top">
 
+    
+<a id="#(REDGCI)._target_count" ><strong>REDGCI._target_count</strong></a>
+    
+
+
+</div>
+
+</div>   
+<div>   
+        <div class="w3-card-2 w3-padding-small w3-margin-top">
+
     #number
 <a id="#(REDGCI)._ticks_in_state" ><strong>REDGCI._ticks_in_state</strong></a>
     
 
+
+</div>
+
+</div>   
+<div>   
+        <div class="w3-card-2 w3-padding-small w3-margin-top">
+
+    #boolean
+<a id="#(REDGCI)._wf_applied" ><strong>REDGCI._wf_applied</strong></a>
+    
+
+
+    
+<p> weapons free actually set on the group (may be blocked by <em>wf</em>gate)</p>
+
+</div>
+
+</div>   
+<div>   
+        <div class="w3-card-2 w3-padding-small w3-margin-top">
+
+    #boolean
+<a id="#(REDGCI)._wf_requested" ><strong>REDGCI._wf_requested</strong></a>
+    
+
+
+    
+<p> weapons free requested by the GCI logic</p>
 
 </div>
 
@@ -7187,10 +7274,13 @@ No-op when PilotCallsign is nil or pilot SRS is not initialised.</p>
 <div>   
         <div class="w3-card-2 w3-padding-small w3-margin-top">
 
-    <a href="##(REDGCI.CountTokens)">#REDGCI.CountTokens</a>
-<a id="#(REDGCI).CountTokens" ><strong>REDGCI.CountTokens</strong></a>
+    #number
+<a id="#(REDGCI).ContactLostTimeout" ><strong>REDGCI.ContactLostTimeout</strong></a>
     
 
+
+    
+<p> ticks without contact before declaring target gone</p>
 
 </div>
 
@@ -7198,8 +7288,8 @@ No-op when PilotCallsign is nil or pilot SRS is not initialised.</p>
 <div>   
         <div class="w3-card-2 w3-padding-small w3-margin-top">
 
-    #boolean
-<a id="#(REDGCI).Debug" ><strong>REDGCI.Debug</strong></a>
+    <a href="##(REDGCI.CountTokens)">#REDGCI.CountTokens</a>
+<a id="#(REDGCI).CountTokens" ><strong>REDGCI.CountTokens</strong></a>
     
 
 
@@ -7213,6 +7303,20 @@ No-op when PilotCallsign is nil or pilot SRS is not initialised.</p>
 <a id="#(REDGCI).DirTokens" ><strong>REDGCI.DirTokens</strong></a>
     
 
+
+</div>
+
+</div>   
+<div>   
+        <div class="w3-card-2 w3-padding-small w3-margin-top">
+
+    #number
+<a id="#(REDGCI).EscapeTicks" ><strong>REDGCI.EscapeTicks</strong></a>
+    
+
+
+    
+<p> consecutive ticks with opening closure before the target counts as escaped</p>
 
 </div>
 
@@ -7264,10 +7368,41 @@ No-op when PilotCallsign is nil or pilot SRS is not initialised.</p>
 <div>   
         <div class="w3-card-2 w3-padding-small w3-margin-top">
 
+    #number
+<a id="#(REDGCI).InterceptSpeed" ><strong>REDGCI.InterceptSpeed</strong></a>
     
+
+
+    
+<p> km/h TAS: minimum AI speed during VECTOR/COMMIT. Use SetInterceptSpeed() to override.</p>
+
+</div>
+
+</div>   
+<div>   
+        <div class="w3-card-2 w3-padding-small w3-margin-top">
+
+    #string
 <a id="#(REDGCI).Locale" ><strong>REDGCI.Locale</strong></a>
     
 
+
+    
+<p> ── Defaults ─────────────────────────────────────────────</p>
+
+</div>
+
+</div>   
+<div>   
+        <div class="w3-card-2 w3-padding-small w3-margin-top">
+
+    #number
+<a id="#(REDGCI).MaxPursuitRange" ><strong>REDGCI.MaxPursuitRange</strong></a>
+    
+
+
+    
+<p> metres: beyond this range with opening closure the target counts as escaped</p>
 
 </div>
 
@@ -7286,8 +7421,8 @@ No-op when PilotCallsign is nil or pilot SRS is not initialised.</p>
 <div>   
         <div class="w3-card-2 w3-padding-small w3-margin-top">
 
-    
-<a id="#(REDGCI).PilotCallsign" ><strong>REDGCI.PilotCallsign</strong></a>
+    #string
+<a id="#(REDGCI).PilotSRSCulture" ><strong>REDGCI.PilotSRSCulture</strong></a>
     
 
 
@@ -7299,6 +7434,17 @@ No-op when PilotCallsign is nil or pilot SRS is not initialised.</p>
 
     
 <a id="#(REDGCI).PilotSRSSpeaker" ><strong>REDGCI.PilotSRSSpeaker</strong></a>
+    
+
+
+</div>
+
+</div>   
+<div>   
+        <div class="w3-card-2 w3-padding-small w3-margin-top">
+
+    
+<a id="#(REDGCI).PilotSRSVoice" ><strong>REDGCI.PilotSRSVoice</strong></a>
     
 
 
@@ -7405,17 +7551,6 @@ No-op when PilotCallsign is nil or pilot SRS is not initialised.</p>
 
     
 <a id="#(REDGCI).TargetGroupName" ><strong>REDGCI.TargetGroupName</strong></a>
-    
-
-
-</div>
-
-</div>   
-<div>   
-        <div class="w3-card-2 w3-padding-small w3-margin-top">
-
-    #number
-<a id="#(REDGCI).TxRepeatInterval" ><strong>REDGCI.TxRepeatInterval</strong></a>
     
 
 
@@ -7619,10 +7754,49 @@ No-op when PilotCallsign is nil or pilot SRS is not initialised.</p>
 <div>   
         <div class="w3-card-2 w3-padding-small w3-margin-top">
 
+    
+<a id="#(REDGCI)._target_count" ><strong>REDGCI._target_count</strong></a>
+    
+
+
+</div>
+
+</div>   
+<div>   
+        <div class="w3-card-2 w3-padding-small w3-margin-top">
+
     #number
 <a id="#(REDGCI)._ticks_in_state" ><strong>REDGCI._ticks_in_state</strong></a>
     
 
+
+</div>
+
+</div>   
+<div>   
+        <div class="w3-card-2 w3-padding-small w3-margin-top">
+
+    #boolean
+<a id="#(REDGCI)._wf_applied" ><strong>REDGCI._wf_applied</strong></a>
+    
+
+
+    
+<p> weapons free actually set on the group (may be blocked by <em>wf</em>gate)</p>
+
+</div>
+
+</div>   
+<div>   
+        <div class="w3-card-2 w3-padding-small w3-margin-top">
+
+    #boolean
+<a id="#(REDGCI)._wf_requested" ><strong>REDGCI._wf_requested</strong></a>
+    
+
+
+    
+<p> weapons free requested by the GCI logic</p>
 
 </div>
 
@@ -9455,10 +9629,13 @@ No-op when PilotCallsign is nil or pilot SRS is not initialised.</p>
 <div>   
         <div class="w3-card-2 w3-padding-small w3-margin-top">
 
-    <a href="##(REDGCI.CountTokens)">#REDGCI.CountTokens</a>
-<a id="#(REDGCI).CountTokens" ><strong>REDGCI.CountTokens</strong></a>
+    #number
+<a id="#(REDGCI).ContactLostTimeout" ><strong>REDGCI.ContactLostTimeout</strong></a>
     
 
+
+    
+<p> ticks without contact before declaring target gone</p>
 
 </div>
 
@@ -9466,8 +9643,8 @@ No-op when PilotCallsign is nil or pilot SRS is not initialised.</p>
 <div>   
         <div class="w3-card-2 w3-padding-small w3-margin-top">
 
-    #boolean
-<a id="#(REDGCI).Debug" ><strong>REDGCI.Debug</strong></a>
+    <a href="##(REDGCI.CountTokens)">#REDGCI.CountTokens</a>
+<a id="#(REDGCI).CountTokens" ><strong>REDGCI.CountTokens</strong></a>
     
 
 
@@ -9481,6 +9658,20 @@ No-op when PilotCallsign is nil or pilot SRS is not initialised.</p>
 <a id="#(REDGCI).DirTokens" ><strong>REDGCI.DirTokens</strong></a>
     
 
+
+</div>
+
+</div>   
+<div>   
+        <div class="w3-card-2 w3-padding-small w3-margin-top">
+
+    #number
+<a id="#(REDGCI).EscapeTicks" ><strong>REDGCI.EscapeTicks</strong></a>
+    
+
+
+    
+<p> consecutive ticks with opening closure before the target counts as escaped</p>
 
 </div>
 
@@ -9532,10 +9723,41 @@ No-op when PilotCallsign is nil or pilot SRS is not initialised.</p>
 <div>   
         <div class="w3-card-2 w3-padding-small w3-margin-top">
 
+    #number
+<a id="#(REDGCI).InterceptSpeed" ><strong>REDGCI.InterceptSpeed</strong></a>
     
+
+
+    
+<p> km/h TAS: minimum AI speed during VECTOR/COMMIT. Use SetInterceptSpeed() to override.</p>
+
+</div>
+
+</div>   
+<div>   
+        <div class="w3-card-2 w3-padding-small w3-margin-top">
+
+    #string
 <a id="#(REDGCI).Locale" ><strong>REDGCI.Locale</strong></a>
     
 
+
+    
+<p> ── Defaults ─────────────────────────────────────────────</p>
+
+</div>
+
+</div>   
+<div>   
+        <div class="w3-card-2 w3-padding-small w3-margin-top">
+
+    #number
+<a id="#(REDGCI).MaxPursuitRange" ><strong>REDGCI.MaxPursuitRange</strong></a>
+    
+
+
+    
+<p> metres: beyond this range with opening closure the target counts as escaped</p>
 
 </div>
 
@@ -9554,8 +9776,8 @@ No-op when PilotCallsign is nil or pilot SRS is not initialised.</p>
 <div>   
         <div class="w3-card-2 w3-padding-small w3-margin-top">
 
-    
-<a id="#(REDGCI).PilotCallsign" ><strong>REDGCI.PilotCallsign</strong></a>
+    #string
+<a id="#(REDGCI).PilotSRSCulture" ><strong>REDGCI.PilotSRSCulture</strong></a>
     
 
 
@@ -9567,6 +9789,17 @@ No-op when PilotCallsign is nil or pilot SRS is not initialised.</p>
 
     
 <a id="#(REDGCI).PilotSRSSpeaker" ><strong>REDGCI.PilotSRSSpeaker</strong></a>
+    
+
+
+</div>
+
+</div>   
+<div>   
+        <div class="w3-card-2 w3-padding-small w3-margin-top">
+
+    
+<a id="#(REDGCI).PilotSRSVoice" ><strong>REDGCI.PilotSRSVoice</strong></a>
     
 
 
@@ -9673,17 +9906,6 @@ No-op when PilotCallsign is nil or pilot SRS is not initialised.</p>
 
     
 <a id="#(REDGCI).TargetGroupName" ><strong>REDGCI.TargetGroupName</strong></a>
-    
-
-
-</div>
-
-</div>   
-<div>   
-        <div class="w3-card-2 w3-padding-small w3-margin-top">
-
-    #number
-<a id="#(REDGCI).TxRepeatInterval" ><strong>REDGCI.TxRepeatInterval</strong></a>
     
 
 
@@ -9887,10 +10109,49 @@ No-op when PilotCallsign is nil or pilot SRS is not initialised.</p>
 <div>   
         <div class="w3-card-2 w3-padding-small w3-margin-top">
 
+    
+<a id="#(REDGCI)._target_count" ><strong>REDGCI._target_count</strong></a>
+    
+
+
+</div>
+
+</div>   
+<div>   
+        <div class="w3-card-2 w3-padding-small w3-margin-top">
+
     #number
 <a id="#(REDGCI)._ticks_in_state" ><strong>REDGCI._ticks_in_state</strong></a>
     
 
+
+</div>
+
+</div>   
+<div>   
+        <div class="w3-card-2 w3-padding-small w3-margin-top">
+
+    #boolean
+<a id="#(REDGCI)._wf_applied" ><strong>REDGCI._wf_applied</strong></a>
+    
+
+
+    
+<p> weapons free actually set on the group (may be blocked by <em>wf</em>gate)</p>
+
+</div>
+
+</div>   
+<div>   
+        <div class="w3-card-2 w3-padding-small w3-margin-top">
+
+    #boolean
+<a id="#(REDGCI)._wf_requested" ><strong>REDGCI._wf_requested</strong></a>
+    
+
+
+    
+<p> weapons free requested by the GCI logic</p>
 
 </div>
 
