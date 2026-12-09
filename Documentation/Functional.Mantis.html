@@ -283,7 +283,7 @@
            <div class="w3-display-bottommiddle" style="word-break:break-word;"><h2><strong><a href="Core.TextAndSound.html">Core.TextAndSound</a></strong></h2></div>
          </div>
          <div class="w3-container w3-padding w3-white picturebox" style="word-break:break-word;"><p>
-<p><strong>Core</strong> - A Moose GetText system.</p>
+<p><strong>Core</strong> - Localized texts with optional sound files and subtitles.</p>
 </p></div>
        </div>         
      </div>
@@ -349,7 +349,7 @@
            <div class="w3-display-bottommiddle" style="word-break:break-word;"><h2><strong><a href="Core.Zone_Detection.html">Core.Zone_Detection</a></strong></h2></div>
          </div>
          <div class="w3-container w3-padding w3-white picturebox" style="word-break:break-word;"><p>
-<p><strong>Core</strong> - The ZONE_DETECTION class, defined by a zone name, a detection object and a radius.</p>
+<p><strong>Core</strong> - The ZONE_DETECTION class, a zone formed by circles around the current detections of a detection object.</p>
 </p></div>
        </div>         
      </div>
@@ -4262,7 +4262,7 @@ managed naval SAMs (land EWR, EWR-role ships, AWACS in the set) plus the separat
           <tr class="w3-border">
             <td class="name w3-half w3-container" style="word-wrap: break-word"><p><a href="##(MANTIS).E">MANTIS:E(Arguments)</a></p></td>
             <td class="summary w3-half w3-container" style="word-wrap: break-word">
-<p>Log an exception which will be traced always.</p>
+<p>Log an error or warning with an <code>[E]</code> prefix, independently of BASE tracing.</p>
 </td>
           </tr>
           <tr class="w3-border">
@@ -4352,7 +4352,7 @@ managed naval SAMs (land EWR, EWR-role ships, AWACS in the set) plus the separat
           <tr class="w3-border">
             <td class="name w3-half w3-container" style="word-wrap: break-word"><p><a href="##(MANTIS).I">MANTIS:I(Arguments)</a></p></td>
             <td class="summary w3-half w3-container" style="word-wrap: break-word">
-<p>Log an information which will be traced always.</p>
+<p>Log an informational message with an <code>[I]</code> prefix, independently of BASE tracing.</p>
 </td>
           </tr>
           <tr class="w3-border">
@@ -4368,9 +4368,9 @@ managed naval SAMs (land EWR, EWR-role ships, AWACS in the set) plus the separat
 </td>
           </tr>
           <tr class="w3-border">
-            <td class="name w3-half w3-container" style="word-wrap: break-word"><p><a href="##(MANTIS).IsTrace">MANTIS:IsTrace()</a></p></td>
+            <td class="name w3-half w3-container" style="word-wrap: break-word"><p><a href="##(MANTIS).IsTrace">MANTIS:IsTrace(|, Level)</a></p></td>
             <td class="summary w3-half w3-container" style="word-wrap: break-word">
-<p>Check whether tracing is enabled for the object.</p>
+<p>Check whether tracing is enabled for the object or for a message at the calling method.</p>
 </td>
           </tr>
           <tr class="w3-border">
@@ -4710,7 +4710,7 @@ Have a look at the class <a href="Core.Event.html##(EVENT)">Core.Event#EVENT</a>
           <tr class="w3-border">
             <td class="name w3-half w3-container" style="word-wrap: break-word"><p><a href="##(MANTIS).TraceAll">MANTIS:TraceAll(TraceAll)</a></p></td>
             <td class="summary w3-half w3-container" style="word-wrap: break-word">
-<p>Trace all methods in MOOSE</p>
+<p>Select all classes and methods while BASE tracing is enabled.</p>
 </td>
           </tr>
           <tr class="w3-border">
@@ -4726,7 +4726,7 @@ Have a look at the class <a href="Core.Event.html##(EVENT)">Core.Event#EVENT</a>
 </td>
           </tr>
           <tr class="w3-border">
-            <td class="name w3-half w3-container" style="word-wrap: break-word"><p><a href="##(MANTIS).TraceLevel">MANTIS:TraceLevel(Level)</a></p></td>
+            <td class="name w3-half w3-container" style="word-wrap: break-word"><p><a href="##(MANTIS).TraceLevel">MANTIS:TraceLevel(|, Level)</a></p></td>
             <td class="summary w3-half w3-container" style="word-wrap: break-word">
 <p>Set the highest trace level.</p>
 </td>
@@ -4762,21 +4762,21 @@ Have a look at the class <a href="Core.Event.html##(EVENT)">Core.Event#EVENT</a>
 </td>
           </tr>
           <tr class="w3-border">
-            <td class="name w3-half w3-container" style="word-wrap: break-word"><p><a href="##(MANTIS)._F">MANTIS:_F(Arguments, DebugInfoCurrentParam, DebugInfoFromParam)</a></p></td>
+            <td class="name w3-half w3-container" style="word-wrap: break-word"><p><a href="##(MANTIS)._F">MANTIS:_F(Arguments, DebugInfoCurrent, DebugInfoFrom, Level)</a></p></td>
             <td class="summary w3-half w3-container" style="word-wrap: break-word">
-<p>Trace a function call.</p>
+<p>(Internal) Write a function call trace.</p>
 </td>
           </tr>
           <tr class="w3-border">
             <td class="name w3-half w3-container" style="word-wrap: break-word"><p><a href="##(MANTIS)._Serialize">MANTIS:_Serialize(Arguments)</a></p></td>
             <td class="summary w3-half w3-container" style="word-wrap: break-word">
-<p>(Internal) Serialize arguments</p>
+<p>(Internal) Serialize the arguments of a trace or log message to one text.</p>
 </td>
           </tr>
           <tr class="w3-border">
-            <td class="name w3-half w3-container" style="word-wrap: break-word"><p><a href="##(MANTIS)._T">MANTIS:_T(Arguments, DebugInfoCurrentParam, DebugInfoFromParam)</a></p></td>
+            <td class="name w3-half w3-container" style="word-wrap: break-word"><p><a href="##(MANTIS)._T">MANTIS:_T(Arguments, DebugInfoCurrent, DebugInfoFrom, Level)</a></p></td>
             <td class="summary w3-half w3-container" style="word-wrap: break-word">
-<p>Trace a function logic.</p>
+<p>(Internal) Write a function logic trace.</p>
 </td>
           </tr>
           <tr class="w3-border">
@@ -7068,6 +7068,17 @@ Have a look at the class <a href="Core.Event.html##(EVENT)">Core.Event#EVENT</a>
         <div class="w3-card-2 w3-padding-small w3-margin-top">
 
     
+<a id="#(MANTIS).AWACS_Prefix" ><strong>MANTIS.AWACS_Prefix</strong></a>
+    
+
+
+</div>
+
+</div>   
+<div>   
+        <div class="w3-card-2 w3-padding-small w3-margin-top">
+
+    
 <a id="#(MANTIS).AcceptZonesNo" ><strong>MANTIS.AcceptZonesNo</strong></a>
     
 
@@ -7166,10 +7177,13 @@ Have a look at the class <a href="Core.Event.html##(EVENT)">Core.Event#EVENT</a>
 <div>   
         <div class="w3-card-2 w3-padding-small w3-margin-top">
 
-    
+    #number
 <a id="#(MANTIS).DecoyHold" ><strong>MANTIS.DecoyHold</strong></a>
     
 
+
+    
+<p> seconds a decoy keeps radiating after its protected site went dark or was attacked by ARMs</p>
 
 </div>
 
@@ -7232,10 +7246,13 @@ Have a look at the class <a href="Core.Event.html##(EVENT)">Core.Event#EVENT</a>
 <div>   
         <div class="w3-card-2 w3-padding-small w3-margin-top">
 
-    
+    #number
 <a id="#(MANTIS).EWRAntennaHeight" ><strong>MANTIS.EWRAntennaHeight</strong></a>
     
 
+
+    
+<p> meters above ground; land EWR antenna height used for the radar-horizon calculation</p>
 
 </div>
 
@@ -7364,10 +7381,13 @@ Have a look at the class <a href="Core.Event.html##(EVENT)">Core.Event#EVENT</a>
 <div>   
         <div class="w3-card-2 w3-padding-small w3-margin-top">
 
-    
+    #number
 <a id="#(MANTIS).NavalAntennaHeight" ><strong>MANTIS.NavalAntennaHeight</strong></a>
     
 
+
+    
+<p> meters; ship search-radar height used for the radar-horizon calculation</p>
 
 </div>
 
@@ -7397,10 +7417,13 @@ Have a look at the class <a href="Core.Event.html##(EVENT)">Core.Event#EVENT</a>
 <div>   
         <div class="w3-card-2 w3-padding-small w3-margin-top">
 
-    
+    #string
 <a id="#(MANTIS).NavalMissileMode" ><strong>MANTIS.NavalMissileMode</strong></a>
     
 
+
+    
+<p> "SENSOR" = wake only once a plausible sensor could see the missile; "CUED" = launch cueing, no sensor check (see SetNavalMissileSensorMode)</p>
 
 </div>
 
@@ -7415,6 +7438,20 @@ Have a look at the class <a href="Core.Event.html##(EVENT)">Core.Event#EVENT</a>
 
     
 <p> seconds; missile tracking interval</p>
+
+</div>
+
+</div>   
+<div>   
+        <div class="w3-card-2 w3-padding-small w3-margin-top">
+
+    #boolean
+<a id="#(MANTIS).NavalPerUnit" ><strong>MANTIS.NavalPerUnit</strong></a>
+    
+
+
+    
+<p> classify &amp; switch every ship unit individually (see SetNavalPerUnit)</p>
 
 </div>
 
@@ -7448,6 +7485,9 @@ Have a look at the class <a href="Core.Event.html##(EVENT)">Core.Event#EVENT</a>
 <a id="#(MANTIS).NavalSurfaceWakeup" ><strong>MANTIS.NavalSurfaceWakeup</strong></a>
     
 
+
+    
+<p> quiet ships go active when enemy surface combatants close (see SetNavalSurfaceWakeup)</p>
 
 </div>
 
@@ -7860,6 +7900,17 @@ Have a look at the class <a href="Core.Event.html##(EVENT)">Core.Event#EVENT</a>
 <div>   
         <div class="w3-card-2 w3-padding-small w3-margin-top">
 
+    #table
+<a id="#(MANTIS)._jammedSAMs" ><strong>MANTIS._jammedSAMs</strong></a>
+    
+
+
+</div>
+
+</div>   
+<div>   
+        <div class="w3-card-2 w3-padding-small w3-margin-top">
+
     
 <a id="#(MANTIS)._jammerClientSet" ><strong>MANTIS._jammerClientSet</strong></a>
     
@@ -7919,6 +7970,17 @@ Have a look at the class <a href="Core.Event.html##(EVENT)">Core.Event#EVENT</a>
         <div class="w3-card-2 w3-padding-small w3-margin-top">
 
     #table
+<a id="#(MANTIS)._jammerSnapshot" ><strong>MANTIS._jammerSnapshot</strong></a>
+    
+
+
+</div>
+
+</div>   
+<div>   
+        <div class="w3-card-2 w3-padding-small w3-margin-top">
+
+    #table
 <a id="#(MANTIS)._jammerSortedBase" ><strong>MANTIS._jammerSortedBase</strong></a>
     
 
@@ -7953,6 +8015,17 @@ Have a look at the class <a href="Core.Event.html##(EVENT)">Core.Event#EVENT</a>
 
     #table
 <a id="#(MANTIS)._jammerSortedSMA" ><strong>MANTIS._jammerSortedSMA</strong></a>
+    
+
+
+</div>
+
+</div>   
+<div>   
+        <div class="w3-card-2 w3-padding-small w3-margin-top">
+
+    
+<a id="#(MANTIS)._navalMissileSched" ><strong>MANTIS._navalMissileSched</strong></a>
     
 
 
@@ -8301,6 +8374,61 @@ Have a look at the class <a href="Core.Event.html##(EVENT)">Core.Event#EVENT</a>
 <div>   
         <div class="w3-card-2 w3-padding-small w3-margin-top">
 
+    #number
+<a id="#(MANTIS).maxclassic" ><strong>MANTIS.maxclassic</strong></a>
+    
+
+
+</div>
+
+</div>   
+<div>   
+        <div class="w3-card-2 w3-padding-small w3-margin-top">
+
+    #number
+<a id="#(MANTIS).maxlongrange" ><strong>MANTIS.maxlongrange</strong></a>
+    
+
+
+</div>
+
+</div>   
+<div>   
+        <div class="w3-card-2 w3-padding-small w3-margin-top">
+
+    #number
+<a id="#(MANTIS).maxmidrange" ><strong>MANTIS.maxmidrange</strong></a>
+    
+
+
+</div>
+
+</div>   
+<div>   
+        <div class="w3-card-2 w3-padding-small w3-margin-top">
+
+    #number
+<a id="#(MANTIS).maxpointdefrange" ><strong>MANTIS.maxpointdefrange</strong></a>
+    
+
+
+</div>
+
+</div>   
+<div>   
+        <div class="w3-card-2 w3-padding-small w3-margin-top">
+
+    #number
+<a id="#(MANTIS).maxshortrange" ><strong>MANTIS.maxshortrange</strong></a>
+    
+
+
+</div>
+
+</div>   
+<div>   
+        <div class="w3-card-2 w3-padding-small w3-margin-top">
+
     
 <a id="#(MANTIS).mysead" ><strong>MANTIS.mysead</strong></a>
     
@@ -8363,9 +8491,6 @@ Have a look at the class <a href="Core.Event.html##(EVENT)">Core.Event#EVENT</a>
 <a id="#(MANTIS).state2flag" ><strong>MANTIS.state2flag</strong></a>
     
 
-
-    
-<p> switch alarm state RED</p>
 
 </div>
 
@@ -17408,6 +17533,17 @@ set, and drift can be detected via GetAlarmstate().</p>
         <div class="w3-card-2 w3-padding-small w3-margin-top">
 
     
+<a id="#(MANTIS).AWACS_Prefix" ><strong>MANTIS.AWACS_Prefix</strong></a>
+    
+
+
+</div>
+
+</div>   
+<div>   
+        <div class="w3-card-2 w3-padding-small w3-margin-top">
+
+    
 <a id="#(MANTIS).AcceptZonesNo" ><strong>MANTIS.AcceptZonesNo</strong></a>
     
 
@@ -17506,10 +17642,13 @@ set, and drift can be detected via GetAlarmstate().</p>
 <div>   
         <div class="w3-card-2 w3-padding-small w3-margin-top">
 
-    
+    #number
 <a id="#(MANTIS).DecoyHold" ><strong>MANTIS.DecoyHold</strong></a>
     
 
+
+    
+<p> seconds a decoy keeps radiating after its protected site went dark or was attacked by ARMs</p>
 
 </div>
 
@@ -17572,10 +17711,13 @@ set, and drift can be detected via GetAlarmstate().</p>
 <div>   
         <div class="w3-card-2 w3-padding-small w3-margin-top">
 
-    
+    #number
 <a id="#(MANTIS).EWRAntennaHeight" ><strong>MANTIS.EWRAntennaHeight</strong></a>
     
 
+
+    
+<p> meters above ground; land EWR antenna height used for the radar-horizon calculation</p>
 
 </div>
 
@@ -17704,10 +17846,13 @@ set, and drift can be detected via GetAlarmstate().</p>
 <div>   
         <div class="w3-card-2 w3-padding-small w3-margin-top">
 
-    
+    #number
 <a id="#(MANTIS).NavalAntennaHeight" ><strong>MANTIS.NavalAntennaHeight</strong></a>
     
 
+
+    
+<p> meters; ship search-radar height used for the radar-horizon calculation</p>
 
 </div>
 
@@ -17737,10 +17882,13 @@ set, and drift can be detected via GetAlarmstate().</p>
 <div>   
         <div class="w3-card-2 w3-padding-small w3-margin-top">
 
-    
+    #string
 <a id="#(MANTIS).NavalMissileMode" ><strong>MANTIS.NavalMissileMode</strong></a>
     
 
+
+    
+<p> "SENSOR" = wake only once a plausible sensor could see the missile; "CUED" = launch cueing, no sensor check (see SetNavalMissileSensorMode)</p>
 
 </div>
 
@@ -17755,6 +17903,20 @@ set, and drift can be detected via GetAlarmstate().</p>
 
     
 <p> seconds; missile tracking interval</p>
+
+</div>
+
+</div>   
+<div>   
+        <div class="w3-card-2 w3-padding-small w3-margin-top">
+
+    #boolean
+<a id="#(MANTIS).NavalPerUnit" ><strong>MANTIS.NavalPerUnit</strong></a>
+    
+
+
+    
+<p> classify &amp; switch every ship unit individually (see SetNavalPerUnit)</p>
 
 </div>
 
@@ -17788,6 +17950,9 @@ set, and drift can be detected via GetAlarmstate().</p>
 <a id="#(MANTIS).NavalSurfaceWakeup" ><strong>MANTIS.NavalSurfaceWakeup</strong></a>
     
 
+
+    
+<p> quiet ships go active when enemy surface combatants close (see SetNavalSurfaceWakeup)</p>
 
 </div>
 
@@ -18200,6 +18365,17 @@ set, and drift can be detected via GetAlarmstate().</p>
 <div>   
         <div class="w3-card-2 w3-padding-small w3-margin-top">
 
+    #table
+<a id="#(MANTIS)._jammedSAMs" ><strong>MANTIS._jammedSAMs</strong></a>
+    
+
+
+</div>
+
+</div>   
+<div>   
+        <div class="w3-card-2 w3-padding-small w3-margin-top">
+
     
 <a id="#(MANTIS)._jammerClientSet" ><strong>MANTIS._jammerClientSet</strong></a>
     
@@ -18259,6 +18435,17 @@ set, and drift can be detected via GetAlarmstate().</p>
         <div class="w3-card-2 w3-padding-small w3-margin-top">
 
     #table
+<a id="#(MANTIS)._jammerSnapshot" ><strong>MANTIS._jammerSnapshot</strong></a>
+    
+
+
+</div>
+
+</div>   
+<div>   
+        <div class="w3-card-2 w3-padding-small w3-margin-top">
+
+    #table
 <a id="#(MANTIS)._jammerSortedBase" ><strong>MANTIS._jammerSortedBase</strong></a>
     
 
@@ -18293,6 +18480,17 @@ set, and drift can be detected via GetAlarmstate().</p>
 
     #table
 <a id="#(MANTIS)._jammerSortedSMA" ><strong>MANTIS._jammerSortedSMA</strong></a>
+    
+
+
+</div>
+
+</div>   
+<div>   
+        <div class="w3-card-2 w3-padding-small w3-margin-top">
+
+    
+<a id="#(MANTIS)._navalMissileSched" ><strong>MANTIS._navalMissileSched</strong></a>
     
 
 
@@ -18641,6 +18839,61 @@ set, and drift can be detected via GetAlarmstate().</p>
 <div>   
         <div class="w3-card-2 w3-padding-small w3-margin-top">
 
+    #number
+<a id="#(MANTIS).maxclassic" ><strong>MANTIS.maxclassic</strong></a>
+    
+
+
+</div>
+
+</div>   
+<div>   
+        <div class="w3-card-2 w3-padding-small w3-margin-top">
+
+    #number
+<a id="#(MANTIS).maxlongrange" ><strong>MANTIS.maxlongrange</strong></a>
+    
+
+
+</div>
+
+</div>   
+<div>   
+        <div class="w3-card-2 w3-padding-small w3-margin-top">
+
+    #number
+<a id="#(MANTIS).maxmidrange" ><strong>MANTIS.maxmidrange</strong></a>
+    
+
+
+</div>
+
+</div>   
+<div>   
+        <div class="w3-card-2 w3-padding-small w3-margin-top">
+
+    #number
+<a id="#(MANTIS).maxpointdefrange" ><strong>MANTIS.maxpointdefrange</strong></a>
+    
+
+
+</div>
+
+</div>   
+<div>   
+        <div class="w3-card-2 w3-padding-small w3-margin-top">
+
+    #number
+<a id="#(MANTIS).maxshortrange" ><strong>MANTIS.maxshortrange</strong></a>
+    
+
+
+</div>
+
+</div>   
+<div>   
+        <div class="w3-card-2 w3-padding-small w3-margin-top">
+
     
 <a id="#(MANTIS).mysead" ><strong>MANTIS.mysead</strong></a>
     
@@ -18703,9 +18956,6 @@ set, and drift can be detected via GetAlarmstate().</p>
 <a id="#(MANTIS).state2flag" ><strong>MANTIS.state2flag</strong></a>
     
 
-
-    
-<p> switch alarm state RED</p>
 
 </div>
 
@@ -20525,6 +20775,17 @@ set, and drift can be detected via GetAlarmstate().</p>
         <div class="w3-card-2 w3-padding-small w3-margin-top">
 
     
+<a id="#(MANTIS).AWACS_Prefix" ><strong>MANTIS.AWACS_Prefix</strong></a>
+    
+
+
+</div>
+
+</div>   
+<div>   
+        <div class="w3-card-2 w3-padding-small w3-margin-top">
+
+    
 <a id="#(MANTIS).AcceptZonesNo" ><strong>MANTIS.AcceptZonesNo</strong></a>
     
 
@@ -20623,10 +20884,13 @@ set, and drift can be detected via GetAlarmstate().</p>
 <div>   
         <div class="w3-card-2 w3-padding-small w3-margin-top">
 
-    
+    #number
 <a id="#(MANTIS).DecoyHold" ><strong>MANTIS.DecoyHold</strong></a>
     
 
+
+    
+<p> seconds a decoy keeps radiating after its protected site went dark or was attacked by ARMs</p>
 
 </div>
 
@@ -20689,10 +20953,13 @@ set, and drift can be detected via GetAlarmstate().</p>
 <div>   
         <div class="w3-card-2 w3-padding-small w3-margin-top">
 
-    
+    #number
 <a id="#(MANTIS).EWRAntennaHeight" ><strong>MANTIS.EWRAntennaHeight</strong></a>
     
 
+
+    
+<p> meters above ground; land EWR antenna height used for the radar-horizon calculation</p>
 
 </div>
 
@@ -20821,10 +21088,13 @@ set, and drift can be detected via GetAlarmstate().</p>
 <div>   
         <div class="w3-card-2 w3-padding-small w3-margin-top">
 
-    
+    #number
 <a id="#(MANTIS).NavalAntennaHeight" ><strong>MANTIS.NavalAntennaHeight</strong></a>
     
 
+
+    
+<p> meters; ship search-radar height used for the radar-horizon calculation</p>
 
 </div>
 
@@ -20854,10 +21124,13 @@ set, and drift can be detected via GetAlarmstate().</p>
 <div>   
         <div class="w3-card-2 w3-padding-small w3-margin-top">
 
-    
+    #string
 <a id="#(MANTIS).NavalMissileMode" ><strong>MANTIS.NavalMissileMode</strong></a>
     
 
+
+    
+<p> "SENSOR" = wake only once a plausible sensor could see the missile; "CUED" = launch cueing, no sensor check (see SetNavalMissileSensorMode)</p>
 
 </div>
 
@@ -20872,6 +21145,20 @@ set, and drift can be detected via GetAlarmstate().</p>
 
     
 <p> seconds; missile tracking interval</p>
+
+</div>
+
+</div>   
+<div>   
+        <div class="w3-card-2 w3-padding-small w3-margin-top">
+
+    #boolean
+<a id="#(MANTIS).NavalPerUnit" ><strong>MANTIS.NavalPerUnit</strong></a>
+    
+
+
+    
+<p> classify &amp; switch every ship unit individually (see SetNavalPerUnit)</p>
 
 </div>
 
@@ -20905,6 +21192,9 @@ set, and drift can be detected via GetAlarmstate().</p>
 <a id="#(MANTIS).NavalSurfaceWakeup" ><strong>MANTIS.NavalSurfaceWakeup</strong></a>
     
 
+
+    
+<p> quiet ships go active when enemy surface combatants close (see SetNavalSurfaceWakeup)</p>
 
 </div>
 
@@ -21317,6 +21607,17 @@ set, and drift can be detected via GetAlarmstate().</p>
 <div>   
         <div class="w3-card-2 w3-padding-small w3-margin-top">
 
+    #table
+<a id="#(MANTIS)._jammedSAMs" ><strong>MANTIS._jammedSAMs</strong></a>
+    
+
+
+</div>
+
+</div>   
+<div>   
+        <div class="w3-card-2 w3-padding-small w3-margin-top">
+
     
 <a id="#(MANTIS)._jammerClientSet" ><strong>MANTIS._jammerClientSet</strong></a>
     
@@ -21376,6 +21677,17 @@ set, and drift can be detected via GetAlarmstate().</p>
         <div class="w3-card-2 w3-padding-small w3-margin-top">
 
     #table
+<a id="#(MANTIS)._jammerSnapshot" ><strong>MANTIS._jammerSnapshot</strong></a>
+    
+
+
+</div>
+
+</div>   
+<div>   
+        <div class="w3-card-2 w3-padding-small w3-margin-top">
+
+    #table
 <a id="#(MANTIS)._jammerSortedBase" ><strong>MANTIS._jammerSortedBase</strong></a>
     
 
@@ -21410,6 +21722,17 @@ set, and drift can be detected via GetAlarmstate().</p>
 
     #table
 <a id="#(MANTIS)._jammerSortedSMA" ><strong>MANTIS._jammerSortedSMA</strong></a>
+    
+
+
+</div>
+
+</div>   
+<div>   
+        <div class="w3-card-2 w3-padding-small w3-margin-top">
+
+    
+<a id="#(MANTIS)._navalMissileSched" ><strong>MANTIS._navalMissileSched</strong></a>
     
 
 
@@ -21758,6 +22081,61 @@ set, and drift can be detected via GetAlarmstate().</p>
 <div>   
         <div class="w3-card-2 w3-padding-small w3-margin-top">
 
+    #number
+<a id="#(MANTIS).maxclassic" ><strong>MANTIS.maxclassic</strong></a>
+    
+
+
+</div>
+
+</div>   
+<div>   
+        <div class="w3-card-2 w3-padding-small w3-margin-top">
+
+    #number
+<a id="#(MANTIS).maxlongrange" ><strong>MANTIS.maxlongrange</strong></a>
+    
+
+
+</div>
+
+</div>   
+<div>   
+        <div class="w3-card-2 w3-padding-small w3-margin-top">
+
+    #number
+<a id="#(MANTIS).maxmidrange" ><strong>MANTIS.maxmidrange</strong></a>
+    
+
+
+</div>
+
+</div>   
+<div>   
+        <div class="w3-card-2 w3-padding-small w3-margin-top">
+
+    #number
+<a id="#(MANTIS).maxpointdefrange" ><strong>MANTIS.maxpointdefrange</strong></a>
+    
+
+
+</div>
+
+</div>   
+<div>   
+        <div class="w3-card-2 w3-padding-small w3-margin-top">
+
+    #number
+<a id="#(MANTIS).maxshortrange" ><strong>MANTIS.maxshortrange</strong></a>
+    
+
+
+</div>
+
+</div>   
+<div>   
+        <div class="w3-card-2 w3-padding-small w3-margin-top">
+
     
 <a id="#(MANTIS).mysead" ><strong>MANTIS.mysead</strong></a>
     
@@ -21820,9 +22198,6 @@ set, and drift can be detected via GetAlarmstate().</p>
 <a id="#(MANTIS).state2flag" ><strong>MANTIS.state2flag</strong></a>
     
 
-
-    
-<p> switch alarm state RED</p>
 
 </div>
 
@@ -22465,10 +22840,10 @@ set, and drift can be detected via GetAlarmstate().</p>
 <h2><a id="#(MANTIS).E" ><strong>MANTIS:E(Arguments)</strong></a></h2>
 </div>
     
-<p>Log an exception which will be traced always.</p>
+<p>Log an error or warning with an <code>[E]</code> prefix, independently of BASE tracing.</p>
 
     
-<p>Can be anywhere within the function logic.</p>
+<p>Without the Lua debug library, the function name and lines are written as <code>?</code>.</p>
 
 <div id= "#Functions##E" class="w3-show w3-white">
   <div class="w3-container w3-white" id="functiontype">
@@ -23043,10 +23418,10 @@ If not given, the method named after the event is called, e.g. self:OnEventDead(
 <h2><a id="#(MANTIS).I" ><strong>MANTIS:I(Arguments)</strong></a></h2>
 </div>
     
-<p>Log an information which will be traced always.</p>
+<p>Log an informational message with an <code>[I]</code> prefix, independently of BASE tracing.</p>
 
     
-<p>Can be anywhere within the function logic.</p>
+<p>Without the Lua debug library, the function name and lines are written as <code>?</code>.</p>
 
 <div id= "#Functions##I" class="w3-show w3-white">
   <div class="w3-container w3-white" id="functiontype">
@@ -23192,10 +23567,14 @@ Parent is usually a new object of the parent class, e.g. <code>BASE:Inherit( sel
         <div class="w3-card-2 w3-padding-small w3-margin-top">
 
 <div class="w3-theme-l2">
-<h2><a id="#(MANTIS).IsTrace" ><strong>MANTIS:IsTrace()</strong></a></h2>
+<h2><a id="#(MANTIS).IsTrace" ><strong>MANTIS:IsTrace(|, Level)</strong></a></h2>
 </div>
     
-<p>Check whether tracing is enabled for the object.</p>
+<p>Check whether tracing is enabled for the object or for a message at the calling method.</p>
+
+    
+<p>Without <code>Level</code>, the check uses the debug library, global switch and class selection, including any method filter for that class.
+With <code>Level</code>, it applies the same level and method filter as an F or T call at that point. Use it before building expensive trace arguments.</p>
 
 <div id= "#Functions##IsTrace" class="w3-show w3-white">
   <div class="w3-container w3-white" id="functiontype">
@@ -23203,6 +23582,30 @@ Parent is usually a new object of the parent class, e.g. <code>BASE:Inherit( sel
    <div class="w3-margin-left">
 <p><a href="Core.Base.html##(BASE)">Core.Base#BASE</a></p>
 </div>
+    <h2><strong>Parameters:</strong></h2>
+        <div class="w3-row w3-margin-left w3-border-bottom w3-border-l2">
+          <div class="w3-half">
+            <p>
+                #number
+            <strong><strong>|</strong></strong>
+            </p>
+          </div>
+          <div class="w3-half">
+              
+<p>string Level (Optional) Trace level 1, 2 or 3 of the message. Numeric strings are accepted.</p>
+
+          </div>
+        </div>
+        <div class="w3-row w3-margin-left w3-border-bottom w3-border-l2">
+          <div class="w3-half">
+            <p>
+            <strong><strong>Level</strong></strong>
+            </p>
+          </div>
+          <div class="w3-half">
+              <p></p>
+          </div>
+        </div>
     <h2><strong>Return value:</strong></h2>
     <div class="w3-row w3-border-bottom w3-margin-left">
       <div class="w3-half">
@@ -23210,10 +23613,15 @@ Parent is usually a new object of the parent class, e.g. <code>BASE:Inherit( sel
       </div>
       <div class="w3-half">
         
-<p><code>true</code> when the Lua debug library is available, tracing is on, and TraceAll, TraceClass, or TraceClassMethod selects the object.</p>
+<p><code>true</code> when tracing is enabled for the object, or with <code>Level</code> when the message would be written.</p>
 
       </div>
     </div>
+      <h2><strong>Usage:</strong></h2>
+    <pre class="example"><code>  if self:IsTrace( 2 ) then
+    self:T2( string.format( "Event %s delayed by %.3f sec", EventName, DelaySeconds ) )
+  end</code></pre>
+
 </div>
 
 </div>
@@ -25344,7 +25752,10 @@ They are not removed when the given Object is destroyed or garbage collected. Us
 <h2><a id="#(MANTIS).TraceAll" ><strong>MANTIS:TraceAll(TraceAll)</strong></a></h2>
 </div>
     
-<p>Trace all methods in MOOSE</p>
+<p>Select all classes and methods while BASE tracing is enabled.</p>
+
+    
+<p>Turning off this filter leaves the explicit class and method filters in effect.</p>
 
 <div id= "#Functions##TraceAll" class="w3-show w3-white">
   <div class="w3-container w3-white" id="functiontype">
@@ -25362,7 +25773,7 @@ They are not removed when the given Object is destroyed or garbage collected. Us
           </div>
           <div class="w3-half">
               
-<p>(Optional) true or nil = trace all methods in MOOSE, false = switch it off.</p>
+<p>(Optional) Pass false to use only the explicit filters. Defaults to true.</p>
 
           </div>
         </div>
@@ -25380,7 +25791,8 @@ They are not removed when the given Object is destroyed or garbage collected. Us
 <p>Set tracing for all methods of a class.</p>
 
     
-<p>Tracing must also be switched on with <a href="##(BASE).TraceOn">BASE.TraceOn</a>().</p>
+<p>Tracing must also be switched on with <a href="##(BASE).TraceOn">BASE.TraceOn</a>().
+The filter compares the class name of the object, so objects of derived classes are not included.</p>
 
 <div id= "#Functions##TraceClass" class="w3-show w3-white">
   <div class="w3-container w3-white" id="functiontype">
@@ -25416,7 +25828,10 @@ They are not removed when the given Object is destroyed or garbage collected. Us
 <p>Set tracing for a specific method of a class.</p>
 
     
-<p>Tracing must also be switched on with <a href="##(BASE).TraceOn">BASE.TraceOn</a>().</p>
+<p>Tracing must also be switched on with <a href="##(BASE).TraceOn">BASE.TraceOn</a>().
+A named call matches the name used at the call site. This distinguishes aliases and allows an explicit call to a parent implementation.
+For an indirect call, such as an FSM handler, the filter compares the running function with <code>self[Method]</code>.
+Trace calls in local functions within the method are not selected.</p>
 
 <div id= "#Functions##TraceClassMethod" class="w3-show w3-white">
   <div class="w3-container w3-white" id="functiontype">
@@ -25434,7 +25849,7 @@ They are not removed when the given Object is destroyed or garbage collected. Us
           </div>
           <div class="w3-half">
               
-<p>Class name.</p>
+<p>Exact class name of the object.</p>
 
           </div>
         </div>
@@ -25447,7 +25862,7 @@ They are not removed when the given Object is destroyed or garbage collected. Us
           </div>
           <div class="w3-half">
               
-<p>Method.</p>
+<p>Name of the method to select.</p>
 
           </div>
         </div>
@@ -25459,13 +25874,13 @@ They are not removed when the given Object is destroyed or garbage collected. Us
         <div class="w3-card-2 w3-padding-small w3-margin-top">
 
 <div class="w3-theme-l2">
-<h2><a id="#(MANTIS).TraceLevel" ><strong>MANTIS:TraceLevel(Level)</strong></a></h2>
+<h2><a id="#(MANTIS).TraceLevel" ><strong>MANTIS:TraceLevel(|, Level)</strong></a></h2>
 </div>
     
 <p>Set the highest trace level.</p>
 
     
-<p>F and T methods up to this level write to the log.</p>
+<p>F and T messages up to this level are eligible for logging.</p>
 
 <div id= "#Functions##TraceLevel" class="w3-show w3-white">
   <div class="w3-container w3-white" id="functiontype">
@@ -25473,18 +25888,28 @@ They are not removed when the given Object is destroyed or garbage collected. Us
    <div class="w3-margin-left">
 <p><a href="Core.Base.html##(BASE)">Core.Base#BASE</a></p>
 </div>
-    <h2><strong>Parameter:</strong></h2>
+    <h2><strong>Parameters:</strong></h2>
         <div class="w3-row w3-margin-left w3-border-bottom w3-border-l2">
           <div class="w3-half">
             <p>
                 #number
-            <strong><strong>Level</strong></strong>
+            <strong><strong>|</strong></strong>
             </p>
           </div>
           <div class="w3-half">
               
-<p>(Optional) Trace level 1, 2, or 3. Defaults to <code>1</code>.</p>
+<p>string Level (Optional) Trace level 1, 2 or 3. Numeric strings are accepted. Defaults to <code>1</code>.</p>
 
+          </div>
+        </div>
+        <div class="w3-row w3-margin-left w3-border-bottom w3-border-l2">
+          <div class="w3-half">
+            <p>
+            <strong><strong>Level</strong></strong>
+            </p>
+          </div>
+          <div class="w3-half">
+              <p></p>
           </div>
         </div>
 </div>
@@ -25548,6 +25973,7 @@ BASE:TraceOn()</code></pre>
 
     
 <p>Tracing starts disabled in BASE.
+The switch preserves the selected classes, methods and trace level.
 <a href="##(BASE).E">BASE.E</a>() and <a href="##(BASE).I">BASE.I</a>() log independently of this switch.</p>
 
 <div id= "#Functions##TraceOnOff" class="w3-show w3-white">
@@ -25631,13 +26057,13 @@ BASE:TraceOn()</code></pre>
         <div class="w3-card-2 w3-padding-small w3-margin-top">
 
 <div class="w3-theme-l2">
-<h2><a id="#(MANTIS)._F" ><strong>MANTIS:_F(Arguments, DebugInfoCurrentParam, DebugInfoFromParam)</strong></a></h2>
+<h2><a id="#(MANTIS)._F" ><strong>MANTIS:_F(Arguments, DebugInfoCurrent, DebugInfoFrom, Level)</strong></a></h2>
 </div>
     
-<p>Trace a function call.</p>
+<p>(Internal) Write a function call trace.</p>
 
     
-<p>This function is private.</p>
+<p>F, F2 and F3 check the trace switch, level and filters before.</p>
 
 <div id= "#Functions##_F" class="w3-show w3-white">
   <div class="w3-container w3-white" id="functiontype">
@@ -25661,21 +26087,40 @@ BASE:TraceOn()</code></pre>
         <div class="w3-row w3-margin-left w3-border-bottom w3-border-l2">
           <div class="w3-half">
             <p>
-            <strong><strong>DebugInfoCurrentParam</strong></strong>
+                #table
+            <strong><strong>DebugInfoCurrent</strong></strong>
             </p>
           </div>
           <div class="w3-half">
-              <p></p>
+              
+<p>(Optional) Debug info of the traced function with the fields name and currentline. Defaults to the calling function.</p>
+
           </div>
         </div>
         <div class="w3-row w3-margin-left w3-border-bottom w3-border-l2">
           <div class="w3-half">
             <p>
-            <strong><strong>DebugInfoFromParam</strong></strong>
+                #table
+            <strong><strong>DebugInfoFrom</strong></strong>
             </p>
           </div>
           <div class="w3-half">
-              <p></p>
+              
+<p>(Optional) Debug info of the caller of the traced function with the fields name and currentline.</p>
+
+          </div>
+        </div>
+        <div class="w3-row w3-margin-left w3-border-bottom w3-border-l2">
+          <div class="w3-half">
+            <p>
+                #number
+            <strong><strong>Level</strong></strong>
+            </p>
+          </div>
+          <div class="w3-half">
+              
+<p>(Optional) Trace level shown in the message. Defaults to <code>1</code>.</p>
+
           </div>
         </div>
 </div>
@@ -25689,7 +26134,13 @@ BASE:TraceOn()</code></pre>
 <h2><a id="#(MANTIS)._Serialize" ><strong>MANTIS:_Serialize(Arguments)</strong></a></h2>
 </div>
     
-<p>(Internal) Serialize arguments</p>
+<p>(Internal) Serialize the arguments of a trace or log message to one text.</p>
+
+    
+<p>Plain text keeps spaces and line breaks. Tables use sorted keys, escaped strings and a maximum depth of four levels.
+MOOSE objects are shown with their class, ID and any available object name.
+The body is limited to 4000 bytes at a UTF-8 character boundary. The truncation marker is appended when a table reaches
+the limit or plain text exceeds it.</p>
 
 <div id= "#Functions##_Serialize" class="w3-show w3-white">
   <div class="w3-container w3-white" id="functiontype">
@@ -25701,12 +26152,13 @@ BASE:TraceOn()</code></pre>
         <div class="w3-row w3-margin-left w3-border-bottom w3-border-l2">
           <div class="w3-half">
             <p>
-                #table
             <strong><strong>Arguments</strong></strong>
             </p>
           </div>
           <div class="w3-half">
-              <p></p>
+              
+<p>A #table or any field.</p>
+
           </div>
         </div>
     <h2><strong>Return value:</strong></h2>
@@ -25716,7 +26168,7 @@ BASE:TraceOn()</code></pre>
       </div>
       <div class="w3-half">
         
-<p>Text</p>
+<p>Text. Empty for <code>nil</code>.</p>
 
       </div>
     </div>
@@ -25728,10 +26180,13 @@ BASE:TraceOn()</code></pre>
         <div class="w3-card-2 w3-padding-small w3-margin-top">
 
 <div class="w3-theme-l2">
-<h2><a id="#(MANTIS)._T" ><strong>MANTIS:_T(Arguments, DebugInfoCurrentParam, DebugInfoFromParam)</strong></a></h2>
+<h2><a id="#(MANTIS)._T" ><strong>MANTIS:_T(Arguments, DebugInfoCurrent, DebugInfoFrom, Level)</strong></a></h2>
 </div>
     
-<p>Trace a function logic.</p>
+<p>(Internal) Write a function logic trace.</p>
+
+    
+<p>T, T2 and T3 check the trace switch, level and filters before.</p>
 
 <div id= "#Functions##_T" class="w3-show w3-white">
   <div class="w3-container w3-white" id="functiontype">
@@ -25755,21 +26210,40 @@ BASE:TraceOn()</code></pre>
         <div class="w3-row w3-margin-left w3-border-bottom w3-border-l2">
           <div class="w3-half">
             <p>
-            <strong><strong>DebugInfoCurrentParam</strong></strong>
+                #table
+            <strong><strong>DebugInfoCurrent</strong></strong>
             </p>
           </div>
           <div class="w3-half">
-              <p></p>
+              
+<p>(Optional) Debug info of the traced function with the fields name and currentline. Defaults to the calling function.</p>
+
           </div>
         </div>
         <div class="w3-row w3-margin-left w3-border-bottom w3-border-l2">
           <div class="w3-half">
             <p>
-            <strong><strong>DebugInfoFromParam</strong></strong>
+                #table
+            <strong><strong>DebugInfoFrom</strong></strong>
             </p>
           </div>
           <div class="w3-half">
-              <p></p>
+              
+<p>(Optional) Debug info of the caller of the traced function with the fields name and currentline.</p>
+
+          </div>
+        </div>
+        <div class="w3-row w3-margin-left w3-border-bottom w3-border-l2">
+          <div class="w3-half">
+            <p>
+                #number
+            <strong><strong>Level</strong></strong>
+            </p>
+          </div>
+          <div class="w3-half">
+              
+<p>(Optional) Trace level shown in the message. Defaults to <code>1</code>.</p>
+
           </div>
         </div>
 </div>

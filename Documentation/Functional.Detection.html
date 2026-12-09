@@ -283,7 +283,7 @@
            <div class="w3-display-bottommiddle" style="word-break:break-word;"><h2><strong><a href="Core.TextAndSound.html">Core.TextAndSound</a></strong></h2></div>
          </div>
          <div class="w3-container w3-padding w3-white picturebox" style="word-break:break-word;"><p>
-<p><strong>Core</strong> - A Moose GetText system.</p>
+<p><strong>Core</strong> - Localized texts with optional sound files and subtitles.</p>
 </p></div>
        </div>         
      </div>
@@ -349,7 +349,7 @@
            <div class="w3-display-bottommiddle" style="word-break:break-word;"><h2><strong><a href="Core.Zone_Detection.html">Core.Zone_Detection</a></strong></h2></div>
          </div>
          <div class="w3-container w3-padding w3-white picturebox" style="word-break:break-word;"><p>
-<p><strong>Core</strong> - The ZONE_DETECTION class, defined by a zone name, a detection object and a radius.</p>
+<p><strong>Core</strong> - The ZONE_DETECTION class, a zone formed by circles around the current detections of a detection object.</p>
 </p></div>
        </div>         
      </div>
@@ -3349,7 +3349,7 @@ The different values of Unit.Category can be:</p>
           <tr class="w3-border">
             <td class="name w3-half w3-container" style="word-wrap: break-word"><p><a href="##(DETECTION_AREAS).E">DETECTION_AREAS:E(Arguments)</a></p></td>
             <td class="summary w3-half w3-container" style="word-wrap: break-word">
-<p>Log an exception which will be traced always.</p>
+<p>Log an error or warning with an <code>[E]</code> prefix, independently of BASE tracing.</p>
 </td>
           </tr>
           <tr class="w3-border">
@@ -3439,7 +3439,7 @@ The different values of Unit.Category can be:</p>
           <tr class="w3-border">
             <td class="name w3-half w3-container" style="word-wrap: break-word"><p><a href="##(DETECTION_AREAS).I">DETECTION_AREAS:I(Arguments)</a></p></td>
             <td class="summary w3-half w3-container" style="word-wrap: break-word">
-<p>Log an information which will be traced always.</p>
+<p>Log an informational message with an <code>[I]</code> prefix, independently of BASE tracing.</p>
 </td>
           </tr>
           <tr class="w3-border">
@@ -3455,9 +3455,9 @@ The different values of Unit.Category can be:</p>
 </td>
           </tr>
           <tr class="w3-border">
-            <td class="name w3-half w3-container" style="word-wrap: break-word"><p><a href="##(DETECTION_AREAS).IsTrace">DETECTION_AREAS:IsTrace()</a></p></td>
+            <td class="name w3-half w3-container" style="word-wrap: break-word"><p><a href="##(DETECTION_AREAS).IsTrace">DETECTION_AREAS:IsTrace(|, Level)</a></p></td>
             <td class="summary w3-half w3-container" style="word-wrap: break-word">
-<p>Check whether tracing is enabled for the object.</p>
+<p>Check whether tracing is enabled for the object or for a message at the calling method.</p>
 </td>
           </tr>
           <tr class="w3-border">
@@ -3797,7 +3797,7 @@ Have a look at the class <a href="Core.Event.html##(EVENT)">Core.Event#EVENT</a>
           <tr class="w3-border">
             <td class="name w3-half w3-container" style="word-wrap: break-word"><p><a href="##(DETECTION_AREAS).TraceAll">DETECTION_AREAS:TraceAll(TraceAll)</a></p></td>
             <td class="summary w3-half w3-container" style="word-wrap: break-word">
-<p>Trace all methods in MOOSE</p>
+<p>Select all classes and methods while BASE tracing is enabled.</p>
 </td>
           </tr>
           <tr class="w3-border">
@@ -3813,7 +3813,7 @@ Have a look at the class <a href="Core.Event.html##(EVENT)">Core.Event#EVENT</a>
 </td>
           </tr>
           <tr class="w3-border">
-            <td class="name w3-half w3-container" style="word-wrap: break-word"><p><a href="##(DETECTION_AREAS).TraceLevel">DETECTION_AREAS:TraceLevel(Level)</a></p></td>
+            <td class="name w3-half w3-container" style="word-wrap: break-word"><p><a href="##(DETECTION_AREAS).TraceLevel">DETECTION_AREAS:TraceLevel(|, Level)</a></p></td>
             <td class="summary w3-half w3-container" style="word-wrap: break-word">
 <p>Set the highest trace level.</p>
 </td>
@@ -3849,21 +3849,21 @@ Have a look at the class <a href="Core.Event.html##(EVENT)">Core.Event#EVENT</a>
 </td>
           </tr>
           <tr class="w3-border">
-            <td class="name w3-half w3-container" style="word-wrap: break-word"><p><a href="##(DETECTION_AREAS)._F">DETECTION_AREAS:_F(Arguments, DebugInfoCurrentParam, DebugInfoFromParam)</a></p></td>
+            <td class="name w3-half w3-container" style="word-wrap: break-word"><p><a href="##(DETECTION_AREAS)._F">DETECTION_AREAS:_F(Arguments, DebugInfoCurrent, DebugInfoFrom, Level)</a></p></td>
             <td class="summary w3-half w3-container" style="word-wrap: break-word">
-<p>Trace a function call.</p>
+<p>(Internal) Write a function call trace.</p>
 </td>
           </tr>
           <tr class="w3-border">
             <td class="name w3-half w3-container" style="word-wrap: break-word"><p><a href="##(DETECTION_AREAS)._Serialize">DETECTION_AREAS:_Serialize(Arguments)</a></p></td>
             <td class="summary w3-half w3-container" style="word-wrap: break-word">
-<p>(Internal) Serialize arguments</p>
+<p>(Internal) Serialize the arguments of a trace or log message to one text.</p>
 </td>
           </tr>
           <tr class="w3-border">
-            <td class="name w3-half w3-container" style="word-wrap: break-word"><p><a href="##(DETECTION_AREAS)._T">DETECTION_AREAS:_T(Arguments, DebugInfoCurrentParam, DebugInfoFromParam)</a></p></td>
+            <td class="name w3-half w3-container" style="word-wrap: break-word"><p><a href="##(DETECTION_AREAS)._T">DETECTION_AREAS:_T(Arguments, DebugInfoCurrent, DebugInfoFrom, Level)</a></p></td>
             <td class="summary w3-half w3-container" style="word-wrap: break-word">
-<p>Trace a function logic.</p>
+<p>(Internal) Write a function logic trace.</p>
 </td>
           </tr>
           <tr class="w3-border">
@@ -5153,7 +5153,7 @@ The different values of Unit.Category can be:</p>
           <tr class="w3-border">
             <td class="name w3-half w3-container" style="word-wrap: break-word"><p><a href="##(DETECTION_BASE).E">DETECTION_BASE:E(Arguments)</a></p></td>
             <td class="summary w3-half w3-container" style="word-wrap: break-word">
-<p>Log an exception which will be traced always.</p>
+<p>Log an error or warning with an <code>[E]</code> prefix, independently of BASE tracing.</p>
 </td>
           </tr>
           <tr class="w3-border">
@@ -5243,7 +5243,7 @@ The different values of Unit.Category can be:</p>
           <tr class="w3-border">
             <td class="name w3-half w3-container" style="word-wrap: break-word"><p><a href="##(DETECTION_BASE).I">DETECTION_BASE:I(Arguments)</a></p></td>
             <td class="summary w3-half w3-container" style="word-wrap: break-word">
-<p>Log an information which will be traced always.</p>
+<p>Log an informational message with an <code>[I]</code> prefix, independently of BASE tracing.</p>
 </td>
           </tr>
           <tr class="w3-border">
@@ -5259,9 +5259,9 @@ The different values of Unit.Category can be:</p>
 </td>
           </tr>
           <tr class="w3-border">
-            <td class="name w3-half w3-container" style="word-wrap: break-word"><p><a href="##(DETECTION_BASE).IsTrace">DETECTION_BASE:IsTrace()</a></p></td>
+            <td class="name w3-half w3-container" style="word-wrap: break-word"><p><a href="##(DETECTION_BASE).IsTrace">DETECTION_BASE:IsTrace(|, Level)</a></p></td>
             <td class="summary w3-half w3-container" style="word-wrap: break-word">
-<p>Check whether tracing is enabled for the object.</p>
+<p>Check whether tracing is enabled for the object or for a message at the calling method.</p>
 </td>
           </tr>
           <tr class="w3-border">
@@ -5601,7 +5601,7 @@ Have a look at the class <a href="Core.Event.html##(EVENT)">Core.Event#EVENT</a>
           <tr class="w3-border">
             <td class="name w3-half w3-container" style="word-wrap: break-word"><p><a href="##(DETECTION_BASE).TraceAll">DETECTION_BASE:TraceAll(TraceAll)</a></p></td>
             <td class="summary w3-half w3-container" style="word-wrap: break-word">
-<p>Trace all methods in MOOSE</p>
+<p>Select all classes and methods while BASE tracing is enabled.</p>
 </td>
           </tr>
           <tr class="w3-border">
@@ -5617,7 +5617,7 @@ Have a look at the class <a href="Core.Event.html##(EVENT)">Core.Event#EVENT</a>
 </td>
           </tr>
           <tr class="w3-border">
-            <td class="name w3-half w3-container" style="word-wrap: break-word"><p><a href="##(DETECTION_BASE).TraceLevel">DETECTION_BASE:TraceLevel(Level)</a></p></td>
+            <td class="name w3-half w3-container" style="word-wrap: break-word"><p><a href="##(DETECTION_BASE).TraceLevel">DETECTION_BASE:TraceLevel(|, Level)</a></p></td>
             <td class="summary w3-half w3-container" style="word-wrap: break-word">
 <p>Set the highest trace level.</p>
 </td>
@@ -5653,21 +5653,21 @@ Have a look at the class <a href="Core.Event.html##(EVENT)">Core.Event#EVENT</a>
 </td>
           </tr>
           <tr class="w3-border">
-            <td class="name w3-half w3-container" style="word-wrap: break-word"><p><a href="##(DETECTION_BASE)._F">DETECTION_BASE:_F(Arguments, DebugInfoCurrentParam, DebugInfoFromParam)</a></p></td>
+            <td class="name w3-half w3-container" style="word-wrap: break-word"><p><a href="##(DETECTION_BASE)._F">DETECTION_BASE:_F(Arguments, DebugInfoCurrent, DebugInfoFrom, Level)</a></p></td>
             <td class="summary w3-half w3-container" style="word-wrap: break-word">
-<p>Trace a function call.</p>
+<p>(Internal) Write a function call trace.</p>
 </td>
           </tr>
           <tr class="w3-border">
             <td class="name w3-half w3-container" style="word-wrap: break-word"><p><a href="##(DETECTION_BASE)._Serialize">DETECTION_BASE:_Serialize(Arguments)</a></p></td>
             <td class="summary w3-half w3-container" style="word-wrap: break-word">
-<p>(Internal) Serialize arguments</p>
+<p>(Internal) Serialize the arguments of a trace or log message to one text.</p>
 </td>
           </tr>
           <tr class="w3-border">
-            <td class="name w3-half w3-container" style="word-wrap: break-word"><p><a href="##(DETECTION_BASE)._T">DETECTION_BASE:_T(Arguments, DebugInfoCurrentParam, DebugInfoFromParam)</a></p></td>
+            <td class="name w3-half w3-container" style="word-wrap: break-word"><p><a href="##(DETECTION_BASE)._T">DETECTION_BASE:_T(Arguments, DebugInfoCurrent, DebugInfoFrom, Level)</a></p></td>
             <td class="summary w3-half w3-container" style="word-wrap: break-word">
-<p>Trace a function logic.</p>
+<p>(Internal) Write a function logic trace.</p>
 </td>
           </tr>
           <tr class="w3-border">
@@ -7274,7 +7274,7 @@ The different values of Unit.Category can be:</p>
           <tr class="w3-border">
             <td class="name w3-half w3-container" style="word-wrap: break-word"><p><a href="##(DETECTION_TYPES).E">DETECTION_TYPES:E(Arguments)</a></p></td>
             <td class="summary w3-half w3-container" style="word-wrap: break-word">
-<p>Log an exception which will be traced always.</p>
+<p>Log an error or warning with an <code>[E]</code> prefix, independently of BASE tracing.</p>
 </td>
           </tr>
           <tr class="w3-border">
@@ -7364,7 +7364,7 @@ The different values of Unit.Category can be:</p>
           <tr class="w3-border">
             <td class="name w3-half w3-container" style="word-wrap: break-word"><p><a href="##(DETECTION_TYPES).I">DETECTION_TYPES:I(Arguments)</a></p></td>
             <td class="summary w3-half w3-container" style="word-wrap: break-word">
-<p>Log an information which will be traced always.</p>
+<p>Log an informational message with an <code>[I]</code> prefix, independently of BASE tracing.</p>
 </td>
           </tr>
           <tr class="w3-border">
@@ -7380,9 +7380,9 @@ The different values of Unit.Category can be:</p>
 </td>
           </tr>
           <tr class="w3-border">
-            <td class="name w3-half w3-container" style="word-wrap: break-word"><p><a href="##(DETECTION_TYPES).IsTrace">DETECTION_TYPES:IsTrace()</a></p></td>
+            <td class="name w3-half w3-container" style="word-wrap: break-word"><p><a href="##(DETECTION_TYPES).IsTrace">DETECTION_TYPES:IsTrace(|, Level)</a></p></td>
             <td class="summary w3-half w3-container" style="word-wrap: break-word">
-<p>Check whether tracing is enabled for the object.</p>
+<p>Check whether tracing is enabled for the object or for a message at the calling method.</p>
 </td>
           </tr>
           <tr class="w3-border">
@@ -7722,7 +7722,7 @@ Have a look at the class <a href="Core.Event.html##(EVENT)">Core.Event#EVENT</a>
           <tr class="w3-border">
             <td class="name w3-half w3-container" style="word-wrap: break-word"><p><a href="##(DETECTION_TYPES).TraceAll">DETECTION_TYPES:TraceAll(TraceAll)</a></p></td>
             <td class="summary w3-half w3-container" style="word-wrap: break-word">
-<p>Trace all methods in MOOSE</p>
+<p>Select all classes and methods while BASE tracing is enabled.</p>
 </td>
           </tr>
           <tr class="w3-border">
@@ -7738,7 +7738,7 @@ Have a look at the class <a href="Core.Event.html##(EVENT)">Core.Event#EVENT</a>
 </td>
           </tr>
           <tr class="w3-border">
-            <td class="name w3-half w3-container" style="word-wrap: break-word"><p><a href="##(DETECTION_TYPES).TraceLevel">DETECTION_TYPES:TraceLevel(Level)</a></p></td>
+            <td class="name w3-half w3-container" style="word-wrap: break-word"><p><a href="##(DETECTION_TYPES).TraceLevel">DETECTION_TYPES:TraceLevel(|, Level)</a></p></td>
             <td class="summary w3-half w3-container" style="word-wrap: break-word">
 <p>Set the highest trace level.</p>
 </td>
@@ -7774,21 +7774,21 @@ Have a look at the class <a href="Core.Event.html##(EVENT)">Core.Event#EVENT</a>
 </td>
           </tr>
           <tr class="w3-border">
-            <td class="name w3-half w3-container" style="word-wrap: break-word"><p><a href="##(DETECTION_TYPES)._F">DETECTION_TYPES:_F(Arguments, DebugInfoCurrentParam, DebugInfoFromParam)</a></p></td>
+            <td class="name w3-half w3-container" style="word-wrap: break-word"><p><a href="##(DETECTION_TYPES)._F">DETECTION_TYPES:_F(Arguments, DebugInfoCurrent, DebugInfoFrom, Level)</a></p></td>
             <td class="summary w3-half w3-container" style="word-wrap: break-word">
-<p>Trace a function call.</p>
+<p>(Internal) Write a function call trace.</p>
 </td>
           </tr>
           <tr class="w3-border">
             <td class="name w3-half w3-container" style="word-wrap: break-word"><p><a href="##(DETECTION_TYPES)._Serialize">DETECTION_TYPES:_Serialize(Arguments)</a></p></td>
             <td class="summary w3-half w3-container" style="word-wrap: break-word">
-<p>(Internal) Serialize arguments</p>
+<p>(Internal) Serialize the arguments of a trace or log message to one text.</p>
 </td>
           </tr>
           <tr class="w3-border">
-            <td class="name w3-half w3-container" style="word-wrap: break-word"><p><a href="##(DETECTION_TYPES)._T">DETECTION_TYPES:_T(Arguments, DebugInfoCurrentParam, DebugInfoFromParam)</a></p></td>
+            <td class="name w3-half w3-container" style="word-wrap: break-word"><p><a href="##(DETECTION_TYPES)._T">DETECTION_TYPES:_T(Arguments, DebugInfoCurrent, DebugInfoFrom, Level)</a></p></td>
             <td class="summary w3-half w3-container" style="word-wrap: break-word">
-<p>Trace a function logic.</p>
+<p>(Internal) Write a function logic trace.</p>
 </td>
           </tr>
           <tr class="w3-border">
@@ -9153,7 +9153,7 @@ The different values of Unit.Category can be:</p>
           <tr class="w3-border">
             <td class="name w3-half w3-container" style="word-wrap: break-word"><p><a href="##(DETECTION_UNITS).E">DETECTION_UNITS:E(Arguments)</a></p></td>
             <td class="summary w3-half w3-container" style="word-wrap: break-word">
-<p>Log an exception which will be traced always.</p>
+<p>Log an error or warning with an <code>[E]</code> prefix, independently of BASE tracing.</p>
 </td>
           </tr>
           <tr class="w3-border">
@@ -9243,7 +9243,7 @@ The different values of Unit.Category can be:</p>
           <tr class="w3-border">
             <td class="name w3-half w3-container" style="word-wrap: break-word"><p><a href="##(DETECTION_UNITS).I">DETECTION_UNITS:I(Arguments)</a></p></td>
             <td class="summary w3-half w3-container" style="word-wrap: break-word">
-<p>Log an information which will be traced always.</p>
+<p>Log an informational message with an <code>[I]</code> prefix, independently of BASE tracing.</p>
 </td>
           </tr>
           <tr class="w3-border">
@@ -9259,9 +9259,9 @@ The different values of Unit.Category can be:</p>
 </td>
           </tr>
           <tr class="w3-border">
-            <td class="name w3-half w3-container" style="word-wrap: break-word"><p><a href="##(DETECTION_UNITS).IsTrace">DETECTION_UNITS:IsTrace()</a></p></td>
+            <td class="name w3-half w3-container" style="word-wrap: break-word"><p><a href="##(DETECTION_UNITS).IsTrace">DETECTION_UNITS:IsTrace(|, Level)</a></p></td>
             <td class="summary w3-half w3-container" style="word-wrap: break-word">
-<p>Check whether tracing is enabled for the object.</p>
+<p>Check whether tracing is enabled for the object or for a message at the calling method.</p>
 </td>
           </tr>
           <tr class="w3-border">
@@ -9601,7 +9601,7 @@ Have a look at the class <a href="Core.Event.html##(EVENT)">Core.Event#EVENT</a>
           <tr class="w3-border">
             <td class="name w3-half w3-container" style="word-wrap: break-word"><p><a href="##(DETECTION_UNITS).TraceAll">DETECTION_UNITS:TraceAll(TraceAll)</a></p></td>
             <td class="summary w3-half w3-container" style="word-wrap: break-word">
-<p>Trace all methods in MOOSE</p>
+<p>Select all classes and methods while BASE tracing is enabled.</p>
 </td>
           </tr>
           <tr class="w3-border">
@@ -9617,7 +9617,7 @@ Have a look at the class <a href="Core.Event.html##(EVENT)">Core.Event#EVENT</a>
 </td>
           </tr>
           <tr class="w3-border">
-            <td class="name w3-half w3-container" style="word-wrap: break-word"><p><a href="##(DETECTION_UNITS).TraceLevel">DETECTION_UNITS:TraceLevel(Level)</a></p></td>
+            <td class="name w3-half w3-container" style="word-wrap: break-word"><p><a href="##(DETECTION_UNITS).TraceLevel">DETECTION_UNITS:TraceLevel(|, Level)</a></p></td>
             <td class="summary w3-half w3-container" style="word-wrap: break-word">
 <p>Set the highest trace level.</p>
 </td>
@@ -9653,21 +9653,21 @@ Have a look at the class <a href="Core.Event.html##(EVENT)">Core.Event#EVENT</a>
 </td>
           </tr>
           <tr class="w3-border">
-            <td class="name w3-half w3-container" style="word-wrap: break-word"><p><a href="##(DETECTION_UNITS)._F">DETECTION_UNITS:_F(Arguments, DebugInfoCurrentParam, DebugInfoFromParam)</a></p></td>
+            <td class="name w3-half w3-container" style="word-wrap: break-word"><p><a href="##(DETECTION_UNITS)._F">DETECTION_UNITS:_F(Arguments, DebugInfoCurrent, DebugInfoFrom, Level)</a></p></td>
             <td class="summary w3-half w3-container" style="word-wrap: break-word">
-<p>Trace a function call.</p>
+<p>(Internal) Write a function call trace.</p>
 </td>
           </tr>
           <tr class="w3-border">
             <td class="name w3-half w3-container" style="word-wrap: break-word"><p><a href="##(DETECTION_UNITS)._Serialize">DETECTION_UNITS:_Serialize(Arguments)</a></p></td>
             <td class="summary w3-half w3-container" style="word-wrap: break-word">
-<p>(Internal) Serialize arguments</p>
+<p>(Internal) Serialize the arguments of a trace or log message to one text.</p>
 </td>
           </tr>
           <tr class="w3-border">
-            <td class="name w3-half w3-container" style="word-wrap: break-word"><p><a href="##(DETECTION_UNITS)._T">DETECTION_UNITS:_T(Arguments, DebugInfoCurrentParam, DebugInfoFromParam)</a></p></td>
+            <td class="name w3-half w3-container" style="word-wrap: break-word"><p><a href="##(DETECTION_UNITS)._T">DETECTION_UNITS:_T(Arguments, DebugInfoCurrent, DebugInfoFrom, Level)</a></p></td>
             <td class="summary w3-half w3-container" style="word-wrap: break-word">
-<p>Trace a function logic.</p>
+<p>(Internal) Write a function logic trace.</p>
 </td>
           </tr>
           <tr class="w3-border">
@@ -17613,10 +17613,10 @@ of <strong>all</strong> alive recce. Entries that were never accepted are remove
 <h2><a id="#(DETECTION_AREAS).E" ><strong>DETECTION_AREAS:E(Arguments)</strong></a></h2>
 </div>
     
-<p>Log an exception which will be traced always.</p>
+<p>Log an error or warning with an <code>[E]</code> prefix, independently of BASE tracing.</p>
 
     
-<p>Can be anywhere within the function logic.</p>
+<p>Without the Lua debug library, the function name and lines are written as <code>?</code>.</p>
 
 <div id= "#Functions##E" class="w3-show w3-white">
   <div class="w3-container w3-white" id="functiontype">
@@ -18191,10 +18191,10 @@ If not given, the method named after the event is called, e.g. self:OnEventDead(
 <h2><a id="#(DETECTION_AREAS).I" ><strong>DETECTION_AREAS:I(Arguments)</strong></a></h2>
 </div>
     
-<p>Log an information which will be traced always.</p>
+<p>Log an informational message with an <code>[I]</code> prefix, independently of BASE tracing.</p>
 
     
-<p>Can be anywhere within the function logic.</p>
+<p>Without the Lua debug library, the function name and lines are written as <code>?</code>.</p>
 
 <div id= "#Functions##I" class="w3-show w3-white">
   <div class="w3-container w3-white" id="functiontype">
@@ -18340,10 +18340,14 @@ Parent is usually a new object of the parent class, e.g. <code>BASE:Inherit( sel
         <div class="w3-card-2 w3-padding-small w3-margin-top">
 
 <div class="w3-theme-l2">
-<h2><a id="#(DETECTION_AREAS).IsTrace" ><strong>DETECTION_AREAS:IsTrace()</strong></a></h2>
+<h2><a id="#(DETECTION_AREAS).IsTrace" ><strong>DETECTION_AREAS:IsTrace(|, Level)</strong></a></h2>
 </div>
     
-<p>Check whether tracing is enabled for the object.</p>
+<p>Check whether tracing is enabled for the object or for a message at the calling method.</p>
+
+    
+<p>Without <code>Level</code>, the check uses the debug library, global switch and class selection, including any method filter for that class.
+With <code>Level</code>, it applies the same level and method filter as an F or T call at that point. Use it before building expensive trace arguments.</p>
 
 <div id= "#Functions##IsTrace" class="w3-show w3-white">
   <div class="w3-container w3-white" id="functiontype">
@@ -18351,6 +18355,30 @@ Parent is usually a new object of the parent class, e.g. <code>BASE:Inherit( sel
    <div class="w3-margin-left">
 <p><a href="Core.Base.html##(BASE)">Core.Base#BASE</a></p>
 </div>
+    <h2><strong>Parameters:</strong></h2>
+        <div class="w3-row w3-margin-left w3-border-bottom w3-border-l2">
+          <div class="w3-half">
+            <p>
+                #number
+            <strong><strong>|</strong></strong>
+            </p>
+          </div>
+          <div class="w3-half">
+              
+<p>string Level (Optional) Trace level 1, 2 or 3 of the message. Numeric strings are accepted.</p>
+
+          </div>
+        </div>
+        <div class="w3-row w3-margin-left w3-border-bottom w3-border-l2">
+          <div class="w3-half">
+            <p>
+            <strong><strong>Level</strong></strong>
+            </p>
+          </div>
+          <div class="w3-half">
+              <p></p>
+          </div>
+        </div>
     <h2><strong>Return value:</strong></h2>
     <div class="w3-row w3-border-bottom w3-margin-left">
       <div class="w3-half">
@@ -18358,10 +18386,15 @@ Parent is usually a new object of the parent class, e.g. <code>BASE:Inherit( sel
       </div>
       <div class="w3-half">
         
-<p><code>true</code> when the Lua debug library is available, tracing is on, and TraceAll, TraceClass, or TraceClassMethod selects the object.</p>
+<p><code>true</code> when tracing is enabled for the object, or with <code>Level</code> when the message would be written.</p>
 
       </div>
     </div>
+      <h2><strong>Usage:</strong></h2>
+    <pre class="example"><code>  if self:IsTrace( 2 ) then
+    self:T2( string.format( "Event %s delayed by %.3f sec", EventName, DelaySeconds ) )
+  end</code></pre>
+
 </div>
 
 </div>
@@ -20492,7 +20525,10 @@ They are not removed when the given Object is destroyed or garbage collected. Us
 <h2><a id="#(DETECTION_AREAS).TraceAll" ><strong>DETECTION_AREAS:TraceAll(TraceAll)</strong></a></h2>
 </div>
     
-<p>Trace all methods in MOOSE</p>
+<p>Select all classes and methods while BASE tracing is enabled.</p>
+
+    
+<p>Turning off this filter leaves the explicit class and method filters in effect.</p>
 
 <div id= "#Functions##TraceAll" class="w3-show w3-white">
   <div class="w3-container w3-white" id="functiontype">
@@ -20510,7 +20546,7 @@ They are not removed when the given Object is destroyed or garbage collected. Us
           </div>
           <div class="w3-half">
               
-<p>(Optional) true or nil = trace all methods in MOOSE, false = switch it off.</p>
+<p>(Optional) Pass false to use only the explicit filters. Defaults to true.</p>
 
           </div>
         </div>
@@ -20528,7 +20564,8 @@ They are not removed when the given Object is destroyed or garbage collected. Us
 <p>Set tracing for all methods of a class.</p>
 
     
-<p>Tracing must also be switched on with <a href="##(BASE).TraceOn">BASE.TraceOn</a>().</p>
+<p>Tracing must also be switched on with <a href="##(BASE).TraceOn">BASE.TraceOn</a>().
+The filter compares the class name of the object, so objects of derived classes are not included.</p>
 
 <div id= "#Functions##TraceClass" class="w3-show w3-white">
   <div class="w3-container w3-white" id="functiontype">
@@ -20564,7 +20601,10 @@ They are not removed when the given Object is destroyed or garbage collected. Us
 <p>Set tracing for a specific method of a class.</p>
 
     
-<p>Tracing must also be switched on with <a href="##(BASE).TraceOn">BASE.TraceOn</a>().</p>
+<p>Tracing must also be switched on with <a href="##(BASE).TraceOn">BASE.TraceOn</a>().
+A named call matches the name used at the call site. This distinguishes aliases and allows an explicit call to a parent implementation.
+For an indirect call, such as an FSM handler, the filter compares the running function with <code>self[Method]</code>.
+Trace calls in local functions within the method are not selected.</p>
 
 <div id= "#Functions##TraceClassMethod" class="w3-show w3-white">
   <div class="w3-container w3-white" id="functiontype">
@@ -20582,7 +20622,7 @@ They are not removed when the given Object is destroyed or garbage collected. Us
           </div>
           <div class="w3-half">
               
-<p>Class name.</p>
+<p>Exact class name of the object.</p>
 
           </div>
         </div>
@@ -20595,7 +20635,7 @@ They are not removed when the given Object is destroyed or garbage collected. Us
           </div>
           <div class="w3-half">
               
-<p>Method.</p>
+<p>Name of the method to select.</p>
 
           </div>
         </div>
@@ -20607,13 +20647,13 @@ They are not removed when the given Object is destroyed or garbage collected. Us
         <div class="w3-card-2 w3-padding-small w3-margin-top">
 
 <div class="w3-theme-l2">
-<h2><a id="#(DETECTION_AREAS).TraceLevel" ><strong>DETECTION_AREAS:TraceLevel(Level)</strong></a></h2>
+<h2><a id="#(DETECTION_AREAS).TraceLevel" ><strong>DETECTION_AREAS:TraceLevel(|, Level)</strong></a></h2>
 </div>
     
 <p>Set the highest trace level.</p>
 
     
-<p>F and T methods up to this level write to the log.</p>
+<p>F and T messages up to this level are eligible for logging.</p>
 
 <div id= "#Functions##TraceLevel" class="w3-show w3-white">
   <div class="w3-container w3-white" id="functiontype">
@@ -20621,18 +20661,28 @@ They are not removed when the given Object is destroyed or garbage collected. Us
    <div class="w3-margin-left">
 <p><a href="Core.Base.html##(BASE)">Core.Base#BASE</a></p>
 </div>
-    <h2><strong>Parameter:</strong></h2>
+    <h2><strong>Parameters:</strong></h2>
         <div class="w3-row w3-margin-left w3-border-bottom w3-border-l2">
           <div class="w3-half">
             <p>
                 #number
-            <strong><strong>Level</strong></strong>
+            <strong><strong>|</strong></strong>
             </p>
           </div>
           <div class="w3-half">
               
-<p>(Optional) Trace level 1, 2, or 3. Defaults to <code>1</code>.</p>
+<p>string Level (Optional) Trace level 1, 2 or 3. Numeric strings are accepted. Defaults to <code>1</code>.</p>
 
+          </div>
+        </div>
+        <div class="w3-row w3-margin-left w3-border-bottom w3-border-l2">
+          <div class="w3-half">
+            <p>
+            <strong><strong>Level</strong></strong>
+            </p>
+          </div>
+          <div class="w3-half">
+              <p></p>
           </div>
         </div>
 </div>
@@ -20696,6 +20746,7 @@ BASE:TraceOn()</code></pre>
 
     
 <p>Tracing starts disabled in BASE.
+The switch preserves the selected classes, methods and trace level.
 <a href="##(BASE).E">BASE.E</a>() and <a href="##(BASE).I">BASE.I</a>() log independently of this switch.</p>
 
 <div id= "#Functions##TraceOnOff" class="w3-show w3-white">
@@ -20779,13 +20830,13 @@ BASE:TraceOn()</code></pre>
         <div class="w3-card-2 w3-padding-small w3-margin-top">
 
 <div class="w3-theme-l2">
-<h2><a id="#(DETECTION_AREAS)._F" ><strong>DETECTION_AREAS:_F(Arguments, DebugInfoCurrentParam, DebugInfoFromParam)</strong></a></h2>
+<h2><a id="#(DETECTION_AREAS)._F" ><strong>DETECTION_AREAS:_F(Arguments, DebugInfoCurrent, DebugInfoFrom, Level)</strong></a></h2>
 </div>
     
-<p>Trace a function call.</p>
+<p>(Internal) Write a function call trace.</p>
 
     
-<p>This function is private.</p>
+<p>F, F2 and F3 check the trace switch, level and filters before.</p>
 
 <div id= "#Functions##_F" class="w3-show w3-white">
   <div class="w3-container w3-white" id="functiontype">
@@ -20809,21 +20860,40 @@ BASE:TraceOn()</code></pre>
         <div class="w3-row w3-margin-left w3-border-bottom w3-border-l2">
           <div class="w3-half">
             <p>
-            <strong><strong>DebugInfoCurrentParam</strong></strong>
+                #table
+            <strong><strong>DebugInfoCurrent</strong></strong>
             </p>
           </div>
           <div class="w3-half">
-              <p></p>
+              
+<p>(Optional) Debug info of the traced function with the fields name and currentline. Defaults to the calling function.</p>
+
           </div>
         </div>
         <div class="w3-row w3-margin-left w3-border-bottom w3-border-l2">
           <div class="w3-half">
             <p>
-            <strong><strong>DebugInfoFromParam</strong></strong>
+                #table
+            <strong><strong>DebugInfoFrom</strong></strong>
             </p>
           </div>
           <div class="w3-half">
-              <p></p>
+              
+<p>(Optional) Debug info of the caller of the traced function with the fields name and currentline.</p>
+
+          </div>
+        </div>
+        <div class="w3-row w3-margin-left w3-border-bottom w3-border-l2">
+          <div class="w3-half">
+            <p>
+                #number
+            <strong><strong>Level</strong></strong>
+            </p>
+          </div>
+          <div class="w3-half">
+              
+<p>(Optional) Trace level shown in the message. Defaults to <code>1</code>.</p>
+
           </div>
         </div>
 </div>
@@ -20837,7 +20907,13 @@ BASE:TraceOn()</code></pre>
 <h2><a id="#(DETECTION_AREAS)._Serialize" ><strong>DETECTION_AREAS:_Serialize(Arguments)</strong></a></h2>
 </div>
     
-<p>(Internal) Serialize arguments</p>
+<p>(Internal) Serialize the arguments of a trace or log message to one text.</p>
+
+    
+<p>Plain text keeps spaces and line breaks. Tables use sorted keys, escaped strings and a maximum depth of four levels.
+MOOSE objects are shown with their class, ID and any available object name.
+The body is limited to 4000 bytes at a UTF-8 character boundary. The truncation marker is appended when a table reaches
+the limit or plain text exceeds it.</p>
 
 <div id= "#Functions##_Serialize" class="w3-show w3-white">
   <div class="w3-container w3-white" id="functiontype">
@@ -20849,12 +20925,13 @@ BASE:TraceOn()</code></pre>
         <div class="w3-row w3-margin-left w3-border-bottom w3-border-l2">
           <div class="w3-half">
             <p>
-                #table
             <strong><strong>Arguments</strong></strong>
             </p>
           </div>
           <div class="w3-half">
-              <p></p>
+              
+<p>A #table or any field.</p>
+
           </div>
         </div>
     <h2><strong>Return value:</strong></h2>
@@ -20864,7 +20941,7 @@ BASE:TraceOn()</code></pre>
       </div>
       <div class="w3-half">
         
-<p>Text</p>
+<p>Text. Empty for <code>nil</code>.</p>
 
       </div>
     </div>
@@ -20876,10 +20953,13 @@ BASE:TraceOn()</code></pre>
         <div class="w3-card-2 w3-padding-small w3-margin-top">
 
 <div class="w3-theme-l2">
-<h2><a id="#(DETECTION_AREAS)._T" ><strong>DETECTION_AREAS:_T(Arguments, DebugInfoCurrentParam, DebugInfoFromParam)</strong></a></h2>
+<h2><a id="#(DETECTION_AREAS)._T" ><strong>DETECTION_AREAS:_T(Arguments, DebugInfoCurrent, DebugInfoFrom, Level)</strong></a></h2>
 </div>
     
-<p>Trace a function logic.</p>
+<p>(Internal) Write a function logic trace.</p>
+
+    
+<p>T, T2 and T3 check the trace switch, level and filters before.</p>
 
 <div id= "#Functions##_T" class="w3-show w3-white">
   <div class="w3-container w3-white" id="functiontype">
@@ -20903,21 +20983,40 @@ BASE:TraceOn()</code></pre>
         <div class="w3-row w3-margin-left w3-border-bottom w3-border-l2">
           <div class="w3-half">
             <p>
-            <strong><strong>DebugInfoCurrentParam</strong></strong>
+                #table
+            <strong><strong>DebugInfoCurrent</strong></strong>
             </p>
           </div>
           <div class="w3-half">
-              <p></p>
+              
+<p>(Optional) Debug info of the traced function with the fields name and currentline. Defaults to the calling function.</p>
+
           </div>
         </div>
         <div class="w3-row w3-margin-left w3-border-bottom w3-border-l2">
           <div class="w3-half">
             <p>
-            <strong><strong>DebugInfoFromParam</strong></strong>
+                #table
+            <strong><strong>DebugInfoFrom</strong></strong>
             </p>
           </div>
           <div class="w3-half">
-              <p></p>
+              
+<p>(Optional) Debug info of the caller of the traced function with the fields name and currentline.</p>
+
+          </div>
+        </div>
+        <div class="w3-row w3-margin-left w3-border-bottom w3-border-l2">
+          <div class="w3-half">
+            <p>
+                #number
+            <strong><strong>Level</strong></strong>
+            </p>
+          </div>
+          <div class="w3-half">
+              
+<p>(Optional) Trace level shown in the message. Defaults to <code>1</code>.</p>
+
           </div>
         </div>
 </div>
@@ -21061,28 +21160,6 @@ BASE:TraceOn()</code></pre>
 
     
 <a id="#(DETECTION_BASE).DetectVisual" ><strong>DETECTION_BASE.DetectVisual</strong></a>
-    
-
-
-</div>
-
-</div>   
-<div>   
-        <div class="w3-card-2 w3-padding-small w3-margin-top">
-
-    #number
-<a id="#(DETECTION_BASE).DetectedItemCount" ><strong>DETECTION_BASE.DetectedItemCount</strong></a>
-    
-
-
-</div>
-
-</div>   
-<div>   
-        <div class="w3-card-2 w3-padding-small w3-margin-top">
-
-    #number
-<a id="#(DETECTION_BASE).DetectedItemMax" ><strong>DETECTION_BASE.DetectedItemMax</strong></a>
     
 
 
@@ -21246,7 +21323,7 @@ BASE:TraceOn()</code></pre>
 <div>   
         <div class="w3-card-2 w3-padding-small w3-margin-top">
 
-    #number
+    
 <a id="#(DETECTION_BASE).RefreshTimeInterval" ><strong>DETECTION_BASE.RefreshTimeInterval</strong></a>
     
 
@@ -25998,28 +26075,6 @@ of <strong>all</strong> alive recce. Entries that were never accepted are remove
 <div>   
         <div class="w3-card-2 w3-padding-small w3-margin-top">
 
-    #number
-<a id="#(DETECTION_BASE).DetectedItemCount" ><strong>DETECTION_BASE.DetectedItemCount</strong></a>
-    
-
-
-</div>
-
-</div>   
-<div>   
-        <div class="w3-card-2 w3-padding-small w3-margin-top">
-
-    #number
-<a id="#(DETECTION_BASE).DetectedItemMax" ><strong>DETECTION_BASE.DetectedItemMax</strong></a>
-    
-
-
-</div>
-
-</div>   
-<div>   
-        <div class="w3-card-2 w3-padding-small w3-margin-top">
-
     #table
 <a id="#(DETECTION_BASE).DetectedItems" ><strong>DETECTION_BASE.DetectedItems</strong></a>
     
@@ -26174,7 +26229,7 @@ of <strong>all</strong> alive recce. Entries that were never accepted are remove
 <div>   
         <div class="w3-card-2 w3-padding-small w3-margin-top">
 
-    #number
+    
 <a id="#(DETECTION_BASE).RefreshTimeInterval" ><strong>DETECTION_BASE.RefreshTimeInterval</strong></a>
     
 
@@ -28084,28 +28139,6 @@ of <strong>all</strong> alive recce. Entries that were never accepted are remove
 <div>   
         <div class="w3-card-2 w3-padding-small w3-margin-top">
 
-    #number
-<a id="#(DETECTION_BASE).DetectedItemCount" ><strong>DETECTION_BASE.DetectedItemCount</strong></a>
-    
-
-
-</div>
-
-</div>   
-<div>   
-        <div class="w3-card-2 w3-padding-small w3-margin-top">
-
-    #number
-<a id="#(DETECTION_BASE).DetectedItemMax" ><strong>DETECTION_BASE.DetectedItemMax</strong></a>
-    
-
-
-</div>
-
-</div>   
-<div>   
-        <div class="w3-card-2 w3-padding-small w3-margin-top">
-
     #table
 <a id="#(DETECTION_BASE).DetectedItems" ><strong>DETECTION_BASE.DetectedItems</strong></a>
     
@@ -28260,7 +28293,7 @@ of <strong>all</strong> alive recce. Entries that were never accepted are remove
 <div>   
         <div class="w3-card-2 w3-padding-small w3-margin-top">
 
-    #number
+    
 <a id="#(DETECTION_BASE).RefreshTimeInterval" ><strong>DETECTION_BASE.RefreshTimeInterval</strong></a>
     
 
@@ -28917,10 +28950,10 @@ of <strong>all</strong> alive recce. Entries that were never accepted are remove
 <h2><a id="#(DETECTION_BASE).E" ><strong>DETECTION_BASE:E(Arguments)</strong></a></h2>
 </div>
     
-<p>Log an exception which will be traced always.</p>
+<p>Log an error or warning with an <code>[E]</code> prefix, independently of BASE tracing.</p>
 
     
-<p>Can be anywhere within the function logic.</p>
+<p>Without the Lua debug library, the function name and lines are written as <code>?</code>.</p>
 
 <div id= "#Functions##E" class="w3-show w3-white">
   <div class="w3-container w3-white" id="functiontype">
@@ -29495,10 +29528,10 @@ If not given, the method named after the event is called, e.g. self:OnEventDead(
 <h2><a id="#(DETECTION_BASE).I" ><strong>DETECTION_BASE:I(Arguments)</strong></a></h2>
 </div>
     
-<p>Log an information which will be traced always.</p>
+<p>Log an informational message with an <code>[I]</code> prefix, independently of BASE tracing.</p>
 
     
-<p>Can be anywhere within the function logic.</p>
+<p>Without the Lua debug library, the function name and lines are written as <code>?</code>.</p>
 
 <div id= "#Functions##I" class="w3-show w3-white">
   <div class="w3-container w3-white" id="functiontype">
@@ -29644,10 +29677,14 @@ Parent is usually a new object of the parent class, e.g. <code>BASE:Inherit( sel
         <div class="w3-card-2 w3-padding-small w3-margin-top">
 
 <div class="w3-theme-l2">
-<h2><a id="#(DETECTION_BASE).IsTrace" ><strong>DETECTION_BASE:IsTrace()</strong></a></h2>
+<h2><a id="#(DETECTION_BASE).IsTrace" ><strong>DETECTION_BASE:IsTrace(|, Level)</strong></a></h2>
 </div>
     
-<p>Check whether tracing is enabled for the object.</p>
+<p>Check whether tracing is enabled for the object or for a message at the calling method.</p>
+
+    
+<p>Without <code>Level</code>, the check uses the debug library, global switch and class selection, including any method filter for that class.
+With <code>Level</code>, it applies the same level and method filter as an F or T call at that point. Use it before building expensive trace arguments.</p>
 
 <div id= "#Functions##IsTrace" class="w3-show w3-white">
   <div class="w3-container w3-white" id="functiontype">
@@ -29655,6 +29692,30 @@ Parent is usually a new object of the parent class, e.g. <code>BASE:Inherit( sel
    <div class="w3-margin-left">
 <p><a href="Core.Base.html##(BASE)">Core.Base#BASE</a></p>
 </div>
+    <h2><strong>Parameters:</strong></h2>
+        <div class="w3-row w3-margin-left w3-border-bottom w3-border-l2">
+          <div class="w3-half">
+            <p>
+                #number
+            <strong><strong>|</strong></strong>
+            </p>
+          </div>
+          <div class="w3-half">
+              
+<p>string Level (Optional) Trace level 1, 2 or 3 of the message. Numeric strings are accepted.</p>
+
+          </div>
+        </div>
+        <div class="w3-row w3-margin-left w3-border-bottom w3-border-l2">
+          <div class="w3-half">
+            <p>
+            <strong><strong>Level</strong></strong>
+            </p>
+          </div>
+          <div class="w3-half">
+              <p></p>
+          </div>
+        </div>
     <h2><strong>Return value:</strong></h2>
     <div class="w3-row w3-border-bottom w3-margin-left">
       <div class="w3-half">
@@ -29662,10 +29723,15 @@ Parent is usually a new object of the parent class, e.g. <code>BASE:Inherit( sel
       </div>
       <div class="w3-half">
         
-<p><code>true</code> when the Lua debug library is available, tracing is on, and TraceAll, TraceClass, or TraceClassMethod selects the object.</p>
+<p><code>true</code> when tracing is enabled for the object, or with <code>Level</code> when the message would be written.</p>
 
       </div>
     </div>
+      <h2><strong>Usage:</strong></h2>
+    <pre class="example"><code>  if self:IsTrace( 2 ) then
+    self:T2( string.format( "Event %s delayed by %.3f sec", EventName, DelaySeconds ) )
+  end</code></pre>
+
 </div>
 
 </div>
@@ -31796,7 +31862,10 @@ They are not removed when the given Object is destroyed or garbage collected. Us
 <h2><a id="#(DETECTION_BASE).TraceAll" ><strong>DETECTION_BASE:TraceAll(TraceAll)</strong></a></h2>
 </div>
     
-<p>Trace all methods in MOOSE</p>
+<p>Select all classes and methods while BASE tracing is enabled.</p>
+
+    
+<p>Turning off this filter leaves the explicit class and method filters in effect.</p>
 
 <div id= "#Functions##TraceAll" class="w3-show w3-white">
   <div class="w3-container w3-white" id="functiontype">
@@ -31814,7 +31883,7 @@ They are not removed when the given Object is destroyed or garbage collected. Us
           </div>
           <div class="w3-half">
               
-<p>(Optional) true or nil = trace all methods in MOOSE, false = switch it off.</p>
+<p>(Optional) Pass false to use only the explicit filters. Defaults to true.</p>
 
           </div>
         </div>
@@ -31832,7 +31901,8 @@ They are not removed when the given Object is destroyed or garbage collected. Us
 <p>Set tracing for all methods of a class.</p>
 
     
-<p>Tracing must also be switched on with <a href="##(BASE).TraceOn">BASE.TraceOn</a>().</p>
+<p>Tracing must also be switched on with <a href="##(BASE).TraceOn">BASE.TraceOn</a>().
+The filter compares the class name of the object, so objects of derived classes are not included.</p>
 
 <div id= "#Functions##TraceClass" class="w3-show w3-white">
   <div class="w3-container w3-white" id="functiontype">
@@ -31868,7 +31938,10 @@ They are not removed when the given Object is destroyed or garbage collected. Us
 <p>Set tracing for a specific method of a class.</p>
 
     
-<p>Tracing must also be switched on with <a href="##(BASE).TraceOn">BASE.TraceOn</a>().</p>
+<p>Tracing must also be switched on with <a href="##(BASE).TraceOn">BASE.TraceOn</a>().
+A named call matches the name used at the call site. This distinguishes aliases and allows an explicit call to a parent implementation.
+For an indirect call, such as an FSM handler, the filter compares the running function with <code>self[Method]</code>.
+Trace calls in local functions within the method are not selected.</p>
 
 <div id= "#Functions##TraceClassMethod" class="w3-show w3-white">
   <div class="w3-container w3-white" id="functiontype">
@@ -31886,7 +31959,7 @@ They are not removed when the given Object is destroyed or garbage collected. Us
           </div>
           <div class="w3-half">
               
-<p>Class name.</p>
+<p>Exact class name of the object.</p>
 
           </div>
         </div>
@@ -31899,7 +31972,7 @@ They are not removed when the given Object is destroyed or garbage collected. Us
           </div>
           <div class="w3-half">
               
-<p>Method.</p>
+<p>Name of the method to select.</p>
 
           </div>
         </div>
@@ -31911,13 +31984,13 @@ They are not removed when the given Object is destroyed or garbage collected. Us
         <div class="w3-card-2 w3-padding-small w3-margin-top">
 
 <div class="w3-theme-l2">
-<h2><a id="#(DETECTION_BASE).TraceLevel" ><strong>DETECTION_BASE:TraceLevel(Level)</strong></a></h2>
+<h2><a id="#(DETECTION_BASE).TraceLevel" ><strong>DETECTION_BASE:TraceLevel(|, Level)</strong></a></h2>
 </div>
     
 <p>Set the highest trace level.</p>
 
     
-<p>F and T methods up to this level write to the log.</p>
+<p>F and T messages up to this level are eligible for logging.</p>
 
 <div id= "#Functions##TraceLevel" class="w3-show w3-white">
   <div class="w3-container w3-white" id="functiontype">
@@ -31925,18 +31998,28 @@ They are not removed when the given Object is destroyed or garbage collected. Us
    <div class="w3-margin-left">
 <p><a href="Core.Base.html##(BASE)">Core.Base#BASE</a></p>
 </div>
-    <h2><strong>Parameter:</strong></h2>
+    <h2><strong>Parameters:</strong></h2>
         <div class="w3-row w3-margin-left w3-border-bottom w3-border-l2">
           <div class="w3-half">
             <p>
                 #number
-            <strong><strong>Level</strong></strong>
+            <strong><strong>|</strong></strong>
             </p>
           </div>
           <div class="w3-half">
               
-<p>(Optional) Trace level 1, 2, or 3. Defaults to <code>1</code>.</p>
+<p>string Level (Optional) Trace level 1, 2 or 3. Numeric strings are accepted. Defaults to <code>1</code>.</p>
 
+          </div>
+        </div>
+        <div class="w3-row w3-margin-left w3-border-bottom w3-border-l2">
+          <div class="w3-half">
+            <p>
+            <strong><strong>Level</strong></strong>
+            </p>
+          </div>
+          <div class="w3-half">
+              <p></p>
           </div>
         </div>
 </div>
@@ -32000,6 +32083,7 @@ BASE:TraceOn()</code></pre>
 
     
 <p>Tracing starts disabled in BASE.
+The switch preserves the selected classes, methods and trace level.
 <a href="##(BASE).E">BASE.E</a>() and <a href="##(BASE).I">BASE.I</a>() log independently of this switch.</p>
 
 <div id= "#Functions##TraceOnOff" class="w3-show w3-white">
@@ -32083,13 +32167,13 @@ BASE:TraceOn()</code></pre>
         <div class="w3-card-2 w3-padding-small w3-margin-top">
 
 <div class="w3-theme-l2">
-<h2><a id="#(DETECTION_BASE)._F" ><strong>DETECTION_BASE:_F(Arguments, DebugInfoCurrentParam, DebugInfoFromParam)</strong></a></h2>
+<h2><a id="#(DETECTION_BASE)._F" ><strong>DETECTION_BASE:_F(Arguments, DebugInfoCurrent, DebugInfoFrom, Level)</strong></a></h2>
 </div>
     
-<p>Trace a function call.</p>
+<p>(Internal) Write a function call trace.</p>
 
     
-<p>This function is private.</p>
+<p>F, F2 and F3 check the trace switch, level and filters before.</p>
 
 <div id= "#Functions##_F" class="w3-show w3-white">
   <div class="w3-container w3-white" id="functiontype">
@@ -32113,21 +32197,40 @@ BASE:TraceOn()</code></pre>
         <div class="w3-row w3-margin-left w3-border-bottom w3-border-l2">
           <div class="w3-half">
             <p>
-            <strong><strong>DebugInfoCurrentParam</strong></strong>
+                #table
+            <strong><strong>DebugInfoCurrent</strong></strong>
             </p>
           </div>
           <div class="w3-half">
-              <p></p>
+              
+<p>(Optional) Debug info of the traced function with the fields name and currentline. Defaults to the calling function.</p>
+
           </div>
         </div>
         <div class="w3-row w3-margin-left w3-border-bottom w3-border-l2">
           <div class="w3-half">
             <p>
-            <strong><strong>DebugInfoFromParam</strong></strong>
+                #table
+            <strong><strong>DebugInfoFrom</strong></strong>
             </p>
           </div>
           <div class="w3-half">
-              <p></p>
+              
+<p>(Optional) Debug info of the caller of the traced function with the fields name and currentline.</p>
+
+          </div>
+        </div>
+        <div class="w3-row w3-margin-left w3-border-bottom w3-border-l2">
+          <div class="w3-half">
+            <p>
+                #number
+            <strong><strong>Level</strong></strong>
+            </p>
+          </div>
+          <div class="w3-half">
+              
+<p>(Optional) Trace level shown in the message. Defaults to <code>1</code>.</p>
+
           </div>
         </div>
 </div>
@@ -32141,7 +32244,13 @@ BASE:TraceOn()</code></pre>
 <h2><a id="#(DETECTION_BASE)._Serialize" ><strong>DETECTION_BASE:_Serialize(Arguments)</strong></a></h2>
 </div>
     
-<p>(Internal) Serialize arguments</p>
+<p>(Internal) Serialize the arguments of a trace or log message to one text.</p>
+
+    
+<p>Plain text keeps spaces and line breaks. Tables use sorted keys, escaped strings and a maximum depth of four levels.
+MOOSE objects are shown with their class, ID and any available object name.
+The body is limited to 4000 bytes at a UTF-8 character boundary. The truncation marker is appended when a table reaches
+the limit or plain text exceeds it.</p>
 
 <div id= "#Functions##_Serialize" class="w3-show w3-white">
   <div class="w3-container w3-white" id="functiontype">
@@ -32153,12 +32262,13 @@ BASE:TraceOn()</code></pre>
         <div class="w3-row w3-margin-left w3-border-bottom w3-border-l2">
           <div class="w3-half">
             <p>
-                #table
             <strong><strong>Arguments</strong></strong>
             </p>
           </div>
           <div class="w3-half">
-              <p></p>
+              
+<p>A #table or any field.</p>
+
           </div>
         </div>
     <h2><strong>Return value:</strong></h2>
@@ -32168,7 +32278,7 @@ BASE:TraceOn()</code></pre>
       </div>
       <div class="w3-half">
         
-<p>Text</p>
+<p>Text. Empty for <code>nil</code>.</p>
 
       </div>
     </div>
@@ -32180,10 +32290,13 @@ BASE:TraceOn()</code></pre>
         <div class="w3-card-2 w3-padding-small w3-margin-top">
 
 <div class="w3-theme-l2">
-<h2><a id="#(DETECTION_BASE)._T" ><strong>DETECTION_BASE:_T(Arguments, DebugInfoCurrentParam, DebugInfoFromParam)</strong></a></h2>
+<h2><a id="#(DETECTION_BASE)._T" ><strong>DETECTION_BASE:_T(Arguments, DebugInfoCurrent, DebugInfoFrom, Level)</strong></a></h2>
 </div>
     
-<p>Trace a function logic.</p>
+<p>(Internal) Write a function logic trace.</p>
+
+    
+<p>T, T2 and T3 check the trace switch, level and filters before.</p>
 
 <div id= "#Functions##_T" class="w3-show w3-white">
   <div class="w3-container w3-white" id="functiontype">
@@ -32207,21 +32320,40 @@ BASE:TraceOn()</code></pre>
         <div class="w3-row w3-margin-left w3-border-bottom w3-border-l2">
           <div class="w3-half">
             <p>
-            <strong><strong>DebugInfoCurrentParam</strong></strong>
+                #table
+            <strong><strong>DebugInfoCurrent</strong></strong>
             </p>
           </div>
           <div class="w3-half">
-              <p></p>
+              
+<p>(Optional) Debug info of the traced function with the fields name and currentline. Defaults to the calling function.</p>
+
           </div>
         </div>
         <div class="w3-row w3-margin-left w3-border-bottom w3-border-l2">
           <div class="w3-half">
             <p>
-            <strong><strong>DebugInfoFromParam</strong></strong>
+                #table
+            <strong><strong>DebugInfoFrom</strong></strong>
             </p>
           </div>
           <div class="w3-half">
-              <p></p>
+              
+<p>(Optional) Debug info of the caller of the traced function with the fields name and currentline.</p>
+
+          </div>
+        </div>
+        <div class="w3-row w3-margin-left w3-border-bottom w3-border-l2">
+          <div class="w3-half">
+            <p>
+                #number
+            <strong><strong>Level</strong></strong>
+            </p>
+          </div>
+          <div class="w3-half">
+              
+<p>(Optional) Trace level shown in the message. Defaults to <code>1</code>.</p>
+
           </div>
         </div>
 </div>
@@ -40124,10 +40256,10 @@ of <strong>all</strong> alive recce. Entries that were never accepted are remove
 <h2><a id="#(DETECTION_TYPES).E" ><strong>DETECTION_TYPES:E(Arguments)</strong></a></h2>
 </div>
     
-<p>Log an exception which will be traced always.</p>
+<p>Log an error or warning with an <code>[E]</code> prefix, independently of BASE tracing.</p>
 
     
-<p>Can be anywhere within the function logic.</p>
+<p>Without the Lua debug library, the function name and lines are written as <code>?</code>.</p>
 
 <div id= "#Functions##E" class="w3-show w3-white">
   <div class="w3-container w3-white" id="functiontype">
@@ -40702,10 +40834,10 @@ If not given, the method named after the event is called, e.g. self:OnEventDead(
 <h2><a id="#(DETECTION_TYPES).I" ><strong>DETECTION_TYPES:I(Arguments)</strong></a></h2>
 </div>
     
-<p>Log an information which will be traced always.</p>
+<p>Log an informational message with an <code>[I]</code> prefix, independently of BASE tracing.</p>
 
     
-<p>Can be anywhere within the function logic.</p>
+<p>Without the Lua debug library, the function name and lines are written as <code>?</code>.</p>
 
 <div id= "#Functions##I" class="w3-show w3-white">
   <div class="w3-container w3-white" id="functiontype">
@@ -40851,10 +40983,14 @@ Parent is usually a new object of the parent class, e.g. <code>BASE:Inherit( sel
         <div class="w3-card-2 w3-padding-small w3-margin-top">
 
 <div class="w3-theme-l2">
-<h2><a id="#(DETECTION_TYPES).IsTrace" ><strong>DETECTION_TYPES:IsTrace()</strong></a></h2>
+<h2><a id="#(DETECTION_TYPES).IsTrace" ><strong>DETECTION_TYPES:IsTrace(|, Level)</strong></a></h2>
 </div>
     
-<p>Check whether tracing is enabled for the object.</p>
+<p>Check whether tracing is enabled for the object or for a message at the calling method.</p>
+
+    
+<p>Without <code>Level</code>, the check uses the debug library, global switch and class selection, including any method filter for that class.
+With <code>Level</code>, it applies the same level and method filter as an F or T call at that point. Use it before building expensive trace arguments.</p>
 
 <div id= "#Functions##IsTrace" class="w3-show w3-white">
   <div class="w3-container w3-white" id="functiontype">
@@ -40862,6 +40998,30 @@ Parent is usually a new object of the parent class, e.g. <code>BASE:Inherit( sel
    <div class="w3-margin-left">
 <p><a href="Core.Base.html##(BASE)">Core.Base#BASE</a></p>
 </div>
+    <h2><strong>Parameters:</strong></h2>
+        <div class="w3-row w3-margin-left w3-border-bottom w3-border-l2">
+          <div class="w3-half">
+            <p>
+                #number
+            <strong><strong>|</strong></strong>
+            </p>
+          </div>
+          <div class="w3-half">
+              
+<p>string Level (Optional) Trace level 1, 2 or 3 of the message. Numeric strings are accepted.</p>
+
+          </div>
+        </div>
+        <div class="w3-row w3-margin-left w3-border-bottom w3-border-l2">
+          <div class="w3-half">
+            <p>
+            <strong><strong>Level</strong></strong>
+            </p>
+          </div>
+          <div class="w3-half">
+              <p></p>
+          </div>
+        </div>
     <h2><strong>Return value:</strong></h2>
     <div class="w3-row w3-border-bottom w3-margin-left">
       <div class="w3-half">
@@ -40869,10 +41029,15 @@ Parent is usually a new object of the parent class, e.g. <code>BASE:Inherit( sel
       </div>
       <div class="w3-half">
         
-<p><code>true</code> when the Lua debug library is available, tracing is on, and TraceAll, TraceClass, or TraceClassMethod selects the object.</p>
+<p><code>true</code> when tracing is enabled for the object, or with <code>Level</code> when the message would be written.</p>
 
       </div>
     </div>
+      <h2><strong>Usage:</strong></h2>
+    <pre class="example"><code>  if self:IsTrace( 2 ) then
+    self:T2( string.format( "Event %s delayed by %.3f sec", EventName, DelaySeconds ) )
+  end</code></pre>
+
 </div>
 
 </div>
@@ -43003,7 +43168,10 @@ They are not removed when the given Object is destroyed or garbage collected. Us
 <h2><a id="#(DETECTION_TYPES).TraceAll" ><strong>DETECTION_TYPES:TraceAll(TraceAll)</strong></a></h2>
 </div>
     
-<p>Trace all methods in MOOSE</p>
+<p>Select all classes and methods while BASE tracing is enabled.</p>
+
+    
+<p>Turning off this filter leaves the explicit class and method filters in effect.</p>
 
 <div id= "#Functions##TraceAll" class="w3-show w3-white">
   <div class="w3-container w3-white" id="functiontype">
@@ -43021,7 +43189,7 @@ They are not removed when the given Object is destroyed or garbage collected. Us
           </div>
           <div class="w3-half">
               
-<p>(Optional) true or nil = trace all methods in MOOSE, false = switch it off.</p>
+<p>(Optional) Pass false to use only the explicit filters. Defaults to true.</p>
 
           </div>
         </div>
@@ -43039,7 +43207,8 @@ They are not removed when the given Object is destroyed or garbage collected. Us
 <p>Set tracing for all methods of a class.</p>
 
     
-<p>Tracing must also be switched on with <a href="##(BASE).TraceOn">BASE.TraceOn</a>().</p>
+<p>Tracing must also be switched on with <a href="##(BASE).TraceOn">BASE.TraceOn</a>().
+The filter compares the class name of the object, so objects of derived classes are not included.</p>
 
 <div id= "#Functions##TraceClass" class="w3-show w3-white">
   <div class="w3-container w3-white" id="functiontype">
@@ -43075,7 +43244,10 @@ They are not removed when the given Object is destroyed or garbage collected. Us
 <p>Set tracing for a specific method of a class.</p>
 
     
-<p>Tracing must also be switched on with <a href="##(BASE).TraceOn">BASE.TraceOn</a>().</p>
+<p>Tracing must also be switched on with <a href="##(BASE).TraceOn">BASE.TraceOn</a>().
+A named call matches the name used at the call site. This distinguishes aliases and allows an explicit call to a parent implementation.
+For an indirect call, such as an FSM handler, the filter compares the running function with <code>self[Method]</code>.
+Trace calls in local functions within the method are not selected.</p>
 
 <div id= "#Functions##TraceClassMethod" class="w3-show w3-white">
   <div class="w3-container w3-white" id="functiontype">
@@ -43093,7 +43265,7 @@ They are not removed when the given Object is destroyed or garbage collected. Us
           </div>
           <div class="w3-half">
               
-<p>Class name.</p>
+<p>Exact class name of the object.</p>
 
           </div>
         </div>
@@ -43106,7 +43278,7 @@ They are not removed when the given Object is destroyed or garbage collected. Us
           </div>
           <div class="w3-half">
               
-<p>Method.</p>
+<p>Name of the method to select.</p>
 
           </div>
         </div>
@@ -43118,13 +43290,13 @@ They are not removed when the given Object is destroyed or garbage collected. Us
         <div class="w3-card-2 w3-padding-small w3-margin-top">
 
 <div class="w3-theme-l2">
-<h2><a id="#(DETECTION_TYPES).TraceLevel" ><strong>DETECTION_TYPES:TraceLevel(Level)</strong></a></h2>
+<h2><a id="#(DETECTION_TYPES).TraceLevel" ><strong>DETECTION_TYPES:TraceLevel(|, Level)</strong></a></h2>
 </div>
     
 <p>Set the highest trace level.</p>
 
     
-<p>F and T methods up to this level write to the log.</p>
+<p>F and T messages up to this level are eligible for logging.</p>
 
 <div id= "#Functions##TraceLevel" class="w3-show w3-white">
   <div class="w3-container w3-white" id="functiontype">
@@ -43132,18 +43304,28 @@ They are not removed when the given Object is destroyed or garbage collected. Us
    <div class="w3-margin-left">
 <p><a href="Core.Base.html##(BASE)">Core.Base#BASE</a></p>
 </div>
-    <h2><strong>Parameter:</strong></h2>
+    <h2><strong>Parameters:</strong></h2>
         <div class="w3-row w3-margin-left w3-border-bottom w3-border-l2">
           <div class="w3-half">
             <p>
                 #number
-            <strong><strong>Level</strong></strong>
+            <strong><strong>|</strong></strong>
             </p>
           </div>
           <div class="w3-half">
               
-<p>(Optional) Trace level 1, 2, or 3. Defaults to <code>1</code>.</p>
+<p>string Level (Optional) Trace level 1, 2 or 3. Numeric strings are accepted. Defaults to <code>1</code>.</p>
 
+          </div>
+        </div>
+        <div class="w3-row w3-margin-left w3-border-bottom w3-border-l2">
+          <div class="w3-half">
+            <p>
+            <strong><strong>Level</strong></strong>
+            </p>
+          </div>
+          <div class="w3-half">
+              <p></p>
           </div>
         </div>
 </div>
@@ -43207,6 +43389,7 @@ BASE:TraceOn()</code></pre>
 
     
 <p>Tracing starts disabled in BASE.
+The switch preserves the selected classes, methods and trace level.
 <a href="##(BASE).E">BASE.E</a>() and <a href="##(BASE).I">BASE.I</a>() log independently of this switch.</p>
 
 <div id= "#Functions##TraceOnOff" class="w3-show w3-white">
@@ -43290,13 +43473,13 @@ BASE:TraceOn()</code></pre>
         <div class="w3-card-2 w3-padding-small w3-margin-top">
 
 <div class="w3-theme-l2">
-<h2><a id="#(DETECTION_TYPES)._F" ><strong>DETECTION_TYPES:_F(Arguments, DebugInfoCurrentParam, DebugInfoFromParam)</strong></a></h2>
+<h2><a id="#(DETECTION_TYPES)._F" ><strong>DETECTION_TYPES:_F(Arguments, DebugInfoCurrent, DebugInfoFrom, Level)</strong></a></h2>
 </div>
     
-<p>Trace a function call.</p>
+<p>(Internal) Write a function call trace.</p>
 
     
-<p>This function is private.</p>
+<p>F, F2 and F3 check the trace switch, level and filters before.</p>
 
 <div id= "#Functions##_F" class="w3-show w3-white">
   <div class="w3-container w3-white" id="functiontype">
@@ -43320,21 +43503,40 @@ BASE:TraceOn()</code></pre>
         <div class="w3-row w3-margin-left w3-border-bottom w3-border-l2">
           <div class="w3-half">
             <p>
-            <strong><strong>DebugInfoCurrentParam</strong></strong>
+                #table
+            <strong><strong>DebugInfoCurrent</strong></strong>
             </p>
           </div>
           <div class="w3-half">
-              <p></p>
+              
+<p>(Optional) Debug info of the traced function with the fields name and currentline. Defaults to the calling function.</p>
+
           </div>
         </div>
         <div class="w3-row w3-margin-left w3-border-bottom w3-border-l2">
           <div class="w3-half">
             <p>
-            <strong><strong>DebugInfoFromParam</strong></strong>
+                #table
+            <strong><strong>DebugInfoFrom</strong></strong>
             </p>
           </div>
           <div class="w3-half">
-              <p></p>
+              
+<p>(Optional) Debug info of the caller of the traced function with the fields name and currentline.</p>
+
+          </div>
+        </div>
+        <div class="w3-row w3-margin-left w3-border-bottom w3-border-l2">
+          <div class="w3-half">
+            <p>
+                #number
+            <strong><strong>Level</strong></strong>
+            </p>
+          </div>
+          <div class="w3-half">
+              
+<p>(Optional) Trace level shown in the message. Defaults to <code>1</code>.</p>
+
           </div>
         </div>
 </div>
@@ -43348,7 +43550,13 @@ BASE:TraceOn()</code></pre>
 <h2><a id="#(DETECTION_TYPES)._Serialize" ><strong>DETECTION_TYPES:_Serialize(Arguments)</strong></a></h2>
 </div>
     
-<p>(Internal) Serialize arguments</p>
+<p>(Internal) Serialize the arguments of a trace or log message to one text.</p>
+
+    
+<p>Plain text keeps spaces and line breaks. Tables use sorted keys, escaped strings and a maximum depth of four levels.
+MOOSE objects are shown with their class, ID and any available object name.
+The body is limited to 4000 bytes at a UTF-8 character boundary. The truncation marker is appended when a table reaches
+the limit or plain text exceeds it.</p>
 
 <div id= "#Functions##_Serialize" class="w3-show w3-white">
   <div class="w3-container w3-white" id="functiontype">
@@ -43360,12 +43568,13 @@ BASE:TraceOn()</code></pre>
         <div class="w3-row w3-margin-left w3-border-bottom w3-border-l2">
           <div class="w3-half">
             <p>
-                #table
             <strong><strong>Arguments</strong></strong>
             </p>
           </div>
           <div class="w3-half">
-              <p></p>
+              
+<p>A #table or any field.</p>
+
           </div>
         </div>
     <h2><strong>Return value:</strong></h2>
@@ -43375,7 +43584,7 @@ BASE:TraceOn()</code></pre>
       </div>
       <div class="w3-half">
         
-<p>Text</p>
+<p>Text. Empty for <code>nil</code>.</p>
 
       </div>
     </div>
@@ -43387,10 +43596,13 @@ BASE:TraceOn()</code></pre>
         <div class="w3-card-2 w3-padding-small w3-margin-top">
 
 <div class="w3-theme-l2">
-<h2><a id="#(DETECTION_TYPES)._T" ><strong>DETECTION_TYPES:_T(Arguments, DebugInfoCurrentParam, DebugInfoFromParam)</strong></a></h2>
+<h2><a id="#(DETECTION_TYPES)._T" ><strong>DETECTION_TYPES:_T(Arguments, DebugInfoCurrent, DebugInfoFrom, Level)</strong></a></h2>
 </div>
     
-<p>Trace a function logic.</p>
+<p>(Internal) Write a function logic trace.</p>
+
+    
+<p>T, T2 and T3 check the trace switch, level and filters before.</p>
 
 <div id= "#Functions##_T" class="w3-show w3-white">
   <div class="w3-container w3-white" id="functiontype">
@@ -43414,21 +43626,40 @@ BASE:TraceOn()</code></pre>
         <div class="w3-row w3-margin-left w3-border-bottom w3-border-l2">
           <div class="w3-half">
             <p>
-            <strong><strong>DebugInfoCurrentParam</strong></strong>
+                #table
+            <strong><strong>DebugInfoCurrent</strong></strong>
             </p>
           </div>
           <div class="w3-half">
-              <p></p>
+              
+<p>(Optional) Debug info of the traced function with the fields name and currentline. Defaults to the calling function.</p>
+
           </div>
         </div>
         <div class="w3-row w3-margin-left w3-border-bottom w3-border-l2">
           <div class="w3-half">
             <p>
-            <strong><strong>DebugInfoFromParam</strong></strong>
+                #table
+            <strong><strong>DebugInfoFrom</strong></strong>
             </p>
           </div>
           <div class="w3-half">
-              <p></p>
+              
+<p>(Optional) Debug info of the caller of the traced function with the fields name and currentline.</p>
+
+          </div>
+        </div>
+        <div class="w3-row w3-margin-left w3-border-bottom w3-border-l2">
+          <div class="w3-half">
+            <p>
+                #number
+            <strong><strong>Level</strong></strong>
+            </p>
+          </div>
+          <div class="w3-half">
+              
+<p>(Optional) Trace level shown in the message. Defaults to <code>1</code>.</p>
+
           </div>
         </div>
 </div>
@@ -50954,10 +51185,10 @@ of <strong>all</strong> alive recce. Entries that were never accepted are remove
 <h2><a id="#(DETECTION_UNITS).E" ><strong>DETECTION_UNITS:E(Arguments)</strong></a></h2>
 </div>
     
-<p>Log an exception which will be traced always.</p>
+<p>Log an error or warning with an <code>[E]</code> prefix, independently of BASE tracing.</p>
 
     
-<p>Can be anywhere within the function logic.</p>
+<p>Without the Lua debug library, the function name and lines are written as <code>?</code>.</p>
 
 <div id= "#Functions##E" class="w3-show w3-white">
   <div class="w3-container w3-white" id="functiontype">
@@ -51532,10 +51763,10 @@ If not given, the method named after the event is called, e.g. self:OnEventDead(
 <h2><a id="#(DETECTION_UNITS).I" ><strong>DETECTION_UNITS:I(Arguments)</strong></a></h2>
 </div>
     
-<p>Log an information which will be traced always.</p>
+<p>Log an informational message with an <code>[I]</code> prefix, independently of BASE tracing.</p>
 
     
-<p>Can be anywhere within the function logic.</p>
+<p>Without the Lua debug library, the function name and lines are written as <code>?</code>.</p>
 
 <div id= "#Functions##I" class="w3-show w3-white">
   <div class="w3-container w3-white" id="functiontype">
@@ -51681,10 +51912,14 @@ Parent is usually a new object of the parent class, e.g. <code>BASE:Inherit( sel
         <div class="w3-card-2 w3-padding-small w3-margin-top">
 
 <div class="w3-theme-l2">
-<h2><a id="#(DETECTION_UNITS).IsTrace" ><strong>DETECTION_UNITS:IsTrace()</strong></a></h2>
+<h2><a id="#(DETECTION_UNITS).IsTrace" ><strong>DETECTION_UNITS:IsTrace(|, Level)</strong></a></h2>
 </div>
     
-<p>Check whether tracing is enabled for the object.</p>
+<p>Check whether tracing is enabled for the object or for a message at the calling method.</p>
+
+    
+<p>Without <code>Level</code>, the check uses the debug library, global switch and class selection, including any method filter for that class.
+With <code>Level</code>, it applies the same level and method filter as an F or T call at that point. Use it before building expensive trace arguments.</p>
 
 <div id= "#Functions##IsTrace" class="w3-show w3-white">
   <div class="w3-container w3-white" id="functiontype">
@@ -51692,6 +51927,30 @@ Parent is usually a new object of the parent class, e.g. <code>BASE:Inherit( sel
    <div class="w3-margin-left">
 <p><a href="Core.Base.html##(BASE)">Core.Base#BASE</a></p>
 </div>
+    <h2><strong>Parameters:</strong></h2>
+        <div class="w3-row w3-margin-left w3-border-bottom w3-border-l2">
+          <div class="w3-half">
+            <p>
+                #number
+            <strong><strong>|</strong></strong>
+            </p>
+          </div>
+          <div class="w3-half">
+              
+<p>string Level (Optional) Trace level 1, 2 or 3 of the message. Numeric strings are accepted.</p>
+
+          </div>
+        </div>
+        <div class="w3-row w3-margin-left w3-border-bottom w3-border-l2">
+          <div class="w3-half">
+            <p>
+            <strong><strong>Level</strong></strong>
+            </p>
+          </div>
+          <div class="w3-half">
+              <p></p>
+          </div>
+        </div>
     <h2><strong>Return value:</strong></h2>
     <div class="w3-row w3-border-bottom w3-margin-left">
       <div class="w3-half">
@@ -51699,10 +51958,15 @@ Parent is usually a new object of the parent class, e.g. <code>BASE:Inherit( sel
       </div>
       <div class="w3-half">
         
-<p><code>true</code> when the Lua debug library is available, tracing is on, and TraceAll, TraceClass, or TraceClassMethod selects the object.</p>
+<p><code>true</code> when tracing is enabled for the object, or with <code>Level</code> when the message would be written.</p>
 
       </div>
     </div>
+      <h2><strong>Usage:</strong></h2>
+    <pre class="example"><code>  if self:IsTrace( 2 ) then
+    self:T2( string.format( "Event %s delayed by %.3f sec", EventName, DelaySeconds ) )
+  end</code></pre>
+
 </div>
 
 </div>
@@ -53833,7 +54097,10 @@ They are not removed when the given Object is destroyed or garbage collected. Us
 <h2><a id="#(DETECTION_UNITS).TraceAll" ><strong>DETECTION_UNITS:TraceAll(TraceAll)</strong></a></h2>
 </div>
     
-<p>Trace all methods in MOOSE</p>
+<p>Select all classes and methods while BASE tracing is enabled.</p>
+
+    
+<p>Turning off this filter leaves the explicit class and method filters in effect.</p>
 
 <div id= "#Functions##TraceAll" class="w3-show w3-white">
   <div class="w3-container w3-white" id="functiontype">
@@ -53851,7 +54118,7 @@ They are not removed when the given Object is destroyed or garbage collected. Us
           </div>
           <div class="w3-half">
               
-<p>(Optional) true or nil = trace all methods in MOOSE, false = switch it off.</p>
+<p>(Optional) Pass false to use only the explicit filters. Defaults to true.</p>
 
           </div>
         </div>
@@ -53869,7 +54136,8 @@ They are not removed when the given Object is destroyed or garbage collected. Us
 <p>Set tracing for all methods of a class.</p>
 
     
-<p>Tracing must also be switched on with <a href="##(BASE).TraceOn">BASE.TraceOn</a>().</p>
+<p>Tracing must also be switched on with <a href="##(BASE).TraceOn">BASE.TraceOn</a>().
+The filter compares the class name of the object, so objects of derived classes are not included.</p>
 
 <div id= "#Functions##TraceClass" class="w3-show w3-white">
   <div class="w3-container w3-white" id="functiontype">
@@ -53905,7 +54173,10 @@ They are not removed when the given Object is destroyed or garbage collected. Us
 <p>Set tracing for a specific method of a class.</p>
 
     
-<p>Tracing must also be switched on with <a href="##(BASE).TraceOn">BASE.TraceOn</a>().</p>
+<p>Tracing must also be switched on with <a href="##(BASE).TraceOn">BASE.TraceOn</a>().
+A named call matches the name used at the call site. This distinguishes aliases and allows an explicit call to a parent implementation.
+For an indirect call, such as an FSM handler, the filter compares the running function with <code>self[Method]</code>.
+Trace calls in local functions within the method are not selected.</p>
 
 <div id= "#Functions##TraceClassMethod" class="w3-show w3-white">
   <div class="w3-container w3-white" id="functiontype">
@@ -53923,7 +54194,7 @@ They are not removed when the given Object is destroyed or garbage collected. Us
           </div>
           <div class="w3-half">
               
-<p>Class name.</p>
+<p>Exact class name of the object.</p>
 
           </div>
         </div>
@@ -53936,7 +54207,7 @@ They are not removed when the given Object is destroyed or garbage collected. Us
           </div>
           <div class="w3-half">
               
-<p>Method.</p>
+<p>Name of the method to select.</p>
 
           </div>
         </div>
@@ -53948,13 +54219,13 @@ They are not removed when the given Object is destroyed or garbage collected. Us
         <div class="w3-card-2 w3-padding-small w3-margin-top">
 
 <div class="w3-theme-l2">
-<h2><a id="#(DETECTION_UNITS).TraceLevel" ><strong>DETECTION_UNITS:TraceLevel(Level)</strong></a></h2>
+<h2><a id="#(DETECTION_UNITS).TraceLevel" ><strong>DETECTION_UNITS:TraceLevel(|, Level)</strong></a></h2>
 </div>
     
 <p>Set the highest trace level.</p>
 
     
-<p>F and T methods up to this level write to the log.</p>
+<p>F and T messages up to this level are eligible for logging.</p>
 
 <div id= "#Functions##TraceLevel" class="w3-show w3-white">
   <div class="w3-container w3-white" id="functiontype">
@@ -53962,18 +54233,28 @@ They are not removed when the given Object is destroyed or garbage collected. Us
    <div class="w3-margin-left">
 <p><a href="Core.Base.html##(BASE)">Core.Base#BASE</a></p>
 </div>
-    <h2><strong>Parameter:</strong></h2>
+    <h2><strong>Parameters:</strong></h2>
         <div class="w3-row w3-margin-left w3-border-bottom w3-border-l2">
           <div class="w3-half">
             <p>
                 #number
-            <strong><strong>Level</strong></strong>
+            <strong><strong>|</strong></strong>
             </p>
           </div>
           <div class="w3-half">
               
-<p>(Optional) Trace level 1, 2, or 3. Defaults to <code>1</code>.</p>
+<p>string Level (Optional) Trace level 1, 2 or 3. Numeric strings are accepted. Defaults to <code>1</code>.</p>
 
+          </div>
+        </div>
+        <div class="w3-row w3-margin-left w3-border-bottom w3-border-l2">
+          <div class="w3-half">
+            <p>
+            <strong><strong>Level</strong></strong>
+            </p>
+          </div>
+          <div class="w3-half">
+              <p></p>
           </div>
         </div>
 </div>
@@ -54037,6 +54318,7 @@ BASE:TraceOn()</code></pre>
 
     
 <p>Tracing starts disabled in BASE.
+The switch preserves the selected classes, methods and trace level.
 <a href="##(BASE).E">BASE.E</a>() and <a href="##(BASE).I">BASE.I</a>() log independently of this switch.</p>
 
 <div id= "#Functions##TraceOnOff" class="w3-show w3-white">
@@ -54120,13 +54402,13 @@ BASE:TraceOn()</code></pre>
         <div class="w3-card-2 w3-padding-small w3-margin-top">
 
 <div class="w3-theme-l2">
-<h2><a id="#(DETECTION_UNITS)._F" ><strong>DETECTION_UNITS:_F(Arguments, DebugInfoCurrentParam, DebugInfoFromParam)</strong></a></h2>
+<h2><a id="#(DETECTION_UNITS)._F" ><strong>DETECTION_UNITS:_F(Arguments, DebugInfoCurrent, DebugInfoFrom, Level)</strong></a></h2>
 </div>
     
-<p>Trace a function call.</p>
+<p>(Internal) Write a function call trace.</p>
 
     
-<p>This function is private.</p>
+<p>F, F2 and F3 check the trace switch, level and filters before.</p>
 
 <div id= "#Functions##_F" class="w3-show w3-white">
   <div class="w3-container w3-white" id="functiontype">
@@ -54150,21 +54432,40 @@ BASE:TraceOn()</code></pre>
         <div class="w3-row w3-margin-left w3-border-bottom w3-border-l2">
           <div class="w3-half">
             <p>
-            <strong><strong>DebugInfoCurrentParam</strong></strong>
+                #table
+            <strong><strong>DebugInfoCurrent</strong></strong>
             </p>
           </div>
           <div class="w3-half">
-              <p></p>
+              
+<p>(Optional) Debug info of the traced function with the fields name and currentline. Defaults to the calling function.</p>
+
           </div>
         </div>
         <div class="w3-row w3-margin-left w3-border-bottom w3-border-l2">
           <div class="w3-half">
             <p>
-            <strong><strong>DebugInfoFromParam</strong></strong>
+                #table
+            <strong><strong>DebugInfoFrom</strong></strong>
             </p>
           </div>
           <div class="w3-half">
-              <p></p>
+              
+<p>(Optional) Debug info of the caller of the traced function with the fields name and currentline.</p>
+
+          </div>
+        </div>
+        <div class="w3-row w3-margin-left w3-border-bottom w3-border-l2">
+          <div class="w3-half">
+            <p>
+                #number
+            <strong><strong>Level</strong></strong>
+            </p>
+          </div>
+          <div class="w3-half">
+              
+<p>(Optional) Trace level shown in the message. Defaults to <code>1</code>.</p>
+
           </div>
         </div>
 </div>
@@ -54178,7 +54479,13 @@ BASE:TraceOn()</code></pre>
 <h2><a id="#(DETECTION_UNITS)._Serialize" ><strong>DETECTION_UNITS:_Serialize(Arguments)</strong></a></h2>
 </div>
     
-<p>(Internal) Serialize arguments</p>
+<p>(Internal) Serialize the arguments of a trace or log message to one text.</p>
+
+    
+<p>Plain text keeps spaces and line breaks. Tables use sorted keys, escaped strings and a maximum depth of four levels.
+MOOSE objects are shown with their class, ID and any available object name.
+The body is limited to 4000 bytes at a UTF-8 character boundary. The truncation marker is appended when a table reaches
+the limit or plain text exceeds it.</p>
 
 <div id= "#Functions##_Serialize" class="w3-show w3-white">
   <div class="w3-container w3-white" id="functiontype">
@@ -54190,12 +54497,13 @@ BASE:TraceOn()</code></pre>
         <div class="w3-row w3-margin-left w3-border-bottom w3-border-l2">
           <div class="w3-half">
             <p>
-                #table
             <strong><strong>Arguments</strong></strong>
             </p>
           </div>
           <div class="w3-half">
-              <p></p>
+              
+<p>A #table or any field.</p>
+
           </div>
         </div>
     <h2><strong>Return value:</strong></h2>
@@ -54205,7 +54513,7 @@ BASE:TraceOn()</code></pre>
       </div>
       <div class="w3-half">
         
-<p>Text</p>
+<p>Text. Empty for <code>nil</code>.</p>
 
       </div>
     </div>
@@ -54217,10 +54525,13 @@ BASE:TraceOn()</code></pre>
         <div class="w3-card-2 w3-padding-small w3-margin-top">
 
 <div class="w3-theme-l2">
-<h2><a id="#(DETECTION_UNITS)._T" ><strong>DETECTION_UNITS:_T(Arguments, DebugInfoCurrentParam, DebugInfoFromParam)</strong></a></h2>
+<h2><a id="#(DETECTION_UNITS)._T" ><strong>DETECTION_UNITS:_T(Arguments, DebugInfoCurrent, DebugInfoFrom, Level)</strong></a></h2>
 </div>
     
-<p>Trace a function logic.</p>
+<p>(Internal) Write a function logic trace.</p>
+
+    
+<p>T, T2 and T3 check the trace switch, level and filters before.</p>
 
 <div id= "#Functions##_T" class="w3-show w3-white">
   <div class="w3-container w3-white" id="functiontype">
@@ -54244,21 +54555,40 @@ BASE:TraceOn()</code></pre>
         <div class="w3-row w3-margin-left w3-border-bottom w3-border-l2">
           <div class="w3-half">
             <p>
-            <strong><strong>DebugInfoCurrentParam</strong></strong>
+                #table
+            <strong><strong>DebugInfoCurrent</strong></strong>
             </p>
           </div>
           <div class="w3-half">
-              <p></p>
+              
+<p>(Optional) Debug info of the traced function with the fields name and currentline. Defaults to the calling function.</p>
+
           </div>
         </div>
         <div class="w3-row w3-margin-left w3-border-bottom w3-border-l2">
           <div class="w3-half">
             <p>
-            <strong><strong>DebugInfoFromParam</strong></strong>
+                #table
+            <strong><strong>DebugInfoFrom</strong></strong>
             </p>
           </div>
           <div class="w3-half">
-              <p></p>
+              
+<p>(Optional) Debug info of the caller of the traced function with the fields name and currentline.</p>
+
+          </div>
+        </div>
+        <div class="w3-row w3-margin-left w3-border-bottom w3-border-l2">
+          <div class="w3-half">
+            <p>
+                #number
+            <strong><strong>Level</strong></strong>
+            </p>
+          </div>
+          <div class="w3-half">
+              
+<p>(Optional) Trace level shown in the message. Defaults to <code>1</code>.</p>
+
           </div>
         </div>
 </div>
