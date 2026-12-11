@@ -3803,8 +3803,8 @@ Have a look at the class <a href="Core.Event.html##(EVENT)">Core.Event#EVENT</a>
 <div>   
         <div class="w3-card-2 w3-padding-small w3-margin-top">
 
-    #string
-<a id="#(REDGCI).PilotSRSCulture" ><strong>REDGCI.PilotSRSCulture</strong></a>
+    
+<a id="#(REDGCI).PilotCallsign" ><strong>REDGCI.PilotCallsign</strong></a>
     
 
 
@@ -3816,17 +3816,6 @@ Have a look at the class <a href="Core.Event.html##(EVENT)">Core.Event#EVENT</a>
 
     
 <a id="#(REDGCI).PilotSRSSpeaker" ><strong>REDGCI.PilotSRSSpeaker</strong></a>
-    
-
-
-</div>
-
-</div>   
-<div>   
-        <div class="w3-card-2 w3-padding-small w3-margin-top">
-
-    
-<a id="#(REDGCI).PilotSRSVoice" ><strong>REDGCI.PilotSRSVoice</strong></a>
     
 
 
@@ -3898,41 +3887,8 @@ Have a look at the class <a href="Core.Event.html##(EVENT)">Core.Event#EVENT</a>
 <div>   
         <div class="w3-card-2 w3-padding-small w3-margin-top">
 
-    #string
-<a id="#(REDGCI).SRSCulture" ><strong>REDGCI.SRSCulture</strong></a>
     
-
-
-</div>
-
-</div>   
-<div>   
-        <div class="w3-card-2 w3-padding-small w3-margin-top">
-
-    #number
-<a id="#(REDGCI).SRSFreq" ><strong>REDGCI.SRSFreq</strong></a>
-    
-
-
-</div>
-
-</div>   
-<div>   
-        <div class="w3-card-2 w3-padding-small w3-margin-top">
-
-    
-<a id="#(REDGCI).SRSMod" ><strong>REDGCI.SRSMod</strong></a>
-    
-
-
-</div>
-
-</div>   
-<div>   
-        <div class="w3-card-2 w3-padding-small w3-margin-top">
-
-    #number
-<a id="#(REDGCI).SRSPort" ><strong>REDGCI.SRSPort</strong></a>
+<a id="#(REDGCI).SRSPath" ><strong>REDGCI.SRSPath</strong></a>
     
 
 
@@ -3953,17 +3909,6 @@ Have a look at the class <a href="Core.Event.html##(EVENT)">Core.Event#EVENT</a>
 <div>   
         <div class="w3-card-2 w3-padding-small w3-margin-top">
 
-    
-<a id="#(REDGCI).SRSVoice" ><strong>REDGCI.SRSVoice</strong></a>
-    
-
-
-</div>
-
-</div>   
-<div>   
-        <div class="w3-card-2 w3-padding-small w3-margin-top">
-
     #number
 <a id="#(REDGCI).SubtitleTime" ><strong>REDGCI.SubtitleTime</strong></a>
     
@@ -3975,8 +3920,19 @@ Have a look at the class <a href="Core.Event.html##(EVENT)">Core.Event#EVENT</a>
 <div>   
         <div class="w3-card-2 w3-padding-small w3-margin-top">
 
+    
+<a id="#(REDGCI).TargetGroupName" ><strong>REDGCI.TargetGroupName</strong></a>
+    
+
+
+</div>
+
+</div>   
+<div>   
+        <div class="w3-card-2 w3-padding-small w3-margin-top">
+
     #number
-<a id="#(REDGCI).TickInterval" ><strong>REDGCI.TickInterval</strong></a>
+<a id="#(REDGCI).TxRepeatInterval" ><strong>REDGCI.TxRepeatInterval</strong></a>
     
 
 
@@ -3998,37 +3954,9 @@ Have a look at the class <a href="Core.Event.html##(EVENT)">Core.Event#EVENT</a>
         <div class="w3-card-2 w3-padding-small w3-margin-top">
 
     #number
-<a id="#(REDGCI).WFRange" ><strong>REDGCI.WFRange</strong></a>
-    
-
-
-    
-<p> metres: AI weapons-free range (C kernel wf=false workaround)</p>
-
-</div>
-
-</div>   
-<div>   
-        <div class="w3-card-2 w3-padding-small w3-margin-top">
-
-    #number
 <a id="#(REDGCI).WP_DISTANCE_FACTOR" ><strong>REDGCI.WP_DISTANCE_FACTOR</strong></a>
     
 <p>Waypoint lookahead: WP is clamped to this factor × speed × tick_interval (minimum 15 km)</p>
-
-</div>
-
-</div>   
-<div>   
-        <div class="w3-card-2 w3-padding-small w3-margin-top">
-
-    #number
-<a id="#(REDGCI)._contact_lost_ticks" ><strong>REDGCI._contact_lost_ticks</strong></a>
-    
-
-
-    
-<p> internal counter</p>
 
 </div>
 
@@ -4040,6 +3968,20 @@ Have a look at the class <a href="Core.Event.html##(EVENT)">Core.Event#EVENT</a>
 <a id="#(REDGCI)._last_tx" ><strong>REDGCI._last_tx</strong></a>
     
 
+
+</div>
+
+</div>   
+<div>   
+        <div class="w3-card-2 w3-padding-small w3-margin-top">
+
+    
+<a id="#(REDGCI)._last_vector_hdg" ><strong>REDGCI._last_vector_hdg</strong></a>
+    
+
+
+    
+<p> Remember what was actually sent, so the kernel only repeats on change</p>
 
 </div>
 
@@ -4080,46 +4022,6 @@ Have a look at the class <a href="Core.Event.html##(EVENT)">Core.Event#EVENT</a>
 <div>   
         <div class="w3-card-2 w3-padding-small w3-margin-top">
 
-    #number
-<a id="#(REDGCI)._merge_ticks" ><strong>REDGCI._merge_ticks</strong></a>
-    
-
-
-</div>
-
-</div>   
-<div>   
-        <div class="w3-card-2 w3-padding-small w3-margin-top">
-
-    
-<a id="#(REDGCI)._msrs" ><strong>REDGCI._msrs</strong></a>
-    
-
-
-    
-<p> GCI controller voice
- Fix: pass the backend from SetSRSBackend (nil = MSRS default). Was always the MSRS default.</p>
-
-</div>
-
-</div>   
-<div>   
-        <div class="w3-card-2 w3-padding-small w3-margin-top">
-
-    #number
-<a id="#(REDGCI)._opening_ticks" ><strong>REDGCI._opening_ticks</strong></a>
-    
-
-
-    
-<p> internal counter</p>
-
-</div>
-
-</div>   
-<div>   
-        <div class="w3-card-2 w3-padding-small w3-margin-top">
-
     #table
 <a id="#(REDGCI)._pilot_flags" ><strong>REDGCI._pilot_flags</strong></a>
     
@@ -4127,31 +4029,6 @@ Have a look at the class <a href="Core.Event.html##(EVENT)">Core.Event#EVENT</a>
 
     
 <p> ── Internal state (per instance) ─────────────────────────</p>
-
-</div>
-
-</div>   
-<div>   
-        <div class="w3-card-2 w3-padding-small w3-margin-top">
-
-    
-<a id="#(REDGCI)._pilot_msrs" ><strong>REDGCI._pilot_msrs</strong></a>
-    
-
-
-    
-<p> Fix: backend, see above</p>
-
-</div>
-
-</div>   
-<div>   
-        <div class="w3-card-2 w3-padding-small w3-margin-top">
-
-    
-<a id="#(REDGCI)._pilot_queue" ><strong>REDGCI._pilot_queue</strong></a>
-    
-
 
 </div>
 
@@ -4181,8 +4058,8 @@ Have a look at the class <a href="Core.Event.html##(EVENT)">Core.Event#EVENT</a>
 <div>   
         <div class="w3-card-2 w3-padding-small w3-margin-top">
 
-    <a href="Sound.MSRS.html##(MSRSQUEUE)">Sound.MSRS#MSRSQUEUE</a>
-<a id="#(REDGCI)._srs_queue" ><strong>REDGCI._srs_queue</strong></a>
+    #number
+<a id="#(REDGCI)._target_count" ><strong>REDGCI._target_count</strong></a>
     
 
 
@@ -4192,8 +4069,8 @@ Have a look at the class <a href="Core.Event.html##(EVENT)">Core.Event#EVENT</a>
 <div>   
         <div class="w3-card-2 w3-padding-small w3-margin-top">
 
-    #number
-<a id="#(REDGCI)._target_count" ><strong>REDGCI._target_count</strong></a>
+    #string
+<a id="#(REDGCI)._target_type" ><strong>REDGCI._target_type</strong></a>
     
 
 
@@ -4207,9 +4084,6 @@ Have a look at the class <a href="Core.Event.html##(EVENT)">Core.Event#EVENT</a>
 <a id="#(REDGCI)._ticks_in_state" ><strong>REDGCI._ticks_in_state</strong></a>
     
 
-
-    
-<p> FSM state tracking for REDGCI_KERNEL (no C DLL needed)</p>
 
 </div>
 
@@ -7352,8 +7226,8 @@ No-op when PilotCallsign is nil or pilot SRS is not initialised.</p>
 <div>   
         <div class="w3-card-2 w3-padding-small w3-margin-top">
 
-    #string
-<a id="#(REDGCI).PilotSRSCulture" ><strong>REDGCI.PilotSRSCulture</strong></a>
+    
+<a id="#(REDGCI).PilotCallsign" ><strong>REDGCI.PilotCallsign</strong></a>
     
 
 
@@ -7365,17 +7239,6 @@ No-op when PilotCallsign is nil or pilot SRS is not initialised.</p>
 
     
 <a id="#(REDGCI).PilotSRSSpeaker" ><strong>REDGCI.PilotSRSSpeaker</strong></a>
-    
-
-
-</div>
-
-</div>   
-<div>   
-        <div class="w3-card-2 w3-padding-small w3-margin-top">
-
-    
-<a id="#(REDGCI).PilotSRSVoice" ><strong>REDGCI.PilotSRSVoice</strong></a>
     
 
 
@@ -7447,41 +7310,8 @@ No-op when PilotCallsign is nil or pilot SRS is not initialised.</p>
 <div>   
         <div class="w3-card-2 w3-padding-small w3-margin-top">
 
-    #string
-<a id="#(REDGCI).SRSCulture" ><strong>REDGCI.SRSCulture</strong></a>
     
-
-
-</div>
-
-</div>   
-<div>   
-        <div class="w3-card-2 w3-padding-small w3-margin-top">
-
-    #number
-<a id="#(REDGCI).SRSFreq" ><strong>REDGCI.SRSFreq</strong></a>
-    
-
-
-</div>
-
-</div>   
-<div>   
-        <div class="w3-card-2 w3-padding-small w3-margin-top">
-
-    
-<a id="#(REDGCI).SRSMod" ><strong>REDGCI.SRSMod</strong></a>
-    
-
-
-</div>
-
-</div>   
-<div>   
-        <div class="w3-card-2 w3-padding-small w3-margin-top">
-
-    #number
-<a id="#(REDGCI).SRSPort" ><strong>REDGCI.SRSPort</strong></a>
+<a id="#(REDGCI).SRSPath" ><strong>REDGCI.SRSPath</strong></a>
     
 
 
@@ -7502,17 +7332,6 @@ No-op when PilotCallsign is nil or pilot SRS is not initialised.</p>
 <div>   
         <div class="w3-card-2 w3-padding-small w3-margin-top">
 
-    
-<a id="#(REDGCI).SRSVoice" ><strong>REDGCI.SRSVoice</strong></a>
-    
-
-
-</div>
-
-</div>   
-<div>   
-        <div class="w3-card-2 w3-padding-small w3-margin-top">
-
     #number
 <a id="#(REDGCI).SubtitleTime" ><strong>REDGCI.SubtitleTime</strong></a>
     
@@ -7524,8 +7343,19 @@ No-op when PilotCallsign is nil or pilot SRS is not initialised.</p>
 <div>   
         <div class="w3-card-2 w3-padding-small w3-margin-top">
 
+    
+<a id="#(REDGCI).TargetGroupName" ><strong>REDGCI.TargetGroupName</strong></a>
+    
+
+
+</div>
+
+</div>   
+<div>   
+        <div class="w3-card-2 w3-padding-small w3-margin-top">
+
     #number
-<a id="#(REDGCI).TickInterval" ><strong>REDGCI.TickInterval</strong></a>
+<a id="#(REDGCI).TxRepeatInterval" ><strong>REDGCI.TxRepeatInterval</strong></a>
     
 
 
@@ -7547,37 +7377,9 @@ No-op when PilotCallsign is nil or pilot SRS is not initialised.</p>
         <div class="w3-card-2 w3-padding-small w3-margin-top">
 
     #number
-<a id="#(REDGCI).WFRange" ><strong>REDGCI.WFRange</strong></a>
-    
-
-
-    
-<p> metres: AI weapons-free range (C kernel wf=false workaround)</p>
-
-</div>
-
-</div>   
-<div>   
-        <div class="w3-card-2 w3-padding-small w3-margin-top">
-
-    #number
 <a id="#(REDGCI).WP_DISTANCE_FACTOR" ><strong>REDGCI.WP_DISTANCE_FACTOR</strong></a>
     
 <p>Waypoint lookahead: WP is clamped to this factor × speed × tick_interval (minimum 15 km)</p>
-
-</div>
-
-</div>   
-<div>   
-        <div class="w3-card-2 w3-padding-small w3-margin-top">
-
-    #number
-<a id="#(REDGCI)._contact_lost_ticks" ><strong>REDGCI._contact_lost_ticks</strong></a>
-    
-
-
-    
-<p> internal counter</p>
 
 </div>
 
@@ -7589,6 +7391,20 @@ No-op when PilotCallsign is nil or pilot SRS is not initialised.</p>
 <a id="#(REDGCI)._last_tx" ><strong>REDGCI._last_tx</strong></a>
     
 
+
+</div>
+
+</div>   
+<div>   
+        <div class="w3-card-2 w3-padding-small w3-margin-top">
+
+    
+<a id="#(REDGCI)._last_vector_hdg" ><strong>REDGCI._last_vector_hdg</strong></a>
+    
+
+
+    
+<p> Remember what was actually sent, so the kernel only repeats on change</p>
 
 </div>
 
@@ -7629,46 +7445,6 @@ No-op when PilotCallsign is nil or pilot SRS is not initialised.</p>
 <div>   
         <div class="w3-card-2 w3-padding-small w3-margin-top">
 
-    #number
-<a id="#(REDGCI)._merge_ticks" ><strong>REDGCI._merge_ticks</strong></a>
-    
-
-
-</div>
-
-</div>   
-<div>   
-        <div class="w3-card-2 w3-padding-small w3-margin-top">
-
-    
-<a id="#(REDGCI)._msrs" ><strong>REDGCI._msrs</strong></a>
-    
-
-
-    
-<p> GCI controller voice
- Fix: pass the backend from SetSRSBackend (nil = MSRS default). Was always the MSRS default.</p>
-
-</div>
-
-</div>   
-<div>   
-        <div class="w3-card-2 w3-padding-small w3-margin-top">
-
-    #number
-<a id="#(REDGCI)._opening_ticks" ><strong>REDGCI._opening_ticks</strong></a>
-    
-
-
-    
-<p> internal counter</p>
-
-</div>
-
-</div>   
-<div>   
-        <div class="w3-card-2 w3-padding-small w3-margin-top">
-
     #table
 <a id="#(REDGCI)._pilot_flags" ><strong>REDGCI._pilot_flags</strong></a>
     
@@ -7676,31 +7452,6 @@ No-op when PilotCallsign is nil or pilot SRS is not initialised.</p>
 
     
 <p> ── Internal state (per instance) ─────────────────────────</p>
-
-</div>
-
-</div>   
-<div>   
-        <div class="w3-card-2 w3-padding-small w3-margin-top">
-
-    
-<a id="#(REDGCI)._pilot_msrs" ><strong>REDGCI._pilot_msrs</strong></a>
-    
-
-
-    
-<p> Fix: backend, see above</p>
-
-</div>
-
-</div>   
-<div>   
-        <div class="w3-card-2 w3-padding-small w3-margin-top">
-
-    
-<a id="#(REDGCI)._pilot_queue" ><strong>REDGCI._pilot_queue</strong></a>
-    
-
 
 </div>
 
@@ -7730,8 +7481,8 @@ No-op when PilotCallsign is nil or pilot SRS is not initialised.</p>
 <div>   
         <div class="w3-card-2 w3-padding-small w3-margin-top">
 
-    <a href="Sound.MSRS.html##(MSRSQUEUE)">Sound.MSRS#MSRSQUEUE</a>
-<a id="#(REDGCI)._srs_queue" ><strong>REDGCI._srs_queue</strong></a>
+    #number
+<a id="#(REDGCI)._target_count" ><strong>REDGCI._target_count</strong></a>
     
 
 
@@ -7741,8 +7492,8 @@ No-op when PilotCallsign is nil or pilot SRS is not initialised.</p>
 <div>   
         <div class="w3-card-2 w3-padding-small w3-margin-top">
 
-    #number
-<a id="#(REDGCI)._target_count" ><strong>REDGCI._target_count</strong></a>
+    #string
+<a id="#(REDGCI)._target_type" ><strong>REDGCI._target_type</strong></a>
     
 
 
@@ -7756,9 +7507,6 @@ No-op when PilotCallsign is nil or pilot SRS is not initialised.</p>
 <a id="#(REDGCI)._ticks_in_state" ><strong>REDGCI._ticks_in_state</strong></a>
     
 
-
-    
-<p> FSM state tracking for REDGCI_KERNEL (no C DLL needed)</p>
 
 </div>
 
@@ -9688,8 +9436,8 @@ No-op when PilotCallsign is nil or pilot SRS is not initialised.</p>
 <div>   
         <div class="w3-card-2 w3-padding-small w3-margin-top">
 
-    #string
-<a id="#(REDGCI).PilotSRSCulture" ><strong>REDGCI.PilotSRSCulture</strong></a>
+    
+<a id="#(REDGCI).PilotCallsign" ><strong>REDGCI.PilotCallsign</strong></a>
     
 
 
@@ -9701,17 +9449,6 @@ No-op when PilotCallsign is nil or pilot SRS is not initialised.</p>
 
     
 <a id="#(REDGCI).PilotSRSSpeaker" ><strong>REDGCI.PilotSRSSpeaker</strong></a>
-    
-
-
-</div>
-
-</div>   
-<div>   
-        <div class="w3-card-2 w3-padding-small w3-margin-top">
-
-    
-<a id="#(REDGCI).PilotSRSVoice" ><strong>REDGCI.PilotSRSVoice</strong></a>
     
 
 
@@ -9783,41 +9520,8 @@ No-op when PilotCallsign is nil or pilot SRS is not initialised.</p>
 <div>   
         <div class="w3-card-2 w3-padding-small w3-margin-top">
 
-    #string
-<a id="#(REDGCI).SRSCulture" ><strong>REDGCI.SRSCulture</strong></a>
     
-
-
-</div>
-
-</div>   
-<div>   
-        <div class="w3-card-2 w3-padding-small w3-margin-top">
-
-    #number
-<a id="#(REDGCI).SRSFreq" ><strong>REDGCI.SRSFreq</strong></a>
-    
-
-
-</div>
-
-</div>   
-<div>   
-        <div class="w3-card-2 w3-padding-small w3-margin-top">
-
-    
-<a id="#(REDGCI).SRSMod" ><strong>REDGCI.SRSMod</strong></a>
-    
-
-
-</div>
-
-</div>   
-<div>   
-        <div class="w3-card-2 w3-padding-small w3-margin-top">
-
-    #number
-<a id="#(REDGCI).SRSPort" ><strong>REDGCI.SRSPort</strong></a>
+<a id="#(REDGCI).SRSPath" ><strong>REDGCI.SRSPath</strong></a>
     
 
 
@@ -9838,17 +9542,6 @@ No-op when PilotCallsign is nil or pilot SRS is not initialised.</p>
 <div>   
         <div class="w3-card-2 w3-padding-small w3-margin-top">
 
-    
-<a id="#(REDGCI).SRSVoice" ><strong>REDGCI.SRSVoice</strong></a>
-    
-
-
-</div>
-
-</div>   
-<div>   
-        <div class="w3-card-2 w3-padding-small w3-margin-top">
-
     #number
 <a id="#(REDGCI).SubtitleTime" ><strong>REDGCI.SubtitleTime</strong></a>
     
@@ -9860,8 +9553,19 @@ No-op when PilotCallsign is nil or pilot SRS is not initialised.</p>
 <div>   
         <div class="w3-card-2 w3-padding-small w3-margin-top">
 
+    
+<a id="#(REDGCI).TargetGroupName" ><strong>REDGCI.TargetGroupName</strong></a>
+    
+
+
+</div>
+
+</div>   
+<div>   
+        <div class="w3-card-2 w3-padding-small w3-margin-top">
+
     #number
-<a id="#(REDGCI).TickInterval" ><strong>REDGCI.TickInterval</strong></a>
+<a id="#(REDGCI).TxRepeatInterval" ><strong>REDGCI.TxRepeatInterval</strong></a>
     
 
 
@@ -9883,37 +9587,9 @@ No-op when PilotCallsign is nil or pilot SRS is not initialised.</p>
         <div class="w3-card-2 w3-padding-small w3-margin-top">
 
     #number
-<a id="#(REDGCI).WFRange" ><strong>REDGCI.WFRange</strong></a>
-    
-
-
-    
-<p> metres: AI weapons-free range (C kernel wf=false workaround)</p>
-
-</div>
-
-</div>   
-<div>   
-        <div class="w3-card-2 w3-padding-small w3-margin-top">
-
-    #number
 <a id="#(REDGCI).WP_DISTANCE_FACTOR" ><strong>REDGCI.WP_DISTANCE_FACTOR</strong></a>
     
 <p>Waypoint lookahead: WP is clamped to this factor × speed × tick_interval (minimum 15 km)</p>
-
-</div>
-
-</div>   
-<div>   
-        <div class="w3-card-2 w3-padding-small w3-margin-top">
-
-    #number
-<a id="#(REDGCI)._contact_lost_ticks" ><strong>REDGCI._contact_lost_ticks</strong></a>
-    
-
-
-    
-<p> internal counter</p>
 
 </div>
 
@@ -9925,6 +9601,20 @@ No-op when PilotCallsign is nil or pilot SRS is not initialised.</p>
 <a id="#(REDGCI)._last_tx" ><strong>REDGCI._last_tx</strong></a>
     
 
+
+</div>
+
+</div>   
+<div>   
+        <div class="w3-card-2 w3-padding-small w3-margin-top">
+
+    
+<a id="#(REDGCI)._last_vector_hdg" ><strong>REDGCI._last_vector_hdg</strong></a>
+    
+
+
+    
+<p> Remember what was actually sent, so the kernel only repeats on change</p>
 
 </div>
 
@@ -9965,46 +9655,6 @@ No-op when PilotCallsign is nil or pilot SRS is not initialised.</p>
 <div>   
         <div class="w3-card-2 w3-padding-small w3-margin-top">
 
-    #number
-<a id="#(REDGCI)._merge_ticks" ><strong>REDGCI._merge_ticks</strong></a>
-    
-
-
-</div>
-
-</div>   
-<div>   
-        <div class="w3-card-2 w3-padding-small w3-margin-top">
-
-    
-<a id="#(REDGCI)._msrs" ><strong>REDGCI._msrs</strong></a>
-    
-
-
-    
-<p> GCI controller voice
- Fix: pass the backend from SetSRSBackend (nil = MSRS default). Was always the MSRS default.</p>
-
-</div>
-
-</div>   
-<div>   
-        <div class="w3-card-2 w3-padding-small w3-margin-top">
-
-    #number
-<a id="#(REDGCI)._opening_ticks" ><strong>REDGCI._opening_ticks</strong></a>
-    
-
-
-    
-<p> internal counter</p>
-
-</div>
-
-</div>   
-<div>   
-        <div class="w3-card-2 w3-padding-small w3-margin-top">
-
     #table
 <a id="#(REDGCI)._pilot_flags" ><strong>REDGCI._pilot_flags</strong></a>
     
@@ -10012,31 +9662,6 @@ No-op when PilotCallsign is nil or pilot SRS is not initialised.</p>
 
     
 <p> ── Internal state (per instance) ─────────────────────────</p>
-
-</div>
-
-</div>   
-<div>   
-        <div class="w3-card-2 w3-padding-small w3-margin-top">
-
-    
-<a id="#(REDGCI)._pilot_msrs" ><strong>REDGCI._pilot_msrs</strong></a>
-    
-
-
-    
-<p> Fix: backend, see above</p>
-
-</div>
-
-</div>   
-<div>   
-        <div class="w3-card-2 w3-padding-small w3-margin-top">
-
-    
-<a id="#(REDGCI)._pilot_queue" ><strong>REDGCI._pilot_queue</strong></a>
-    
-
 
 </div>
 
@@ -10066,8 +9691,8 @@ No-op when PilotCallsign is nil or pilot SRS is not initialised.</p>
 <div>   
         <div class="w3-card-2 w3-padding-small w3-margin-top">
 
-    <a href="Sound.MSRS.html##(MSRSQUEUE)">Sound.MSRS#MSRSQUEUE</a>
-<a id="#(REDGCI)._srs_queue" ><strong>REDGCI._srs_queue</strong></a>
+    #number
+<a id="#(REDGCI)._target_count" ><strong>REDGCI._target_count</strong></a>
     
 
 
@@ -10077,8 +9702,8 @@ No-op when PilotCallsign is nil or pilot SRS is not initialised.</p>
 <div>   
         <div class="w3-card-2 w3-padding-small w3-margin-top">
 
-    #number
-<a id="#(REDGCI)._target_count" ><strong>REDGCI._target_count</strong></a>
+    #string
+<a id="#(REDGCI)._target_type" ><strong>REDGCI._target_type</strong></a>
     
 
 
@@ -10092,9 +9717,6 @@ No-op when PilotCallsign is nil or pilot SRS is not initialised.</p>
 <a id="#(REDGCI)._ticks_in_state" ><strong>REDGCI._ticks_in_state</strong></a>
     
 
-
-    
-<p> FSM state tracking for REDGCI_KERNEL (no C DLL needed)</p>
 
 </div>
 
