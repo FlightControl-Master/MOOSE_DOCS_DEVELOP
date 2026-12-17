@@ -4063,12 +4063,6 @@ If enabled, status and debug text messages will be displayed on the screen. Also
 </td>
           </tr>
           <tr class="w3-border">
-            <td class="name w3-half w3-container" style="word-wrap: break-word"><p><a href="##(AIRBOSS)._CheckRadioQueueT">AIRBOSS._CheckRadioQueueT(param, time)</a></p></td>
-            <td class="summary w3-half w3-container" style="word-wrap: break-word">
-<p>Function called by DCS timer.</p>
-</td>
-          </tr>
-          <tr class="w3-border">
             <td class="name w3-half w3-container" style="word-wrap: break-word"><p><a href="##(AIRBOSS)._CheckRecoveryTimes">AIRBOSS:_CheckRecoveryTimes()</a></p></td>
             <td class="summary w3-half w3-container" style="word-wrap: break-word">
 <p>Check recovery times and start/stop recovery mode of aircraft.</p>
@@ -4561,12 +4555,6 @@ If enabled, status and debug text messages will be displayed on the screen. Also
 </td>
           </tr>
           <tr class="w3-border">
-            <td class="name w3-half w3-container" style="word-wrap: break-word"><p><a href="##(AIRBOSS)._Glideslope2">AIRBOSS:_Glideslope2(unit, optangle)</a></p></td>
-            <td class="summary w3-half w3-container" style="word-wrap: break-word">
-<p>Get glide slope of aircraft unit.</p>
-</td>
-          </tr>
-          <tr class="w3-border">
             <td class="name w3-half w3-container" style="word-wrap: break-word"><p><a href="##(AIRBOSS)._Groove">AIRBOSS:_Groove(playerData)</a></p></td>
             <td class="summary w3-half w3-container" style="word-wrap: break-word">
 <p>In the groove.</p>
@@ -4669,6 +4657,12 @@ If enabled, status and debug text messages will be displayed on the screen. Also
 </td>
           </tr>
           <tr class="w3-border">
+            <td class="name w3-half w3-container" style="word-wrap: break-word"><p><a href="##(AIRBOSS)._InitVSTOL">AIRBOSS:_InitVSTOL(landingspot)</a></p></td>
+            <td class="summary w3-half w3-container" style="word-wrap: break-word">
+<p>Init parameters common to all V/STOL carriers: no wires, landing spot and a tighter late break.</p>
+</td>
+          </tr>
+          <tr class="w3-border">
             <td class="name w3-half w3-container" style="word-wrap: break-word"><p><a href="##(AIRBOSS)._InitVoiceOvers">AIRBOSS:_InitVoiceOvers()</a></p></td>
             <td class="summary w3-half w3-container" style="word-wrap: break-word">
 <p>Init voice over radio transmission call.</p>
@@ -4714,6 +4708,12 @@ If enabled, status and debug text messages will be displayed on the screen. Also
             <td class="name w3-half w3-container" style="word-wrap: break-word"><p><a href="##(AIRBOSS)._IsTomcat">AIRBOSS:_IsTomcat(actype, IncludeAI)</a></p></td>
             <td class="summary w3-half w3-container" style="word-wrap: break-word">
 <p>Check whether an aircraft type name is any F-14 Tomcat variant.</p>
+</td>
+          </tr>
+          <tr class="w3-border">
+            <td class="name w3-half w3-container" style="word-wrap: break-word"><p><a href="##(AIRBOSS)._IsVSTOLCarrier">AIRBOSS:_IsVSTOLCarrier()</a></p></td>
+            <td class="summary w3-half w3-container" style="word-wrap: break-word">
+<p>Check whether the carrier is a V/STOL carrier (no wires, landing spot instead), i.e.</p>
 </td>
           </tr>
           <tr class="w3-border">
@@ -4984,12 +4984,6 @@ If enabled, status and debug text messages will be displayed on the screen. Also
             <td class="name w3-half w3-container" style="word-wrap: break-word"><p><a href="##(AIRBOSS)._RefuelAI">AIRBOSS:_RefuelAI(flight)</a></p></td>
             <td class="summary w3-half w3-container" style="word-wrap: break-word">
 <p>Tell AI to refuel.</p>
-</td>
-          </tr>
-          <tr class="w3-border">
-            <td class="name w3-half w3-container" style="word-wrap: break-word"><p><a href="##(AIRBOSS)._RemoveDeadFlightGroups">AIRBOSS:_RemoveDeadFlightGroups(group)</a></p></td>
-            <td class="summary w3-half w3-container" style="word-wrap: break-word">
-<p>Remove dead flight groups from all queues.</p>
 </td>
           </tr>
           <tr class="w3-border">
@@ -5953,6 +5947,18 @@ If enabled, status and debug text messages will be displayed on the screen. Also
 </td>
           </tr>
           <tr class="w3-border">
+            <td class="name w3-half w3-container" style="word-wrap: break-word"><p><a href="##(AIRBOSS).zoneCommence1">AIRBOSS.zoneCommence1</a></p></td>
+            <td class="summary w3-half w3-container" style="word-wrap: break-word">
+
+</td>
+          </tr>
+          <tr class="w3-border">
+            <td class="name w3-half w3-container" style="word-wrap: break-word"><p><a href="##(AIRBOSS).zoneCommence23">AIRBOSS.zoneCommence23</a></p></td>
+            <td class="summary w3-half w3-container" style="word-wrap: break-word">
+
+</td>
+          </tr>
+          <tr class="w3-border">
             <td class="name w3-half w3-container" style="word-wrap: break-word"><p><a href="##(AIRBOSS).zoneGroove">AIRBOSS.zoneGroove</a></p></td>
             <td class="summary w3-half w3-container" style="word-wrap: break-word">
 
@@ -5960,6 +5966,12 @@ If enabled, status and debug text messages will be displayed on the screen. Also
           </tr>
           <tr class="w3-border">
             <td class="name w3-half w3-container" style="word-wrap: break-word"><p><a href="##(AIRBOSS).zoneHolding">AIRBOSS.zoneHolding</a></p></td>
+            <td class="summary w3-half w3-container" style="word-wrap: break-word">
+
+</td>
+          </tr>
+          <tr class="w3-border">
+            <td class="name w3-half w3-container" style="word-wrap: break-word"><p><a href="##(AIRBOSS).zoneHolding23">AIRBOSS.zoneHolding23</a></p></td>
             <td class="summary w3-half w3-container" style="word-wrap: break-word">
 
 </td>
@@ -10023,32 +10035,10 @@ Have a look at the class <a href="Core.Event.html##(EVENT)">Core.Event#EVENT</a>
 <div>   
         <div class="w3-card-2 w3-padding-small w3-margin-top">
 
-    
-<a id="#(AIRBOSS).RQLid" ><strong>AIRBOSS.RQLid</strong></a>
-    
-
-
-</div>
-
-</div>   
-<div>   
-        <div class="w3-card-2 w3-padding-small w3-margin-top">
-
     #table
 <a id="#(AIRBOSS).RQMarshal" ><strong>AIRBOSS.RQMarshal</strong></a>
     
 <p>Radio queue of marshal.</p>
-
-</div>
-
-</div>   
-<div>   
-        <div class="w3-card-2 w3-padding-small w3-margin-top">
-
-    
-<a id="#(AIRBOSS).RQMid" ><strong>AIRBOSS.RQMid</strong></a>
-    
-
 
 </div>
 
@@ -10075,17 +10065,6 @@ Have a look at the class <a href="Core.Event.html##(EVENT)">Core.Event#EVENT</a>
     
 <p>self.SRS:SetVolume(Volume or 1.0)
  SRSQUEUE</p>
-
-</div>
-
-</div>   
-<div>   
-        <div class="w3-card-2 w3-padding-small w3-margin-top">
-
-    
-<a id="#(AIRBOSS).StatusTimer" ><strong>AIRBOSS.StatusTimer</strong></a>
-    
-
 
 </div>
 
@@ -11161,12 +11140,25 @@ Have a look at the class <a href="Core.Event.html##(EVENT)">Core.Event#EVENT</a>
         <div class="w3-card-2 w3-padding-small w3-margin-top">
 
     
+<a id="#(AIRBOSS).zoneCommence" ><strong>AIRBOSS.zoneCommence</strong></a>
+    
+
+
+</div>
+
+</div>   
+<div>   
+        <div class="w3-card-2 w3-padding-small w3-margin-top">
+
+    
 <a id="#(AIRBOSS).zoneHolding" ><strong>AIRBOSS.zoneHolding</strong></a>
     
 
 
     
-<p> Create holding zone.</p>
+<p> Create holding zone.
+ Fix: Case I and Case II/III shared self.zoneHolding. A ZONE_RADIUS from Case I was then reused for Case II/III
+ and UpdateFromVec2 got a polygon point array (broken zone, errors in IsInZone). Now each case has its own zone.</p>
 
 </div>
 
@@ -19694,55 +19686,6 @@ However, if you create a new folder inside the miz file, which contains the soun
         <div class="w3-card-2 w3-padding-small w3-margin-top">
 
 <div class="w3-theme-l2">
-<h2><a id="#(AIRBOSS)._CheckRadioQueueT" ><strong>AIRBOSS._CheckRadioQueueT(param, time)</strong></a></h2>
-</div>
-    
-<p>Function called by DCS timer.</p>
-
-    
-<p>Unused.</p>
-
-<div id= "#Functions##_CheckRadioQueueT" class="w3-show w3-white">
-  <div class="w3-container w3-white" id="functiontype">
-   <h2><strong>Defined in:</strong></h2>
-   <div class="w3-margin-left">
-<p>AIRBOSS</p>
-</div>
-    <h2><strong>Parameters:</strong></h2>
-        <div class="w3-row w3-margin-left w3-border-bottom w3-border-l2">
-          <div class="w3-half">
-            <p>
-                #table
-            <strong><strong>param</strong></strong>
-            </p>
-          </div>
-          <div class="w3-half">
-              
-<p>Parameters.</p>
-
-          </div>
-        </div>
-        <div class="w3-row w3-margin-left w3-border-bottom w3-border-l2">
-          <div class="w3-half">
-            <p>
-                #number
-            <strong><strong>time</strong></strong>
-            </p>
-          </div>
-          <div class="w3-half">
-              
-<p>Time.</p>
-
-          </div>
-        </div>
-</div>
-
-</div>
-</div>
-
-        <div class="w3-card-2 w3-padding-small w3-margin-top">
-
-<div class="w3-theme-l2">
 <h2><a id="#(AIRBOSS)._CheckRecoveryTimes" ><strong>AIRBOSS:_CheckRecoveryTimes()</strong></a></h2>
 </div>
     
@@ -23710,63 +23653,6 @@ Note that this is calculated in the X-Z plane, i.e. the altitude Y is not taken 
         <div class="w3-card-2 w3-padding-small w3-margin-top">
 
 <div class="w3-theme-l2">
-<h2><a id="#(AIRBOSS)._Glideslope2" ><strong>AIRBOSS:_Glideslope2(unit, optangle)</strong></a></h2>
-</div>
-    
-<p>Get glide slope of aircraft unit.</p>
-
-<div id= "#Functions##_Glideslope2" class="w3-show w3-white">
-  <div class="w3-container w3-white" id="functiontype">
-   <h2><strong>Defined in:</strong></h2>
-   <div class="w3-margin-left">
-<p>AIRBOSS</p>
-</div>
-    <h2><strong>Parameters:</strong></h2>
-        <div class="w3-row w3-margin-left w3-border-bottom w3-border-l2">
-          <div class="w3-half">
-            <p>
-                <a href="Wrapper.Unit.html##(UNIT)">Wrapper.Unit#UNIT</a>
-            <strong><strong>unit</strong></strong>
-            </p>
-          </div>
-          <div class="w3-half">
-              
-<p>Aircraft unit.</p>
-
-          </div>
-        </div>
-        <div class="w3-row w3-margin-left w3-border-bottom w3-border-l2">
-          <div class="w3-half">
-            <p>
-                #number
-            <strong><strong>optangle</strong></strong>
-            </p>
-          </div>
-          <div class="w3-half">
-              
-<p>(Optional) Return glide slope relative to this angle, i.e. the error from the optimal glide slope ~3.5 degrees.</p>
-
-          </div>
-        </div>
-    <h2><strong>Return value:</strong></h2>
-    <div class="w3-row w3-border-bottom w3-margin-left">
-      <div class="w3-half">
-        <p>#number:</p>
-      </div>
-      <div class="w3-half">
-        
-<p>Glide slope angle in degrees measured from the deck of the carrier and third wire.</p>
-
-      </div>
-    </div>
-</div>
-
-</div>
-</div>
-
-        <div class="w3-card-2 w3-padding-small w3-margin-top">
-
-<div class="w3-theme-l2">
 <h2><a id="#(AIRBOSS)._Groove" ><strong>AIRBOSS:_Groove(playerData)</strong></a></h2>
 </div>
     
@@ -24194,6 +24080,42 @@ Note that this is calculated in the X-Z plane, i.e. the altitude Y is not taken 
         <div class="w3-card-2 w3-padding-small w3-margin-top">
 
 <div class="w3-theme-l2">
+<h2><a id="#(AIRBOSS)._InitVSTOL" ><strong>AIRBOSS:_InitVSTOL(landingspot)</strong></a></h2>
+</div>
+    
+<p>Init parameters common to all V/STOL carriers: no wires, landing spot and a tighter late break.</p>
+
+    
+<p>Call after sterndist is set.</p>
+
+<div id= "#Functions##_InitVSTOL" class="w3-show w3-white">
+  <div class="w3-container w3-white" id="functiontype">
+   <h2><strong>Defined in:</strong></h2>
+   <div class="w3-margin-left">
+<p>AIRBOSS</p>
+</div>
+    <h2><strong>Parameter:</strong></h2>
+        <div class="w3-row w3-margin-left w3-border-bottom w3-border-l2">
+          <div class="w3-half">
+            <p>
+                #number
+            <strong><strong>landingspot</strong></strong>
+            </p>
+          </div>
+          <div class="w3-half">
+              
+<p>Distance from stern to the landing spot in meters.</p>
+
+          </div>
+        </div>
+</div>
+
+</div>
+</div>
+
+        <div class="w3-card-2 w3-padding-small w3-margin-top">
+
+<div class="w3-theme-l2">
 <h2><a id="#(AIRBOSS)._InitVoiceOvers" ><strong>AIRBOSS:_InitVoiceOvers()</strong></a></h2>
 </div>
     
@@ -24513,6 +24435,40 @@ this function and the AIRBOSS.AircraftCarrier enum.</p>
       <div class="w3-half">
         
 <p>If true, actype is an F-14 variant.</p>
+
+      </div>
+    </div>
+</div>
+
+</div>
+</div>
+
+        <div class="w3-card-2 w3-padding-small w3-margin-top">
+
+<div class="w3-theme-l2">
+<h2><a id="#(AIRBOSS)._IsVSTOLCarrier" ><strong>AIRBOSS:_IsVSTOLCarrier()</strong></a></h2>
+</div>
+    
+<p>Check whether the carrier is a V/STOL carrier (no wires, landing spot instead), i.e.</p>
+
+    
+<p>Invincible, Hermes, Tarawa, America, Juan Carlos or Canberra.
+Central predicate so that adding a new V/STOL carrier only requires editing this function and the AIRBOSS.CarrierType enum.</p>
+
+<div id= "#Functions##_IsVSTOLCarrier" class="w3-show w3-white">
+  <div class="w3-container w3-white" id="functiontype">
+   <h2><strong>Defined in:</strong></h2>
+   <div class="w3-margin-left">
+<p>AIRBOSS</p>
+</div>
+    <h2><strong>Return value:</strong></h2>
+    <div class="w3-row w3-border-bottom w3-margin-left">
+      <div class="w3-half">
+        <p>#boolean:</p>
+      </div>
+      <div class="w3-half">
+        
+<p>If true, carrier is a V/STOL carrier.</p>
 
       </div>
     </div>
@@ -26681,50 +26637,6 @@ If the flight is not already holding in the Marshal stack, it is guided there fi
 
           </div>
         </div>
-</div>
-
-</div>
-</div>
-
-        <div class="w3-card-2 w3-padding-small w3-margin-top">
-
-<div class="w3-theme-l2">
-<h2><a id="#(AIRBOSS)._RemoveDeadFlightGroups" ><strong>AIRBOSS:_RemoveDeadFlightGroups(group)</strong></a></h2>
-</div>
-    
-<p>Remove dead flight groups from all queues.</p>
-
-<div id= "#Functions##_RemoveDeadFlightGroups" class="w3-show w3-white">
-  <div class="w3-container w3-white" id="functiontype">
-   <h2><strong>Defined in:</strong></h2>
-   <div class="w3-margin-left">
-<p>AIRBOSS</p>
-</div>
-    <h2><strong>Parameter:</strong></h2>
-        <div class="w3-row w3-margin-left w3-border-bottom w3-border-l2">
-          <div class="w3-half">
-            <p>
-                <a href="Wrapper.Group.html##(GROUP)">Wrapper.Group#GROUP</a>
-            <strong><strong>group</strong></strong>
-            </p>
-          </div>
-          <div class="w3-half">
-              
-<p>Aircraft group.</p>
-
-          </div>
-        </div>
-    <h2><strong>Return value:</strong></h2>
-    <div class="w3-row w3-border-bottom w3-margin-left">
-      <div class="w3-half">
-        <p><a href="##(AIRBOSS.FlightGroup)">#AIRBOSS.FlightGroup</a>:</p>
-      </div>
-      <div class="w3-half">
-        
-<p>Flight group.</p>
-
-      </div>
-    </div>
 </div>
 
 </div>
@@ -30897,32 +30809,10 @@ If removed flight is the section lead, we try to find a new leader.</p>
 <div>   
         <div class="w3-card-2 w3-padding-small w3-margin-top">
 
-    
-<a id="#(AIRBOSS).RQLid" ><strong>AIRBOSS.RQLid</strong></a>
-    
-
-
-</div>
-
-</div>   
-<div>   
-        <div class="w3-card-2 w3-padding-small w3-margin-top">
-
     #table
 <a id="#(AIRBOSS).RQMarshal" ><strong>AIRBOSS.RQMarshal</strong></a>
     
 <p>Radio queue of marshal.</p>
-
-</div>
-
-</div>   
-<div>   
-        <div class="w3-card-2 w3-padding-small w3-margin-top">
-
-    
-<a id="#(AIRBOSS).RQMid" ><strong>AIRBOSS.RQMid</strong></a>
-    
-
 
 </div>
 
@@ -30949,17 +30839,6 @@ If removed flight is the section lead, we try to find a new leader.</p>
     
 <p>self.SRS:SetVolume(Volume or 1.0)
  SRSQUEUE</p>
-
-</div>
-
-</div>   
-<div>   
-        <div class="w3-card-2 w3-padding-small w3-margin-top">
-
-    
-<a id="#(AIRBOSS).StatusTimer" ><strong>AIRBOSS.StatusTimer</strong></a>
-    
-
 
 </div>
 
@@ -32035,12 +31914,25 @@ If removed flight is the section lead, we try to find a new leader.</p>
         <div class="w3-card-2 w3-padding-small w3-margin-top">
 
     
+<a id="#(AIRBOSS).zoneCommence" ><strong>AIRBOSS.zoneCommence</strong></a>
+    
+
+
+</div>
+
+</div>   
+<div>   
+        <div class="w3-card-2 w3-padding-small w3-margin-top">
+
+    
 <a id="#(AIRBOSS).zoneHolding" ><strong>AIRBOSS.zoneHolding</strong></a>
     
 
 
     
-<p> Create holding zone.</p>
+<p> Create holding zone.
+ Fix: Case I and Case II/III shared self.zoneHolding. A ZONE_RADIUS from Case I was then reused for Case II/III
+ and UpdateFromVec2 got a polygon point array (broken zone, errors in IsInZone). Now each case has its own zone.</p>
 
 </div>
 
@@ -34343,32 +34235,10 @@ If removed flight is the section lead, we try to find a new leader.</p>
 <div>   
         <div class="w3-card-2 w3-padding-small w3-margin-top">
 
-    
-<a id="#(AIRBOSS).RQLid" ><strong>AIRBOSS.RQLid</strong></a>
-    
-
-
-</div>
-
-</div>   
-<div>   
-        <div class="w3-card-2 w3-padding-small w3-margin-top">
-
     #table
 <a id="#(AIRBOSS).RQMarshal" ><strong>AIRBOSS.RQMarshal</strong></a>
     
 <p>Radio queue of marshal.</p>
-
-</div>
-
-</div>   
-<div>   
-        <div class="w3-card-2 w3-padding-small w3-margin-top">
-
-    
-<a id="#(AIRBOSS).RQMid" ><strong>AIRBOSS.RQMid</strong></a>
-    
-
 
 </div>
 
@@ -34395,17 +34265,6 @@ If removed flight is the section lead, we try to find a new leader.</p>
     
 <p>self.SRS:SetVolume(Volume or 1.0)
  SRSQUEUE</p>
-
-</div>
-
-</div>   
-<div>   
-        <div class="w3-card-2 w3-padding-small w3-margin-top">
-
-    
-<a id="#(AIRBOSS).StatusTimer" ><strong>AIRBOSS.StatusTimer</strong></a>
-    
-
 
 </div>
 
@@ -35481,12 +35340,25 @@ If removed flight is the section lead, we try to find a new leader.</p>
         <div class="w3-card-2 w3-padding-small w3-margin-top">
 
     
+<a id="#(AIRBOSS).zoneCommence" ><strong>AIRBOSS.zoneCommence</strong></a>
+    
+
+
+</div>
+
+</div>   
+<div>   
+        <div class="w3-card-2 w3-padding-small w3-margin-top">
+
+    
 <a id="#(AIRBOSS).zoneHolding" ><strong>AIRBOSS.zoneHolding</strong></a>
     
 
 
     
-<p> Create holding zone.</p>
+<p> Create holding zone.
+ Fix: Case I and Case II/III shared self.zoneHolding. A ZONE_RADIUS from Case I was then reused for Case II/III
+ and UpdateFromVec2 got a polygon point array (broken zone, errors in IsInZone). Now each case has its own zone.</p>
 
 </div>
 
@@ -39905,7 +39777,7 @@ the limit or plain text exceeds it.</p>
 <div>   
         <div class="w3-card-2 w3-padding-small w3-margin-top">
 
-    #number
+    
 <a id="#(AIRBOSS.CarrierParameters).landingspot" ><strong>AIRBOSS.CarrierParameters.landingspot</strong></a>
     
 
@@ -40825,7 +40697,8 @@ the limit or plain text exceeds it.</p>
 
 
     
-<p> Init recovered switch.</p>
+<p> Init recovered switch.
+ Fix: the element field was misspelled "recoverd", so recovered=true from an earlier landing was never reset.</p>
 
 </div>
 
@@ -42942,7 +42815,7 @@ the limit or plain text exceeds it.</p>
 
 
     
-<p> VNAO Edit - Added</p>
+<p> VNAO Edit - Added </p>
 
 </div>
 
@@ -42970,7 +42843,7 @@ the limit or plain text exceeds it.</p>
 
 
     
-<p> VNAO Edit - Added</p>
+<p> VNAO Edit - Added </p>
 
 </div>
 
@@ -42984,7 +42857,7 @@ the limit or plain text exceeds it.</p>
 
 
     
-<p> VNAO Edit - Added</p>
+<p> VNAO Edit - Added </p>
 
 </div>
 
@@ -43096,6 +42969,9 @@ the limit or plain text exceeds it.</p>
     
 
 
+    
+<p> Set current case.</p>
+
 </div>
 
 </div>   
@@ -43151,20 +43027,6 @@ the limit or plain text exceeds it.</p>
 <a id="#(AIRBOSS.PlayerData).finalscore" ><strong>AIRBOSS.PlayerData.finalscore</strong></a>
     
 <p>Final score if points are averaged over multiple passes.</p>
-
-</div>
-
-</div>   
-<div>   
-        <div class="w3-card-2 w3-padding-small w3-margin-top">
-
-    
-<a id="#(AIRBOSS.PlayerData).flag" ><strong>AIRBOSS.PlayerData.flag</strong></a>
-    
-
-
-    
-<p> Also decrease flag for section members of flight.</p>
 
 </div>
 
@@ -43348,6 +43210,9 @@ the limit or plain text exceeds it.</p>
     
 
 
+    
+<p> Set Stable Hover</p>
+
 </div>
 
 </div>   
@@ -43380,6 +43245,9 @@ the limit or plain text exceeds it.</p>
 <a id="#(AIRBOSS.PlayerData).time" ><strong>AIRBOSS.PlayerData.time</strong></a>
     
 
+
+    
+<p> Set time stamp.</p>
 
 </div>
 
@@ -43545,7 +43413,7 @@ the limit or plain text exceeds it.</p>
 
 
     
-<p> VNAO Edit - Added </p>
+<p> VNAO Edit - Added</p>
 
 </div>
 
