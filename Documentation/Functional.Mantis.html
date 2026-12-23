@@ -1780,6 +1780,7 @@ in the mission editor are absolute maximum ranges; in-game this is rather 50-75%
     <li>engagerange = 95 (percent) - SAMs will only fire if flights are inside of a 95% radius of their max firerange - <code>MANTIS:SetSAMRange(range)</code></li>
     <li>dynamic = false - Group filtering is set to once, i.e. newly added groups will not be part of the setup by default - <code>MANTIS:New(name,samprefix,ewrprefix,hq,coalition,dynamic)</code></li>
     <li>autorelocate = false - HQ and (mobile) EWR system will not relocate in random intervals between 30mins and 1 hour - <code>MANTIS:SetAutoRelocate(hq, ewr)</code></li>
+    <li>SEADRelocation = true - Mobile SAM sites relocate when suppressed - <code>MANTIS:SetSEADRelocation(onoff)</code></li>
     <li>debug = false - Debugging reports on screen are set to off - <code>MANTIS:Debug(onoff)</code></li>
 </ul>
 
@@ -1794,10 +1795,15 @@ in the mission editor are absolute maximum ranges; in-game this is rather 50-75%
 <h1>5. Integrated SEAD</h1>
 
 <p> MANTIS is using <a href="Functional.Sead.html##(SEAD)">Functional.Sead#SEAD</a> internally to both detect and evade HARM attacks. No extra efforts needed to set this up! 
- Once a HARM attack is detected, MANTIS (via SEAD) will shut down the radars of the attacked SAM site and take evasive action by moving the SAM
- vehicles around (<em>if they are <strong>drivable</strong></em>, that is). There's a component of randomness in detection and evasion, which is based on the
+ By default, MANTIS shuts down the radars of a suppressed SAM site and orders mobile vehicles to relocate.
+ There's a component of randomness in detection and evasion, which is based on the
  skill set of the SAM set (the higher the skill, the more likely). When a missile is fired from far away, the SAM will stay active for a 
  period of time to stay defensive, before it takes evasive actions.</p>
+
+<p> To let SAM sites shut down their radars without ordering them to move, use <a href="##(MANTIS).SetSEADRelocation">MANTIS.SetSEADRelocation</a>:</p>
+
+<pre><code>   mymantis:SetSEADRelocation(false)
+</code></pre>
 
 <p> You can link into the SEAD driven events of MANTIS like so:</p>
 
@@ -2520,6 +2526,12 @@ Note that with INTEL/DLINK detection an air contact counts for <code>DLinkCacheT
 </td>
           </tr>
           <tr class="w3-border">
+            <td class="name w3-half w3-container" style="word-wrap: break-word"><p><a href="##(MANTIS).SEADRelocation">MANTIS.SEADRelocation</a></p></td>
+            <td class="summary w3-half w3-container" style="word-wrap: break-word">
+<p>Move mobile SAM sites when SEAD suppression starts. Enabled by default.</p>
+</td>
+          </tr>
+          <tr class="w3-border">
             <td class="name w3-half w3-container" style="word-wrap: break-word"><p><a href="##(MANTIS).SamData">MANTIS.SamData</a></p></td>
             <td class="summary w3-half w3-container" style="word-wrap: break-word">
 
@@ -2781,6 +2793,12 @@ Note that with INTEL/DLINK detection an air contact counts for <code>DLinkCacheT
             <td class="name w3-half w3-container" style="word-wrap: break-word"><p><a href="##(MANTIS).SetSAMStartState">MANTIS:SetSAMStartState()</a></p></td>
             <td class="summary w3-half w3-container" style="word-wrap: break-word">
 <p>[Internal] Function to set the SAM start state</p>
+</td>
+          </tr>
+          <tr class="w3-border">
+            <td class="name w3-half w3-container" style="word-wrap: break-word"><p><a href="##(MANTIS).SetSEADRelocation">MANTIS:SetSEADRelocation(onoff)</a></p></td>
+            <td class="summary w3-half w3-container" style="word-wrap: break-word">
+<p>Enable or disable relocation when SEAD suppression starts.</p>
 </td>
           </tr>
           <tr class="w3-border">
@@ -7603,6 +7621,17 @@ Have a look at the class <a href="Core.Event.html##(EVENT)">Core.Event#EVENT</a>
         <div class="w3-card-2 w3-padding-small w3-margin-top">
 
     
+<a id="#(MANTIS).AWACS_Prefix" ><strong>MANTIS.AWACS_Prefix</strong></a>
+    
+
+
+</div>
+
+</div>   
+<div>   
+        <div class="w3-card-2 w3-padding-small w3-margin-top">
+
+    
 <a id="#(MANTIS).AcceptZonesNo" ><strong>MANTIS.AcceptZonesNo</strong></a>
     
 
@@ -8028,20 +8057,6 @@ Have a look at the class <a href="Core.Event.html##(EVENT)">Core.Event#EVENT</a>
 <div>   
         <div class="w3-card-2 w3-padding-small w3-margin-top">
 
-    #boolean
-<a id="#(MANTIS).NavalPerUnit" ><strong>MANTIS.NavalPerUnit</strong></a>
-    
-
-
-    
-<p> classify &amp; switch every ship unit individually (see SetNavalPerUnit)</p>
-
-</div>
-
-</div>   
-<div>   
-        <div class="w3-card-2 w3-padding-small w3-margin-top">
-
     #number
 <a id="#(MANTIS).NavalROE" ><strong>MANTIS.NavalROE</strong></a>
     
@@ -8056,21 +8071,13 @@ Have a look at the class <a href="Core.Event.html##(EVENT)">Core.Event#EVENT</a>
 <div>   
         <div class="w3-card-2 w3-padding-small w3-margin-top">
 
-    
+    #number
 <a id="#(MANTIS).NavalRedHold" ><strong>MANTIS.NavalRedHold</strong></a>
     
 
 
-</div>
-
-</div>   
-<div>   
-        <div class="w3-card-2 w3-padding-small w3-margin-top">
-
-    #boolean
-<a id="#(MANTIS).NavalSurfaceWakeup" ><strong>MANTIS.NavalSurfaceWakeup</strong></a>
     
-
+<p> seconds; minimum time a ship stays active after its last trigger (contact, surface, hit, own missile) -- see SetNavalRedHold</p>
 
 </div>
 
@@ -8100,43 +8107,69 @@ Have a look at the class <a href="Core.Event.html##(EVENT)">Core.Event#EVENT</a>
 <div>   
         <div class="w3-card-2 w3-padding-small w3-margin-top">
 
+    #boolean
+<a id="#(MANTIS).SAMScoot" ><strong>MANTIS.SAMScoot</strong></a>
     
+
+
+    
+<p> shoot and scoot for mobile SAM sites, see SetSAMShootAndScoot</p>
+
+</div>
+
+</div>   
+<div>   
+        <div class="w3-card-2 w3-padding-small w3-margin-top">
+
+    #number
 <a id="#(MANTIS).SAMScootDelay" ><strong>MANTIS.SAMScootDelay</strong></a>
     
 
 
+    
+<p> seconds after the last own shot before the site moves</p>
+
 </div>
 
 </div>   
 <div>   
         <div class="w3-card-2 w3-padding-small w3-margin-top">
 
-    
+    #number
 <a id="#(MANTIS).SAMScootHold" ><strong>MANTIS.SAMScootHold</strong></a>
     
 
 
+    
+<p> seconds the site stays dark and unmanaged while moving</p>
+
 </div>
 
 </div>   
 <div>   
         <div class="w3-card-2 w3-padding-small w3-margin-top">
 
-    
+    #number
 <a id="#(MANTIS).SAMScootRadius" ><strong>MANTIS.SAMScootRadius</strong></a>
     
 
 
+    
+<p> meters</p>
+
 </div>
 
 </div>   
 <div>   
         <div class="w3-card-2 w3-padding-small w3-margin-top">
 
-    
+    #number
 <a id="#(MANTIS).SAMScootSpeed" ><strong>MANTIS.SAMScootSpeed</strong></a>
     
 
+
+    
+<p> km/h</p>
 
 </div>
 
@@ -8177,7 +8210,7 @@ Have a look at the class <a href="Core.Event.html##(EVENT)">Core.Event#EVENT</a>
 <div>   
         <div class="w3-card-2 w3-padding-small w3-margin-top">
 
-    
+    #table
 <a id="#(MANTIS).SAM_Table_Long" ><strong>MANTIS.SAM_Table_Long</strong></a>
     
 
@@ -8188,7 +8221,7 @@ Have a look at the class <a href="Core.Event.html##(EVENT)">Core.Event#EVENT</a>
 <div>   
         <div class="w3-card-2 w3-padding-small w3-margin-top">
 
-    
+    #table
 <a id="#(MANTIS).SAM_Table_Medium" ><strong>MANTIS.SAM_Table_Medium</strong></a>
     
 
@@ -8199,7 +8232,7 @@ Have a look at the class <a href="Core.Event.html##(EVENT)">Core.Event#EVENT</a>
 <div>   
         <div class="w3-card-2 w3-padding-small w3-margin-top">
 
-    
+    #table
 <a id="#(MANTIS).SAM_Table_PointDef" ><strong>MANTIS.SAM_Table_PointDef</strong></a>
     
 
@@ -8210,7 +8243,7 @@ Have a look at the class <a href="Core.Event.html##(EVENT)">Core.Event#EVENT</a>
 <div>   
         <div class="w3-card-2 w3-padding-small w3-margin-top">
 
-    
+    #table
 <a id="#(MANTIS).SAM_Table_Short" ><strong>MANTIS.SAM_Table_Short</strong></a>
     
 
@@ -8233,12 +8266,9 @@ Have a look at the class <a href="Core.Event.html##(EVENT)">Core.Event#EVENT</a>
         <div class="w3-card-2 w3-padding-small w3-margin-top">
 
     #boolean
-<a id="#(MANTIS).SEADNaval" ><strong>MANTIS.SEADNaval</strong></a>
+<a id="#(MANTIS).SEADRelocation" ><strong>MANTIS.SEADRelocation</strong></a>
     
-
-
-    
-<p> ships hard-kill inbound missiles; they do not go EMCON under SEAD (see SetNavalSEAD)</p>
+<p>Move mobile SAM sites when SEAD suppression starts. Enabled by default.</p>
 
 </div>
 
@@ -8417,8 +8447,8 @@ Have a look at the class <a href="Core.Event.html##(EVENT)">Core.Event#EVENT</a>
 <div>   
         <div class="w3-card-2 w3-padding-small w3-margin-top">
 
-    #number
-<a id="#(MANTIS).SkateNumber" ><strong>MANTIS.SkateNumber</strong></a>
+    
+<a id="#(MANTIS).SkateZones" ><strong>MANTIS.SkateZones</strong></a>
     
 
 
@@ -8599,6 +8629,17 @@ Have a look at the class <a href="Core.Event.html##(EVENT)">Core.Event#EVENT</a>
 
     #table
 <a id="#(MANTIS)._jammerResolverCache" ><strong>MANTIS._jammerResolverCache</strong></a>
+    
+
+
+</div>
+
+</div>   
+<div>   
+        <div class="w3-card-2 w3-padding-small w3-margin-top">
+
+    #table
+<a id="#(MANTIS)._jammerSnapshot" ><strong>MANTIS._jammerSnapshot</strong></a>
     
 
 
@@ -9018,6 +9059,61 @@ Have a look at the class <a href="Core.Event.html##(EVENT)">Core.Event#EVENT</a>
 <a id="#(MANTIS).logsamstatus" ><strong>MANTIS.logsamstatus</strong></a>
     
 <p>Log SAM status in dcs.log every cycle if true.</p>
+
+</div>
+
+</div>   
+<div>   
+        <div class="w3-card-2 w3-padding-small w3-margin-top">
+
+    #number
+<a id="#(MANTIS).maxclassic" ><strong>MANTIS.maxclassic</strong></a>
+    
+
+
+</div>
+
+</div>   
+<div>   
+        <div class="w3-card-2 w3-padding-small w3-margin-top">
+
+    #number
+<a id="#(MANTIS).maxlongrange" ><strong>MANTIS.maxlongrange</strong></a>
+    
+
+
+</div>
+
+</div>   
+<div>   
+        <div class="w3-card-2 w3-padding-small w3-margin-top">
+
+    #number
+<a id="#(MANTIS).maxmidrange" ><strong>MANTIS.maxmidrange</strong></a>
+    
+
+
+</div>
+
+</div>   
+<div>   
+        <div class="w3-card-2 w3-padding-small w3-margin-top">
+
+    #number
+<a id="#(MANTIS).maxpointdefrange" ><strong>MANTIS.maxpointdefrange</strong></a>
+    
+
+
+</div>
+
+</div>   
+<div>   
+        <div class="w3-card-2 w3-padding-small w3-margin-top">
+
+    #number
+<a id="#(MANTIS).maxshortrange" ><strong>MANTIS.maxshortrange</strong></a>
+    
+
 
 </div>
 
@@ -13137,6 +13233,55 @@ systems that cannot drive in DCS simply stay where they are (but are still held 
    <div class="w3-margin-left">
 <p>MANTIS</p>
 </div>
+    <h2><strong>Return value:</strong></h2>
+    <div class="w3-row w3-border-bottom w3-margin-left">
+      <div class="w3-half">
+        <p><a href="##(MANTIS)">#MANTIS</a>:</p>
+      </div>
+      <div class="w3-half">
+        
+<p>self</p>
+
+      </div>
+    </div>
+</div>
+
+</div>
+</div>
+
+        <div class="w3-card-2 w3-padding-small w3-margin-top">
+
+<div class="w3-theme-l2">
+<h2><a id="#(MANTIS).SetSEADRelocation" ><strong>MANTIS:SetSEADRelocation(onoff)</strong></a></h2>
+</div>
+    
+<p>Enable or disable relocation when SEAD suppression starts.</p>
+
+    
+<p>Enabled by default.
+Radar shutdown and reactivation are unchanged. This option is independent of #MANTIS.SetSAMShootAndScoot.
+Changes apply to future suppression events and leave existing movement orders in place.</p>
+
+<div id= "#Functions##SetSEADRelocation" class="w3-show w3-white">
+  <div class="w3-container w3-white" id="functiontype">
+   <h2><strong>Defined in:</strong></h2>
+   <div class="w3-margin-left">
+<p>MANTIS</p>
+</div>
+    <h2><strong>Parameter:</strong></h2>
+        <div class="w3-row w3-margin-left w3-border-bottom w3-border-l2">
+          <div class="w3-half">
+            <p>
+                #boolean
+            <strong><strong>onoff</strong></strong>
+            </p>
+          </div>
+          <div class="w3-half">
+              
+<p>Enable (true) or disable (false) relocation.</p>
+
+          </div>
+        </div>
     <h2><strong>Return value:</strong></h2>
     <div class="w3-row w3-border-bottom w3-margin-left">
       <div class="w3-half">
@@ -18404,6 +18549,17 @@ set, and drift can be detected via GetAlarmstate().</p>
         <div class="w3-card-2 w3-padding-small w3-margin-top">
 
     
+<a id="#(MANTIS).AWACS_Prefix" ><strong>MANTIS.AWACS_Prefix</strong></a>
+    
+
+
+</div>
+
+</div>   
+<div>   
+        <div class="w3-card-2 w3-padding-small w3-margin-top">
+
+    
 <a id="#(MANTIS).AcceptZonesNo" ><strong>MANTIS.AcceptZonesNo</strong></a>
     
 
@@ -18829,20 +18985,6 @@ set, and drift can be detected via GetAlarmstate().</p>
 <div>   
         <div class="w3-card-2 w3-padding-small w3-margin-top">
 
-    #boolean
-<a id="#(MANTIS).NavalPerUnit" ><strong>MANTIS.NavalPerUnit</strong></a>
-    
-
-
-    
-<p> classify &amp; switch every ship unit individually (see SetNavalPerUnit)</p>
-
-</div>
-
-</div>   
-<div>   
-        <div class="w3-card-2 w3-padding-small w3-margin-top">
-
     #number
 <a id="#(MANTIS).NavalROE" ><strong>MANTIS.NavalROE</strong></a>
     
@@ -18857,21 +18999,13 @@ set, and drift can be detected via GetAlarmstate().</p>
 <div>   
         <div class="w3-card-2 w3-padding-small w3-margin-top">
 
-    
+    #number
 <a id="#(MANTIS).NavalRedHold" ><strong>MANTIS.NavalRedHold</strong></a>
     
 
 
-</div>
-
-</div>   
-<div>   
-        <div class="w3-card-2 w3-padding-small w3-margin-top">
-
-    #boolean
-<a id="#(MANTIS).NavalSurfaceWakeup" ><strong>MANTIS.NavalSurfaceWakeup</strong></a>
     
-
+<p> seconds; minimum time a ship stays active after its last trigger (contact, surface, hit, own missile) -- see SetNavalRedHold</p>
 
 </div>
 
@@ -18901,43 +19035,69 @@ set, and drift can be detected via GetAlarmstate().</p>
 <div>   
         <div class="w3-card-2 w3-padding-small w3-margin-top">
 
+    #boolean
+<a id="#(MANTIS).SAMScoot" ><strong>MANTIS.SAMScoot</strong></a>
     
+
+
+    
+<p> shoot and scoot for mobile SAM sites, see SetSAMShootAndScoot</p>
+
+</div>
+
+</div>   
+<div>   
+        <div class="w3-card-2 w3-padding-small w3-margin-top">
+
+    #number
 <a id="#(MANTIS).SAMScootDelay" ><strong>MANTIS.SAMScootDelay</strong></a>
     
 
 
+    
+<p> seconds after the last own shot before the site moves</p>
+
 </div>
 
 </div>   
 <div>   
         <div class="w3-card-2 w3-padding-small w3-margin-top">
 
-    
+    #number
 <a id="#(MANTIS).SAMScootHold" ><strong>MANTIS.SAMScootHold</strong></a>
     
 
 
+    
+<p> seconds the site stays dark and unmanaged while moving</p>
+
 </div>
 
 </div>   
 <div>   
         <div class="w3-card-2 w3-padding-small w3-margin-top">
 
-    
+    #number
 <a id="#(MANTIS).SAMScootRadius" ><strong>MANTIS.SAMScootRadius</strong></a>
     
 
 
+    
+<p> meters</p>
+
 </div>
 
 </div>   
 <div>   
         <div class="w3-card-2 w3-padding-small w3-margin-top">
 
-    
+    #number
 <a id="#(MANTIS).SAMScootSpeed" ><strong>MANTIS.SAMScootSpeed</strong></a>
     
 
+
+    
+<p> km/h</p>
 
 </div>
 
@@ -18978,7 +19138,7 @@ set, and drift can be detected via GetAlarmstate().</p>
 <div>   
         <div class="w3-card-2 w3-padding-small w3-margin-top">
 
-    
+    #table
 <a id="#(MANTIS).SAM_Table_Long" ><strong>MANTIS.SAM_Table_Long</strong></a>
     
 
@@ -18989,7 +19149,7 @@ set, and drift can be detected via GetAlarmstate().</p>
 <div>   
         <div class="w3-card-2 w3-padding-small w3-margin-top">
 
-    
+    #table
 <a id="#(MANTIS).SAM_Table_Medium" ><strong>MANTIS.SAM_Table_Medium</strong></a>
     
 
@@ -19000,7 +19160,7 @@ set, and drift can be detected via GetAlarmstate().</p>
 <div>   
         <div class="w3-card-2 w3-padding-small w3-margin-top">
 
-    
+    #table
 <a id="#(MANTIS).SAM_Table_PointDef" ><strong>MANTIS.SAM_Table_PointDef</strong></a>
     
 
@@ -19011,7 +19171,7 @@ set, and drift can be detected via GetAlarmstate().</p>
 <div>   
         <div class="w3-card-2 w3-padding-small w3-margin-top">
 
-    
+    #table
 <a id="#(MANTIS).SAM_Table_Short" ><strong>MANTIS.SAM_Table_Short</strong></a>
     
 
@@ -19034,12 +19194,9 @@ set, and drift can be detected via GetAlarmstate().</p>
         <div class="w3-card-2 w3-padding-small w3-margin-top">
 
     #boolean
-<a id="#(MANTIS).SEADNaval" ><strong>MANTIS.SEADNaval</strong></a>
+<a id="#(MANTIS).SEADRelocation" ><strong>MANTIS.SEADRelocation</strong></a>
     
-
-
-    
-<p> ships hard-kill inbound missiles; they do not go EMCON under SEAD (see SetNavalSEAD)</p>
+<p>Move mobile SAM sites when SEAD suppression starts. Enabled by default.</p>
 
 </div>
 
@@ -19218,8 +19375,8 @@ set, and drift can be detected via GetAlarmstate().</p>
 <div>   
         <div class="w3-card-2 w3-padding-small w3-margin-top">
 
-    #number
-<a id="#(MANTIS).SkateNumber" ><strong>MANTIS.SkateNumber</strong></a>
+    
+<a id="#(MANTIS).SkateZones" ><strong>MANTIS.SkateZones</strong></a>
     
 
 
@@ -19400,6 +19557,17 @@ set, and drift can be detected via GetAlarmstate().</p>
 
     #table
 <a id="#(MANTIS)._jammerResolverCache" ><strong>MANTIS._jammerResolverCache</strong></a>
+    
+
+
+</div>
+
+</div>   
+<div>   
+        <div class="w3-card-2 w3-padding-small w3-margin-top">
+
+    #table
+<a id="#(MANTIS)._jammerSnapshot" ><strong>MANTIS._jammerSnapshot</strong></a>
     
 
 
@@ -19819,6 +19987,61 @@ set, and drift can be detected via GetAlarmstate().</p>
 <a id="#(MANTIS).logsamstatus" ><strong>MANTIS.logsamstatus</strong></a>
     
 <p>Log SAM status in dcs.log every cycle if true.</p>
+
+</div>
+
+</div>   
+<div>   
+        <div class="w3-card-2 w3-padding-small w3-margin-top">
+
+    #number
+<a id="#(MANTIS).maxclassic" ><strong>MANTIS.maxclassic</strong></a>
+    
+
+
+</div>
+
+</div>   
+<div>   
+        <div class="w3-card-2 w3-padding-small w3-margin-top">
+
+    #number
+<a id="#(MANTIS).maxlongrange" ><strong>MANTIS.maxlongrange</strong></a>
+    
+
+
+</div>
+
+</div>   
+<div>   
+        <div class="w3-card-2 w3-padding-small w3-margin-top">
+
+    #number
+<a id="#(MANTIS).maxmidrange" ><strong>MANTIS.maxmidrange</strong></a>
+    
+
+
+</div>
+
+</div>   
+<div>   
+        <div class="w3-card-2 w3-padding-small w3-margin-top">
+
+    #number
+<a id="#(MANTIS).maxpointdefrange" ><strong>MANTIS.maxpointdefrange</strong></a>
+    
+
+
+</div>
+
+</div>   
+<div>   
+        <div class="w3-card-2 w3-padding-small w3-margin-top">
+
+    #number
+<a id="#(MANTIS).maxshortrange" ><strong>MANTIS.maxshortrange</strong></a>
+    
+
 
 </div>
 
@@ -21727,6 +21950,17 @@ set, and drift can be detected via GetAlarmstate().</p>
         <div class="w3-card-2 w3-padding-small w3-margin-top">
 
     
+<a id="#(MANTIS).AWACS_Prefix" ><strong>MANTIS.AWACS_Prefix</strong></a>
+    
+
+
+</div>
+
+</div>   
+<div>   
+        <div class="w3-card-2 w3-padding-small w3-margin-top">
+
+    
 <a id="#(MANTIS).AcceptZonesNo" ><strong>MANTIS.AcceptZonesNo</strong></a>
     
 
@@ -22152,20 +22386,6 @@ set, and drift can be detected via GetAlarmstate().</p>
 <div>   
         <div class="w3-card-2 w3-padding-small w3-margin-top">
 
-    #boolean
-<a id="#(MANTIS).NavalPerUnit" ><strong>MANTIS.NavalPerUnit</strong></a>
-    
-
-
-    
-<p> classify &amp; switch every ship unit individually (see SetNavalPerUnit)</p>
-
-</div>
-
-</div>   
-<div>   
-        <div class="w3-card-2 w3-padding-small w3-margin-top">
-
     #number
 <a id="#(MANTIS).NavalROE" ><strong>MANTIS.NavalROE</strong></a>
     
@@ -22180,21 +22400,13 @@ set, and drift can be detected via GetAlarmstate().</p>
 <div>   
         <div class="w3-card-2 w3-padding-small w3-margin-top">
 
-    
+    #number
 <a id="#(MANTIS).NavalRedHold" ><strong>MANTIS.NavalRedHold</strong></a>
     
 
 
-</div>
-
-</div>   
-<div>   
-        <div class="w3-card-2 w3-padding-small w3-margin-top">
-
-    #boolean
-<a id="#(MANTIS).NavalSurfaceWakeup" ><strong>MANTIS.NavalSurfaceWakeup</strong></a>
     
-
+<p> seconds; minimum time a ship stays active after its last trigger (contact, surface, hit, own missile) -- see SetNavalRedHold</p>
 
 </div>
 
@@ -22224,43 +22436,69 @@ set, and drift can be detected via GetAlarmstate().</p>
 <div>   
         <div class="w3-card-2 w3-padding-small w3-margin-top">
 
+    #boolean
+<a id="#(MANTIS).SAMScoot" ><strong>MANTIS.SAMScoot</strong></a>
     
+
+
+    
+<p> shoot and scoot for mobile SAM sites, see SetSAMShootAndScoot</p>
+
+</div>
+
+</div>   
+<div>   
+        <div class="w3-card-2 w3-padding-small w3-margin-top">
+
+    #number
 <a id="#(MANTIS).SAMScootDelay" ><strong>MANTIS.SAMScootDelay</strong></a>
     
 
 
+    
+<p> seconds after the last own shot before the site moves</p>
+
 </div>
 
 </div>   
 <div>   
         <div class="w3-card-2 w3-padding-small w3-margin-top">
 
-    
+    #number
 <a id="#(MANTIS).SAMScootHold" ><strong>MANTIS.SAMScootHold</strong></a>
     
 
 
+    
+<p> seconds the site stays dark and unmanaged while moving</p>
+
 </div>
 
 </div>   
 <div>   
         <div class="w3-card-2 w3-padding-small w3-margin-top">
 
-    
+    #number
 <a id="#(MANTIS).SAMScootRadius" ><strong>MANTIS.SAMScootRadius</strong></a>
     
 
 
+    
+<p> meters</p>
+
 </div>
 
 </div>   
 <div>   
         <div class="w3-card-2 w3-padding-small w3-margin-top">
 
-    
+    #number
 <a id="#(MANTIS).SAMScootSpeed" ><strong>MANTIS.SAMScootSpeed</strong></a>
     
 
+
+    
+<p> km/h</p>
 
 </div>
 
@@ -22301,7 +22539,7 @@ set, and drift can be detected via GetAlarmstate().</p>
 <div>   
         <div class="w3-card-2 w3-padding-small w3-margin-top">
 
-    
+    #table
 <a id="#(MANTIS).SAM_Table_Long" ><strong>MANTIS.SAM_Table_Long</strong></a>
     
 
@@ -22312,7 +22550,7 @@ set, and drift can be detected via GetAlarmstate().</p>
 <div>   
         <div class="w3-card-2 w3-padding-small w3-margin-top">
 
-    
+    #table
 <a id="#(MANTIS).SAM_Table_Medium" ><strong>MANTIS.SAM_Table_Medium</strong></a>
     
 
@@ -22323,7 +22561,7 @@ set, and drift can be detected via GetAlarmstate().</p>
 <div>   
         <div class="w3-card-2 w3-padding-small w3-margin-top">
 
-    
+    #table
 <a id="#(MANTIS).SAM_Table_PointDef" ><strong>MANTIS.SAM_Table_PointDef</strong></a>
     
 
@@ -22334,7 +22572,7 @@ set, and drift can be detected via GetAlarmstate().</p>
 <div>   
         <div class="w3-card-2 w3-padding-small w3-margin-top">
 
-    
+    #table
 <a id="#(MANTIS).SAM_Table_Short" ><strong>MANTIS.SAM_Table_Short</strong></a>
     
 
@@ -22357,12 +22595,9 @@ set, and drift can be detected via GetAlarmstate().</p>
         <div class="w3-card-2 w3-padding-small w3-margin-top">
 
     #boolean
-<a id="#(MANTIS).SEADNaval" ><strong>MANTIS.SEADNaval</strong></a>
+<a id="#(MANTIS).SEADRelocation" ><strong>MANTIS.SEADRelocation</strong></a>
     
-
-
-    
-<p> ships hard-kill inbound missiles; they do not go EMCON under SEAD (see SetNavalSEAD)</p>
+<p>Move mobile SAM sites when SEAD suppression starts. Enabled by default.</p>
 
 </div>
 
@@ -22541,8 +22776,8 @@ set, and drift can be detected via GetAlarmstate().</p>
 <div>   
         <div class="w3-card-2 w3-padding-small w3-margin-top">
 
-    #number
-<a id="#(MANTIS).SkateNumber" ><strong>MANTIS.SkateNumber</strong></a>
+    
+<a id="#(MANTIS).SkateZones" ><strong>MANTIS.SkateZones</strong></a>
     
 
 
@@ -22723,6 +22958,17 @@ set, and drift can be detected via GetAlarmstate().</p>
 
     #table
 <a id="#(MANTIS)._jammerResolverCache" ><strong>MANTIS._jammerResolverCache</strong></a>
+    
+
+
+</div>
+
+</div>   
+<div>   
+        <div class="w3-card-2 w3-padding-small w3-margin-top">
+
+    #table
+<a id="#(MANTIS)._jammerSnapshot" ><strong>MANTIS._jammerSnapshot</strong></a>
     
 
 
@@ -23142,6 +23388,61 @@ set, and drift can be detected via GetAlarmstate().</p>
 <a id="#(MANTIS).logsamstatus" ><strong>MANTIS.logsamstatus</strong></a>
     
 <p>Log SAM status in dcs.log every cycle if true.</p>
+
+</div>
+
+</div>   
+<div>   
+        <div class="w3-card-2 w3-padding-small w3-margin-top">
+
+    #number
+<a id="#(MANTIS).maxclassic" ><strong>MANTIS.maxclassic</strong></a>
+    
+
+
+</div>
+
+</div>   
+<div>   
+        <div class="w3-card-2 w3-padding-small w3-margin-top">
+
+    #number
+<a id="#(MANTIS).maxlongrange" ><strong>MANTIS.maxlongrange</strong></a>
+    
+
+
+</div>
+
+</div>   
+<div>   
+        <div class="w3-card-2 w3-padding-small w3-margin-top">
+
+    #number
+<a id="#(MANTIS).maxmidrange" ><strong>MANTIS.maxmidrange</strong></a>
+    
+
+
+</div>
+
+</div>   
+<div>   
+        <div class="w3-card-2 w3-padding-small w3-margin-top">
+
+    #number
+<a id="#(MANTIS).maxpointdefrange" ><strong>MANTIS.maxpointdefrange</strong></a>
+    
+
+
+</div>
+
+</div>   
+<div>   
+        <div class="w3-card-2 w3-padding-small w3-margin-top">
+
+    #number
+<a id="#(MANTIS).maxshortrange" ><strong>MANTIS.maxshortrange</strong></a>
+    
+
 
 </div>
 
