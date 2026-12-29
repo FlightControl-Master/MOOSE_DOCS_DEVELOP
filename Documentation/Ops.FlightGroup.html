@@ -1274,6 +1274,17 @@
      <div class="w3-col s12 m6 l4">
        <div class="w3-card-4 w3-white w3-margin-16">
          <div class="w3-display-container w3-text-white w3-text-shadow">
+           <img src= "../Images/Core_Radio.JPG" alt="Image">
+           <div class="w3-display-bottommiddle" style="word-break:break-word;"><h2><strong><a href="Sound.VoiceControl.html">Sound.VoiceControl</a></strong></h2></div>
+         </div>
+         <div class="w3-container w3-padding w3-white picturebox" style="word-break:break-word;"><p>
+<p><strong>Sound</strong> - Voice control: call AWACS, FLIGHTCONTROL and AIRBOSS by radio instead of the F10 menu.</p>
+</p></div>
+       </div>         
+     </div>
+     <div class="w3-col s12 m6 l4">
+       <div class="w3-card-4 w3-white w3-margin-16">
+         <div class="w3-display-container w3-text-white w3-text-shadow">
            <img src= "../Images/MOOSE.JPG" alt="Image">
            <div class="w3-display-bottommiddle" style="word-break:break-word;"><h2><strong><a href="Utilities.Enums.html">Utilities.Enums</a></strong></h2></div>
          </div>
@@ -3445,12 +3456,6 @@ helo:__LandAt(60, Coordinate, 5*60)
 </td>
           </tr>
           <tr class="w3-border">
-            <td class="name w3-half w3-container" style="word-wrap: break-word"><p><a href="##(FLIGHTGROUP).EPLRS">FLIGHTGROUP.EPLRS</a></p></td>
-            <td class="summary w3-half w3-container" style="word-wrap: break-word">
-
-</td>
-          </tr>
-          <tr class="w3-border">
             <td class="name w3-half w3-container" style="word-wrap: break-word"><p><a href="##(FLIGHTGROUP).ElementStatus">FLIGHTGROUP.ElementStatus</a></p></td>
             <td class="summary w3-half w3-container" style="word-wrap: break-word">
 
@@ -3517,7 +3522,7 @@ helo:__LandAt(60, Coordinate, 5*60)
 </td>
           </tr>
           <tr class="w3-border">
-            <td class="name w3-half w3-container" style="word-wrap: break-word"><p><a href="##(FLIGHTGROUP).GetCallsignName">FLIGHTGROUP:GetCallsignName(ShortCallsign, Keepnumber, CallsignTranslations)</a></p></td>
+            <td class="name w3-half w3-container" style="word-wrap: break-word"><p><a href="##(FLIGHTGROUP).GetCallsignName">FLIGHTGROUP:GetCallsignName(ShortCallsign, Keepnumber, CallsignTranslations, CustomFunction, ...)</a></p></td>
             <td class="summary w3-half w3-container" style="word-wrap: break-word">
 <p>Get callsign of the first element alive.</p>
 </td>
@@ -8124,6 +8129,9 @@ Have a look at the class <a href="Core.Event.html##(EVENT)">Core.Event#EVENT</a>
     
 
 
+    
+<p> Set the destination base.</p>
+
 </div>
 
 </div>   
@@ -8306,6 +8314,17 @@ Have a look at the class <a href="Core.Event.html##(EVENT)">Core.Event#EVENT</a>
 
     #boolean
 <a id="#(FLIGHTGROUP).isHoldingAtHoldingPoint" ><strong>FLIGHTGROUP.isHoldingAtHoldingPoint</strong></a>
+    
+
+
+</div>
+
+</div>   
+<div>   
+        <div class="w3-card-2 w3-padding-small w3-margin-top">
+
+    
+<a id="#(FLIGHTGROUP).isLandingAtAirbase" ><strong>FLIGHTGROUP.isLandingAtAirbase</strong></a>
     
 
 
@@ -18976,6 +18995,9 @@ Here we only check if stuck whilst taxiing.</p>
     
 
 
+    
+<p> Set the destination base.</p>
+
 </div>
 
 </div>   
@@ -19158,6 +19180,17 @@ Here we only check if stuck whilst taxiing.</p>
 
     #boolean
 <a id="#(FLIGHTGROUP).isHoldingAtHoldingPoint" ><strong>FLIGHTGROUP.isHoldingAtHoldingPoint</strong></a>
+    
+
+
+</div>
+
+</div>   
+<div>   
+        <div class="w3-card-2 w3-padding-small w3-margin-top">
+
+    
+<a id="#(FLIGHTGROUP).isLandingAtAirbase" ><strong>FLIGHTGROUP.isLandingAtAirbase</strong></a>
     
 
 
@@ -21176,7 +21209,7 @@ If this group belongs to an AIRWING, BRIGADE or FLEET, it will be added to the w
         <div class="w3-card-2 w3-padding-small w3-margin-top">
 
 <div class="w3-theme-l2">
-<h2><a id="#(FLIGHTGROUP).GetCallsignName" ><strong>FLIGHTGROUP:GetCallsignName(ShortCallsign, Keepnumber, CallsignTranslations)</strong></a></h2>
+<h2><a id="#(FLIGHTGROUP).GetCallsignName" ><strong>FLIGHTGROUP:GetCallsignName(ShortCallsign, Keepnumber, CallsignTranslations, CustomFunction, ...)</strong></a></h2>
 </div>
     
 <p>Get callsign of the first element alive.</p>
@@ -21224,6 +21257,32 @@ If this group belongs to an AIRWING, BRIGADE or FLEET, it will be added to the w
           <div class="w3-half">
               
 <p>(optional) Translation table between callsigns</p>
+
+          </div>
+        </div>
+        <div class="w3-row w3-margin-left w3-border-bottom w3-border-l2">
+          <div class="w3-half">
+            <p>
+                <a href="##(func)">#func</a>
+            <strong><strong>CustomFunction</strong></strong>
+            </p>
+          </div>
+          <div class="w3-half">
+              
+<p>(Optional) For player names only(!). If given, this function will return the callsign. Needs to take the groupname and the playername as first arguments.</p>
+
+          </div>
+        </div>
+        <div class="w3-row w3-margin-left w3-border-bottom w3-border-l2">
+          <div class="w3-half">
+            <p>
+                <a href="##(arg)">#arg</a>
+            <strong><strong>...</strong></strong>
+            </p>
+          </div>
+          <div class="w3-half">
+              
+<p>(Optional) Comma separated arguments to add to the CustomFunction call after groupname and playername.</p>
 
           </div>
         </div>
@@ -40004,6 +40063,9 @@ Before, enroute tasks were inserted into the passed combo task (e.g. the mission
     
 
 
+    
+<p> Set the destination base.</p>
+
 </div>
 
 </div>   
@@ -40186,6 +40248,17 @@ Before, enroute tasks were inserted into the passed combo task (e.g. the mission
 
     #boolean
 <a id="#(FLIGHTGROUP).isHoldingAtHoldingPoint" ><strong>FLIGHTGROUP.isHoldingAtHoldingPoint</strong></a>
+    
+
+
+</div>
+
+</div>   
+<div>   
+        <div class="w3-card-2 w3-padding-small w3-margin-top">
+
+    
+<a id="#(FLIGHTGROUP).isLandingAtAirbase" ><strong>FLIGHTGROUP.isLandingAtAirbase</strong></a>
     
 
 
@@ -42470,6 +42543,9 @@ Before, enroute tasks were inserted into the passed combo task (e.g. the mission
     
 
 
+    
+<p> Set the destination base.</p>
+
 </div>
 
 </div>   
@@ -42652,6 +42728,17 @@ Before, enroute tasks were inserted into the passed combo task (e.g. the mission
 
     #boolean
 <a id="#(FLIGHTGROUP).isHoldingAtHoldingPoint" ><strong>FLIGHTGROUP.isHoldingAtHoldingPoint</strong></a>
+    
+
+
+</div>
+
+</div>   
+<div>   
+        <div class="w3-card-2 w3-padding-small w3-margin-top">
+
+    
+<a id="#(FLIGHTGROUP).isLandingAtAirbase" ><strong>FLIGHTGROUP.isLandingAtAirbase</strong></a>
     
 
 
