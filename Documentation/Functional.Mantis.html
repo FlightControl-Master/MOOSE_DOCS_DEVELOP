@@ -1278,7 +1278,7 @@
            <div class="w3-display-bottommiddle" style="word-break:break-word;"><h2><strong><a href="Sound.VoiceControl.html">Sound.VoiceControl</a></strong></h2></div>
          </div>
          <div class="w3-container w3-padding w3-white picturebox" style="word-break:break-word;"><p>
-<p><strong>Sound</strong> - Voice control: call AWACS, FLIGHTCONTROL and AIRBOSS by radio instead of the F10 menu.</p>
+<p><strong>Sound</strong> - Voice control: call AWACS, FLIGHTCONTROL and AIRBOSS by radio, and CTLD and CSAR on the intercom, instead of the F10 menu.</p>
 </p></div>
        </div>         
      </div>
@@ -2205,12 +2205,6 @@ Note that with INTEL/DLINK detection an air contact counts for <code>DLinkCacheT
             <td class="name w3-half w3-container" style="word-wrap: break-word"><p><a href="##(MANTIS).GetJammedSAMs">MANTIS:GetJammedSAMs()</a></p></td>
             <td class="summary w3-half w3-container" style="word-wrap: break-word">
 <p>Get table of currently jammed SAM group names.</p>
-</td>
-          </tr>
-          <tr class="w3-border">
-            <td class="name w3-half w3-container" style="word-wrap: break-word"><p><a href="##(MANTIS).Groupset">MANTIS.Groupset</a></p></td>
-            <td class="summary w3-half w3-container" style="word-wrap: break-word">
-
 </td>
           </tr>
           <tr class="w3-border">
@@ -7659,17 +7653,6 @@ Have a look at the class <a href="Core.Event.html##(EVENT)">Core.Event#EVENT</a>
         <div class="w3-card-2 w3-padding-small w3-margin-top">
 
     
-<a id="#(MANTIS).AWACS_Prefix" ><strong>MANTIS.AWACS_Prefix</strong></a>
-    
-
-
-</div>
-
-</div>   
-<div>   
-        <div class="w3-card-2 w3-padding-small w3-margin-top">
-
-    
 <a id="#(MANTIS).AcceptZonesNo" ><strong>MANTIS.AcceptZonesNo</strong></a>
     
 
@@ -7768,10 +7751,13 @@ Have a look at the class <a href="Core.Event.html##(EVENT)">Core.Event#EVENT</a>
 <div>   
         <div class="w3-card-2 w3-padding-small w3-margin-top">
 
-    
+    #number
 <a id="#(MANTIS).DecoyHold" ><strong>MANTIS.DecoyHold</strong></a>
     
 
+
+    
+<p> seconds a decoy keeps radiating after its protected site went dark or was attacked by ARMs</p>
 
 </div>
 
@@ -7871,17 +7857,6 @@ Have a look at the class <a href="Core.Event.html##(EVENT)">Core.Event#EVENT</a>
 <a id="#(MANTIS).FilterZones" ><strong>MANTIS.FilterZones</strong></a>
     
 <p>Table of Core.Zone#ZONE Zones Consider SAM groups in this zone(s) only for this MANTIS instance, must be handed as #table of Zone objects.</p>
-
-</div>
-
-</div>   
-<div>   
-        <div class="w3-card-2 w3-padding-small w3-margin-top">
-
-    
-<a id="#(MANTIS).Groupset" ><strong>MANTIS.Groupset</strong></a>
-    
-
 
 </div>
 
@@ -8037,17 +8012,6 @@ Have a look at the class <a href="Core.Event.html##(EVENT)">Core.Event#EVENT</a>
 
     
 <a id="#(MANTIS).NavalRedHold" ><strong>MANTIS.NavalRedHold</strong></a>
-    
-
-
-</div>
-
-</div>   
-<div>   
-        <div class="w3-card-2 w3-padding-small w3-margin-top">
-
-    #boolean
-<a id="#(MANTIS).NavalSurfaceWakeup" ><strong>MANTIS.NavalSurfaceWakeup</strong></a>
     
 
 
@@ -8502,17 +8466,6 @@ Have a look at the class <a href="Core.Event.html##(EVENT)">Core.Event#EVENT</a>
 
     
 <p> [group name] = {radius=, alwayson=}, see AddDecoyGroup</p>
-
-</div>
-
-</div>   
-<div>   
-        <div class="w3-card-2 w3-padding-small w3-margin-top">
-
-    #table
-<a id="#(MANTIS)._jammedSAMs" ><strong>MANTIS._jammedSAMs</strong></a>
-    
-
 
 </div>
 
@@ -18606,17 +18559,6 @@ autonomy (going RED outside EWR coverage, e.g.</p>
         <div class="w3-card-2 w3-padding-small w3-margin-top">
 
     
-<a id="#(MANTIS).AWACS_Prefix" ><strong>MANTIS.AWACS_Prefix</strong></a>
-    
-
-
-</div>
-
-</div>   
-<div>   
-        <div class="w3-card-2 w3-padding-small w3-margin-top">
-
-    
 <a id="#(MANTIS).AcceptZonesNo" ><strong>MANTIS.AcceptZonesNo</strong></a>
     
 
@@ -18715,10 +18657,13 @@ autonomy (going RED outside EWR coverage, e.g.</p>
 <div>   
         <div class="w3-card-2 w3-padding-small w3-margin-top">
 
-    
+    #number
 <a id="#(MANTIS).DecoyHold" ><strong>MANTIS.DecoyHold</strong></a>
     
 
+
+    
+<p> seconds a decoy keeps radiating after its protected site went dark or was attacked by ARMs</p>
 
 </div>
 
@@ -18818,17 +18763,6 @@ autonomy (going RED outside EWR coverage, e.g.</p>
 <a id="#(MANTIS).FilterZones" ><strong>MANTIS.FilterZones</strong></a>
     
 <p>Table of Core.Zone#ZONE Zones Consider SAM groups in this zone(s) only for this MANTIS instance, must be handed as #table of Zone objects.</p>
-
-</div>
-
-</div>   
-<div>   
-        <div class="w3-card-2 w3-padding-small w3-margin-top">
-
-    
-<a id="#(MANTIS).Groupset" ><strong>MANTIS.Groupset</strong></a>
-    
-
 
 </div>
 
@@ -18984,17 +18918,6 @@ autonomy (going RED outside EWR coverage, e.g.</p>
 
     
 <a id="#(MANTIS).NavalRedHold" ><strong>MANTIS.NavalRedHold</strong></a>
-    
-
-
-</div>
-
-</div>   
-<div>   
-        <div class="w3-card-2 w3-padding-small w3-margin-top">
-
-    #boolean
-<a id="#(MANTIS).NavalSurfaceWakeup" ><strong>MANTIS.NavalSurfaceWakeup</strong></a>
     
 
 
@@ -19449,17 +19372,6 @@ autonomy (going RED outside EWR coverage, e.g.</p>
 
     
 <p> [group name] = {radius=, alwayson=}, see AddDecoyGroup</p>
-
-</div>
-
-</div>   
-<div>   
-        <div class="w3-card-2 w3-padding-small w3-margin-top">
-
-    #table
-<a id="#(MANTIS)._jammedSAMs" ><strong>MANTIS._jammedSAMs</strong></a>
-    
-
 
 </div>
 
@@ -21806,17 +21718,6 @@ autonomy (going RED outside EWR coverage, e.g.</p>
         <div class="w3-card-2 w3-padding-small w3-margin-top">
 
     
-<a id="#(MANTIS).AWACS_Prefix" ><strong>MANTIS.AWACS_Prefix</strong></a>
-    
-
-
-</div>
-
-</div>   
-<div>   
-        <div class="w3-card-2 w3-padding-small w3-margin-top">
-
-    
 <a id="#(MANTIS).AcceptZonesNo" ><strong>MANTIS.AcceptZonesNo</strong></a>
     
 
@@ -21915,10 +21816,13 @@ autonomy (going RED outside EWR coverage, e.g.</p>
 <div>   
         <div class="w3-card-2 w3-padding-small w3-margin-top">
 
-    
+    #number
 <a id="#(MANTIS).DecoyHold" ><strong>MANTIS.DecoyHold</strong></a>
     
 
+
+    
+<p> seconds a decoy keeps radiating after its protected site went dark or was attacked by ARMs</p>
 
 </div>
 
@@ -22018,17 +21922,6 @@ autonomy (going RED outside EWR coverage, e.g.</p>
 <a id="#(MANTIS).FilterZones" ><strong>MANTIS.FilterZones</strong></a>
     
 <p>Table of Core.Zone#ZONE Zones Consider SAM groups in this zone(s) only for this MANTIS instance, must be handed as #table of Zone objects.</p>
-
-</div>
-
-</div>   
-<div>   
-        <div class="w3-card-2 w3-padding-small w3-margin-top">
-
-    
-<a id="#(MANTIS).Groupset" ><strong>MANTIS.Groupset</strong></a>
-    
-
 
 </div>
 
@@ -22184,17 +22077,6 @@ autonomy (going RED outside EWR coverage, e.g.</p>
 
     
 <a id="#(MANTIS).NavalRedHold" ><strong>MANTIS.NavalRedHold</strong></a>
-    
-
-
-</div>
-
-</div>   
-<div>   
-        <div class="w3-card-2 w3-padding-small w3-margin-top">
-
-    #boolean
-<a id="#(MANTIS).NavalSurfaceWakeup" ><strong>MANTIS.NavalSurfaceWakeup</strong></a>
     
 
 
@@ -22649,17 +22531,6 @@ autonomy (going RED outside EWR coverage, e.g.</p>
 
     
 <p> [group name] = {radius=, alwayson=}, see AddDecoyGroup</p>
-
-</div>
-
-</div>   
-<div>   
-        <div class="w3-card-2 w3-padding-small w3-margin-top">
-
-    #table
-<a id="#(MANTIS)._jammedSAMs" ><strong>MANTIS._jammedSAMs</strong></a>
-    
-
 
 </div>
 
