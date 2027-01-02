@@ -7636,10 +7636,27 @@ Have a look at the class <a href="Core.Event.html##(EVENT)">Core.Event#EVENT</a>
 <div>   
         <div class="w3-card-2 w3-padding-small w3-margin-top">
 
-    
+    #number
 <a id="#(MANTIS).ARMLayerRadius" ><strong>MANTIS.ARMLayerRadius</strong></a>
     
 
+
+    
+<p> meters</p>
+
+</div>
+
+</div>   
+<div>   
+        <div class="w3-card-2 w3-padding-small w3-margin-top">
+
+    #boolean
+<a id="#(MANTIS).ARMLayered" ><strong>MANTIS.ARMLayered</strong></a>
+    
+
+
+    
+<p> layered ARM defense, see SetARMLayeredDefense</p>
 
 </div>
 
@@ -7651,6 +7668,17 @@ Have a look at the class <a href="Core.Event.html##(EVENT)">Core.Event#EVENT</a>
 <a id="#(MANTIS).AWACS_Detection" ><strong>MANTIS.AWACS_Detection</strong></a>
     
 <p>The #DETECTION_AREAS object for AWACS</p>
+
+</div>
+
+</div>   
+<div>   
+        <div class="w3-card-2 w3-padding-small w3-margin-top">
+
+    #table
+<a id="#(MANTIS).AcceptZones" ><strong>MANTIS.AcceptZones</strong></a>
+    
+
 
 </div>
 
@@ -7704,6 +7732,17 @@ Have a look at the class <a href="Core.Event.html##(EVENT)">Core.Event#EVENT</a>
 
     #string
 <a id="#(MANTIS).ClassName" ><strong>MANTIS.ClassName</strong></a>
+    
+
+
+</div>
+
+</div>   
+<div>   
+        <div class="w3-card-2 w3-padding-small w3-margin-top">
+
+    #table
+<a id="#(MANTIS).ConflictZones" ><strong>MANTIS.ConflictZones</strong></a>
     
 
 
@@ -7790,17 +7829,6 @@ Have a look at the class <a href="Core.Event.html##(EVENT)">Core.Event#EVENT</a>
 <div>   
         <div class="w3-card-2 w3-padding-small w3-margin-top">
 
-    
-<a id="#(MANTIS).DetectAccousticPlayersOnly" ><strong>MANTIS.DetectAccousticPlayersOnly</strong></a>
-    
-
-
-</div>
-
-</div>   
-<div>   
-        <div class="w3-card-2 w3-padding-small w3-margin-top">
-
     #number
 <a id="#(MANTIS).DetectAccousticRadius" ><strong>MANTIS.DetectAccousticRadius</strong></a>
     
@@ -7823,10 +7851,13 @@ Have a look at the class <a href="Core.Event.html##(EVENT)">Core.Event#EVENT</a>
 <div>   
         <div class="w3-card-2 w3-padding-small w3-margin-top">
 
-    
+    #number
 <a id="#(MANTIS).EWRAntennaHeight" ><strong>MANTIS.EWRAntennaHeight</strong></a>
     
 
+
+    
+<p> meters above ground; land EWR antenna height used for the radar-horizon calculation</p>
 
 </div>
 
@@ -7955,43 +7986,97 @@ Have a look at the class <a href="Core.Event.html##(EVENT)">Core.Event#EVENT</a>
 <div>   
         <div class="w3-card-2 w3-padding-small w3-margin-top">
 
-    
+    #number
 <a id="#(MANTIS).NavalAntennaHeight" ><strong>MANTIS.NavalAntennaHeight</strong></a>
     
 
 
+    
+<p> meters; ship search-radar height used for the radar-horizon calculation</p>
+
 </div>
 
 </div>   
 <div>   
         <div class="w3-card-2 w3-padding-small w3-margin-top">
 
+    #boolean
+<a id="#(MANTIS).NavalAutonomy" ><strong>MANTIS.NavalAutonomy</strong></a>
     
+
+
+    
+<p> ship groups outside EWR radar coverage go alarm RED and search autonomously (see SetNavalAutonomy)</p>
+
+</div>
+
+</div>   
+<div>   
+        <div class="w3-card-2 w3-padding-small w3-margin-top">
+
+    #number
+<a id="#(MANTIS).NavalAutonomyRadius" ><strong>MANTIS.NavalAutonomyRadius</strong></a>
+    
+
+
+    
+<p> meters; a ship group within this distance of an alive EWR group counts as covered</p>
+
+</div>
+
+</div>   
+<div>   
+        <div class="w3-card-2 w3-padding-small w3-margin-top">
+
+    #boolean
+<a id="#(MANTIS).NavalMissileDefense" ><strong>MANTIS.NavalMissileDefense</strong></a>
+    
+
+
+    
+<p> ships wake up for inbound enemy missiles even if the launcher was never inside their radius (see SetNavalMissileDefense)</p>
+
+</div>
+
+</div>   
+<div>   
+        <div class="w3-card-2 w3-padding-small w3-margin-top">
+
+    #number
 <a id="#(MANTIS).NavalMissileHold" ><strong>MANTIS.NavalMissileHold</strong></a>
     
 
 
+    
+<p> seconds; a ship stays active this long after the last missile alert</p>
+
 </div>
 
 </div>   
 <div>   
         <div class="w3-card-2 w3-padding-small w3-margin-top">
 
-    
+    #number
 <a id="#(MANTIS).NavalMissileLead" ><strong>MANTIS.NavalMissileLead</strong></a>
     
 
 
+    
+<p> seconds; wake a ship when a tracked missile is predicted to reach it within this time</p>
+
 </div>
 
 </div>   
 <div>   
         <div class="w3-card-2 w3-padding-small w3-margin-top">
 
-    
+    #string
 <a id="#(MANTIS).NavalMissileMode" ><strong>MANTIS.NavalMissileMode</strong></a>
     
 
+
+    
+<p> "SENSOR" = wake only once a plausible sensor could see the missile; "CUED" = launch cueing, no sensor check (see SetNavalMissileSensorMode)</p>
 
 </div>
 
@@ -8014,9 +8099,12 @@ Have a look at the class <a href="Core.Event.html##(EVENT)">Core.Event#EVENT</a>
         <div class="w3-card-2 w3-padding-small w3-margin-top">
 
     #boolean
-<a id="#(MANTIS).NavalROE" ><strong>MANTIS.NavalROE</strong></a>
+<a id="#(MANTIS).NavalPerUnit" ><strong>MANTIS.NavalPerUnit</strong></a>
     
 
+
+    
+<p> classify &amp; switch every ship unit individually (see SetNavalPerUnit)</p>
 
 </div>
 
@@ -8024,10 +8112,27 @@ Have a look at the class <a href="Core.Event.html##(EVENT)">Core.Event#EVENT</a>
 <div>   
         <div class="w3-card-2 w3-padding-small w3-margin-top">
 
+    #number
+<a id="#(MANTIS).NavalROE" ><strong>MANTIS.NavalROE</strong></a>
     
+
+
+    
+<p> ENUMS.ROE.OpenFire; ROE MANTIS gives managed NAVYGROUPs (false = do not touch ROE) -- see SetNavalROE</p>
+
+</div>
+
+</div>   
+<div>   
+        <div class="w3-card-2 w3-padding-small w3-margin-top">
+
+    #number
 <a id="#(MANTIS).NavalRedHold" ><strong>MANTIS.NavalRedHold</strong></a>
     
 
+
+    
+<p> seconds; minimum time a ship stays active after its last trigger (contact, surface, hit, own missile) -- see SetNavalRedHold</p>
 
 </div>
 
@@ -8048,6 +8153,17 @@ Have a look at the class <a href="Core.Event.html##(EVENT)">Core.Event#EVENT</a>
 
     #boolean
 <a id="#(MANTIS).NavalThreatSet" ><strong>MANTIS.NavalThreatSet</strong></a>
+    
+
+
+</div>
+
+</div>   
+<div>   
+        <div class="w3-card-2 w3-padding-small w3-margin-top">
+
+    #table
+<a id="#(MANTIS).RejectZones" ><strong>MANTIS.RejectZones</strong></a>
     
 
 
@@ -8193,6 +8309,20 @@ Have a look at the class <a href="Core.Event.html##(EVENT)">Core.Event#EVENT</a>
 <a id="#(MANTIS).SAM_Templates_Prefix" ><strong>MANTIS.SAM_Templates_Prefix</strong></a>
     
 <p>Prefix to build the #SET_GROUP for SAM sites</p>
+
+</div>
+
+</div>   
+<div>   
+        <div class="w3-card-2 w3-padding-small w3-margin-top">
+
+    #boolean
+<a id="#(MANTIS).SEADNaval" ><strong>MANTIS.SEADNaval</strong></a>
+    
+
+
+    
+<p> ships hard-kill inbound missiles; they do not go EMCON under SEAD (see SetNavalSEAD)</p>
 
 </div>
 
@@ -8382,8 +8512,8 @@ Have a look at the class <a href="Core.Event.html##(EVENT)">Core.Event#EVENT</a>
 <div>   
         <div class="w3-card-2 w3-padding-small w3-margin-top">
 
-    
-<a id="#(MANTIS).SkateZones" ><strong>MANTIS.SkateZones</strong></a>
+    #number
+<a id="#(MANTIS).SkateNumber" ><strong>MANTIS.SkateNumber</strong></a>
     
 
 
@@ -8474,6 +8604,20 @@ Have a look at the class <a href="Core.Event.html##(EVENT)">Core.Event#EVENT</a>
         <div class="w3-card-2 w3-padding-small w3-margin-top">
 
     #table
+<a id="#(MANTIS)._armDefenseUntil" ><strong>MANTIS._armDefenseUntil</strong></a>
+    
+
+
+    
+<p> [group name] = mission time until which an ARM escort stays active</p>
+
+</div>
+
+</div>   
+<div>   
+        <div class="w3-card-2 w3-padding-small w3-margin-top">
+
+    #table
 <a id="#(MANTIS)._decoyUntil" ><strong>MANTIS._decoyUntil</strong></a>
     
 
@@ -8494,6 +8638,17 @@ Have a look at the class <a href="Core.Event.html##(EVENT)">Core.Event#EVENT</a>
 
     
 <p> [group name] = {radius=, alwayson=}, see AddDecoyGroup</p>
+
+</div>
+
+</div>   
+<div>   
+        <div class="w3-card-2 w3-padding-small w3-margin-top">
+
+    #table
+<a id="#(MANTIS)._jammedSAMs" ><strong>MANTIS._jammedSAMs</strong></a>
+    
+
 
 </div>
 
@@ -9018,9 +9173,6 @@ Have a look at the class <a href="Core.Event.html##(EVENT)">Core.Event#EVENT</a>
 <a id="#(MANTIS).state2flag" ><strong>MANTIS.state2flag</strong></a>
     
 
-
-    
-<p> switch alarm state RED</p>
 
 </div>
 
@@ -18564,10 +18716,27 @@ autonomy (going RED outside EWR coverage, e.g.</p>
 <div>   
         <div class="w3-card-2 w3-padding-small w3-margin-top">
 
-    
+    #number
 <a id="#(MANTIS).ARMLayerRadius" ><strong>MANTIS.ARMLayerRadius</strong></a>
     
 
+
+    
+<p> meters</p>
+
+</div>
+
+</div>   
+<div>   
+        <div class="w3-card-2 w3-padding-small w3-margin-top">
+
+    #boolean
+<a id="#(MANTIS).ARMLayered" ><strong>MANTIS.ARMLayered</strong></a>
+    
+
+
+    
+<p> layered ARM defense, see SetARMLayeredDefense</p>
 
 </div>
 
@@ -18579,6 +18748,17 @@ autonomy (going RED outside EWR coverage, e.g.</p>
 <a id="#(MANTIS).AWACS_Detection" ><strong>MANTIS.AWACS_Detection</strong></a>
     
 <p>The #DETECTION_AREAS object for AWACS</p>
+
+</div>
+
+</div>   
+<div>   
+        <div class="w3-card-2 w3-padding-small w3-margin-top">
+
+    #table
+<a id="#(MANTIS).AcceptZones" ><strong>MANTIS.AcceptZones</strong></a>
+    
+
 
 </div>
 
@@ -18632,6 +18812,17 @@ autonomy (going RED outside EWR coverage, e.g.</p>
 
     #string
 <a id="#(MANTIS).ClassName" ><strong>MANTIS.ClassName</strong></a>
+    
+
+
+</div>
+
+</div>   
+<div>   
+        <div class="w3-card-2 w3-padding-small w3-margin-top">
+
+    #table
+<a id="#(MANTIS).ConflictZones" ><strong>MANTIS.ConflictZones</strong></a>
     
 
 
@@ -18718,17 +18909,6 @@ autonomy (going RED outside EWR coverage, e.g.</p>
 <div>   
         <div class="w3-card-2 w3-padding-small w3-margin-top">
 
-    
-<a id="#(MANTIS).DetectAccousticPlayersOnly" ><strong>MANTIS.DetectAccousticPlayersOnly</strong></a>
-    
-
-
-</div>
-
-</div>   
-<div>   
-        <div class="w3-card-2 w3-padding-small w3-margin-top">
-
     #number
 <a id="#(MANTIS).DetectAccousticRadius" ><strong>MANTIS.DetectAccousticRadius</strong></a>
     
@@ -18751,10 +18931,13 @@ autonomy (going RED outside EWR coverage, e.g.</p>
 <div>   
         <div class="w3-card-2 w3-padding-small w3-margin-top">
 
-    
+    #number
 <a id="#(MANTIS).EWRAntennaHeight" ><strong>MANTIS.EWRAntennaHeight</strong></a>
     
 
+
+    
+<p> meters above ground; land EWR antenna height used for the radar-horizon calculation</p>
 
 </div>
 
@@ -18883,43 +19066,97 @@ autonomy (going RED outside EWR coverage, e.g.</p>
 <div>   
         <div class="w3-card-2 w3-padding-small w3-margin-top">
 
-    
+    #number
 <a id="#(MANTIS).NavalAntennaHeight" ><strong>MANTIS.NavalAntennaHeight</strong></a>
     
 
 
+    
+<p> meters; ship search-radar height used for the radar-horizon calculation</p>
+
 </div>
 
 </div>   
 <div>   
         <div class="w3-card-2 w3-padding-small w3-margin-top">
 
+    #boolean
+<a id="#(MANTIS).NavalAutonomy" ><strong>MANTIS.NavalAutonomy</strong></a>
     
+
+
+    
+<p> ship groups outside EWR radar coverage go alarm RED and search autonomously (see SetNavalAutonomy)</p>
+
+</div>
+
+</div>   
+<div>   
+        <div class="w3-card-2 w3-padding-small w3-margin-top">
+
+    #number
+<a id="#(MANTIS).NavalAutonomyRadius" ><strong>MANTIS.NavalAutonomyRadius</strong></a>
+    
+
+
+    
+<p> meters; a ship group within this distance of an alive EWR group counts as covered</p>
+
+</div>
+
+</div>   
+<div>   
+        <div class="w3-card-2 w3-padding-small w3-margin-top">
+
+    #boolean
+<a id="#(MANTIS).NavalMissileDefense" ><strong>MANTIS.NavalMissileDefense</strong></a>
+    
+
+
+    
+<p> ships wake up for inbound enemy missiles even if the launcher was never inside their radius (see SetNavalMissileDefense)</p>
+
+</div>
+
+</div>   
+<div>   
+        <div class="w3-card-2 w3-padding-small w3-margin-top">
+
+    #number
 <a id="#(MANTIS).NavalMissileHold" ><strong>MANTIS.NavalMissileHold</strong></a>
     
 
 
+    
+<p> seconds; a ship stays active this long after the last missile alert</p>
+
 </div>
 
 </div>   
 <div>   
         <div class="w3-card-2 w3-padding-small w3-margin-top">
 
-    
+    #number
 <a id="#(MANTIS).NavalMissileLead" ><strong>MANTIS.NavalMissileLead</strong></a>
     
 
 
+    
+<p> seconds; wake a ship when a tracked missile is predicted to reach it within this time</p>
+
 </div>
 
 </div>   
 <div>   
         <div class="w3-card-2 w3-padding-small w3-margin-top">
 
-    
+    #string
 <a id="#(MANTIS).NavalMissileMode" ><strong>MANTIS.NavalMissileMode</strong></a>
     
 
+
+    
+<p> "SENSOR" = wake only once a plausible sensor could see the missile; "CUED" = launch cueing, no sensor check (see SetNavalMissileSensorMode)</p>
 
 </div>
 
@@ -18942,9 +19179,12 @@ autonomy (going RED outside EWR coverage, e.g.</p>
         <div class="w3-card-2 w3-padding-small w3-margin-top">
 
     #boolean
-<a id="#(MANTIS).NavalROE" ><strong>MANTIS.NavalROE</strong></a>
+<a id="#(MANTIS).NavalPerUnit" ><strong>MANTIS.NavalPerUnit</strong></a>
     
 
+
+    
+<p> classify &amp; switch every ship unit individually (see SetNavalPerUnit)</p>
 
 </div>
 
@@ -18952,10 +19192,27 @@ autonomy (going RED outside EWR coverage, e.g.</p>
 <div>   
         <div class="w3-card-2 w3-padding-small w3-margin-top">
 
+    #number
+<a id="#(MANTIS).NavalROE" ><strong>MANTIS.NavalROE</strong></a>
     
+
+
+    
+<p> ENUMS.ROE.OpenFire; ROE MANTIS gives managed NAVYGROUPs (false = do not touch ROE) -- see SetNavalROE</p>
+
+</div>
+
+</div>   
+<div>   
+        <div class="w3-card-2 w3-padding-small w3-margin-top">
+
+    #number
 <a id="#(MANTIS).NavalRedHold" ><strong>MANTIS.NavalRedHold</strong></a>
     
 
+
+    
+<p> seconds; minimum time a ship stays active after its last trigger (contact, surface, hit, own missile) -- see SetNavalRedHold</p>
 
 </div>
 
@@ -18976,6 +19233,17 @@ autonomy (going RED outside EWR coverage, e.g.</p>
 
     #boolean
 <a id="#(MANTIS).NavalThreatSet" ><strong>MANTIS.NavalThreatSet</strong></a>
+    
+
+
+</div>
+
+</div>   
+<div>   
+        <div class="w3-card-2 w3-padding-small w3-margin-top">
+
+    #table
+<a id="#(MANTIS).RejectZones" ><strong>MANTIS.RejectZones</strong></a>
     
 
 
@@ -19121,6 +19389,20 @@ autonomy (going RED outside EWR coverage, e.g.</p>
 <a id="#(MANTIS).SAM_Templates_Prefix" ><strong>MANTIS.SAM_Templates_Prefix</strong></a>
     
 <p>Prefix to build the #SET_GROUP for SAM sites</p>
+
+</div>
+
+</div>   
+<div>   
+        <div class="w3-card-2 w3-padding-small w3-margin-top">
+
+    #boolean
+<a id="#(MANTIS).SEADNaval" ><strong>MANTIS.SEADNaval</strong></a>
+    
+
+
+    
+<p> ships hard-kill inbound missiles; they do not go EMCON under SEAD (see SetNavalSEAD)</p>
 
 </div>
 
@@ -19310,8 +19592,8 @@ autonomy (going RED outside EWR coverage, e.g.</p>
 <div>   
         <div class="w3-card-2 w3-padding-small w3-margin-top">
 
-    
-<a id="#(MANTIS).SkateZones" ><strong>MANTIS.SkateZones</strong></a>
+    #number
+<a id="#(MANTIS).SkateNumber" ><strong>MANTIS.SkateNumber</strong></a>
     
 
 
@@ -19402,6 +19684,20 @@ autonomy (going RED outside EWR coverage, e.g.</p>
         <div class="w3-card-2 w3-padding-small w3-margin-top">
 
     #table
+<a id="#(MANTIS)._armDefenseUntil" ><strong>MANTIS._armDefenseUntil</strong></a>
+    
+
+
+    
+<p> [group name] = mission time until which an ARM escort stays active</p>
+
+</div>
+
+</div>   
+<div>   
+        <div class="w3-card-2 w3-padding-small w3-margin-top">
+
+    #table
 <a id="#(MANTIS)._decoyUntil" ><strong>MANTIS._decoyUntil</strong></a>
     
 
@@ -19422,6 +19718,17 @@ autonomy (going RED outside EWR coverage, e.g.</p>
 
     
 <p> [group name] = {radius=, alwayson=}, see AddDecoyGroup</p>
+
+</div>
+
+</div>   
+<div>   
+        <div class="w3-card-2 w3-padding-small w3-margin-top">
+
+    #table
+<a id="#(MANTIS)._jammedSAMs" ><strong>MANTIS._jammedSAMs</strong></a>
+    
+
 
 </div>
 
@@ -19946,9 +20253,6 @@ autonomy (going RED outside EWR coverage, e.g.</p>
 <a id="#(MANTIS).state2flag" ><strong>MANTIS.state2flag</strong></a>
     
 
-
-    
-<p> switch alarm state RED</p>
 
 </div>
 
@@ -21745,10 +22049,27 @@ autonomy (going RED outside EWR coverage, e.g.</p>
 <div>   
         <div class="w3-card-2 w3-padding-small w3-margin-top">
 
-    
+    #number
 <a id="#(MANTIS).ARMLayerRadius" ><strong>MANTIS.ARMLayerRadius</strong></a>
     
 
+
+    
+<p> meters</p>
+
+</div>
+
+</div>   
+<div>   
+        <div class="w3-card-2 w3-padding-small w3-margin-top">
+
+    #boolean
+<a id="#(MANTIS).ARMLayered" ><strong>MANTIS.ARMLayered</strong></a>
+    
+
+
+    
+<p> layered ARM defense, see SetARMLayeredDefense</p>
 
 </div>
 
@@ -21760,6 +22081,17 @@ autonomy (going RED outside EWR coverage, e.g.</p>
 <a id="#(MANTIS).AWACS_Detection" ><strong>MANTIS.AWACS_Detection</strong></a>
     
 <p>The #DETECTION_AREAS object for AWACS</p>
+
+</div>
+
+</div>   
+<div>   
+        <div class="w3-card-2 w3-padding-small w3-margin-top">
+
+    #table
+<a id="#(MANTIS).AcceptZones" ><strong>MANTIS.AcceptZones</strong></a>
+    
+
 
 </div>
 
@@ -21813,6 +22145,17 @@ autonomy (going RED outside EWR coverage, e.g.</p>
 
     #string
 <a id="#(MANTIS).ClassName" ><strong>MANTIS.ClassName</strong></a>
+    
+
+
+</div>
+
+</div>   
+<div>   
+        <div class="w3-card-2 w3-padding-small w3-margin-top">
+
+    #table
+<a id="#(MANTIS).ConflictZones" ><strong>MANTIS.ConflictZones</strong></a>
     
 
 
@@ -21899,17 +22242,6 @@ autonomy (going RED outside EWR coverage, e.g.</p>
 <div>   
         <div class="w3-card-2 w3-padding-small w3-margin-top">
 
-    
-<a id="#(MANTIS).DetectAccousticPlayersOnly" ><strong>MANTIS.DetectAccousticPlayersOnly</strong></a>
-    
-
-
-</div>
-
-</div>   
-<div>   
-        <div class="w3-card-2 w3-padding-small w3-margin-top">
-
     #number
 <a id="#(MANTIS).DetectAccousticRadius" ><strong>MANTIS.DetectAccousticRadius</strong></a>
     
@@ -21932,10 +22264,13 @@ autonomy (going RED outside EWR coverage, e.g.</p>
 <div>   
         <div class="w3-card-2 w3-padding-small w3-margin-top">
 
-    
+    #number
 <a id="#(MANTIS).EWRAntennaHeight" ><strong>MANTIS.EWRAntennaHeight</strong></a>
     
 
+
+    
+<p> meters above ground; land EWR antenna height used for the radar-horizon calculation</p>
 
 </div>
 
@@ -22064,43 +22399,97 @@ autonomy (going RED outside EWR coverage, e.g.</p>
 <div>   
         <div class="w3-card-2 w3-padding-small w3-margin-top">
 
-    
+    #number
 <a id="#(MANTIS).NavalAntennaHeight" ><strong>MANTIS.NavalAntennaHeight</strong></a>
     
 
 
+    
+<p> meters; ship search-radar height used for the radar-horizon calculation</p>
+
 </div>
 
 </div>   
 <div>   
         <div class="w3-card-2 w3-padding-small w3-margin-top">
 
+    #boolean
+<a id="#(MANTIS).NavalAutonomy" ><strong>MANTIS.NavalAutonomy</strong></a>
     
+
+
+    
+<p> ship groups outside EWR radar coverage go alarm RED and search autonomously (see SetNavalAutonomy)</p>
+
+</div>
+
+</div>   
+<div>   
+        <div class="w3-card-2 w3-padding-small w3-margin-top">
+
+    #number
+<a id="#(MANTIS).NavalAutonomyRadius" ><strong>MANTIS.NavalAutonomyRadius</strong></a>
+    
+
+
+    
+<p> meters; a ship group within this distance of an alive EWR group counts as covered</p>
+
+</div>
+
+</div>   
+<div>   
+        <div class="w3-card-2 w3-padding-small w3-margin-top">
+
+    #boolean
+<a id="#(MANTIS).NavalMissileDefense" ><strong>MANTIS.NavalMissileDefense</strong></a>
+    
+
+
+    
+<p> ships wake up for inbound enemy missiles even if the launcher was never inside their radius (see SetNavalMissileDefense)</p>
+
+</div>
+
+</div>   
+<div>   
+        <div class="w3-card-2 w3-padding-small w3-margin-top">
+
+    #number
 <a id="#(MANTIS).NavalMissileHold" ><strong>MANTIS.NavalMissileHold</strong></a>
     
 
 
+    
+<p> seconds; a ship stays active this long after the last missile alert</p>
+
 </div>
 
 </div>   
 <div>   
         <div class="w3-card-2 w3-padding-small w3-margin-top">
 
-    
+    #number
 <a id="#(MANTIS).NavalMissileLead" ><strong>MANTIS.NavalMissileLead</strong></a>
     
 
 
+    
+<p> seconds; wake a ship when a tracked missile is predicted to reach it within this time</p>
+
 </div>
 
 </div>   
 <div>   
         <div class="w3-card-2 w3-padding-small w3-margin-top">
 
-    
+    #string
 <a id="#(MANTIS).NavalMissileMode" ><strong>MANTIS.NavalMissileMode</strong></a>
     
 
+
+    
+<p> "SENSOR" = wake only once a plausible sensor could see the missile; "CUED" = launch cueing, no sensor check (see SetNavalMissileSensorMode)</p>
 
 </div>
 
@@ -22123,9 +22512,12 @@ autonomy (going RED outside EWR coverage, e.g.</p>
         <div class="w3-card-2 w3-padding-small w3-margin-top">
 
     #boolean
-<a id="#(MANTIS).NavalROE" ><strong>MANTIS.NavalROE</strong></a>
+<a id="#(MANTIS).NavalPerUnit" ><strong>MANTIS.NavalPerUnit</strong></a>
     
 
+
+    
+<p> classify &amp; switch every ship unit individually (see SetNavalPerUnit)</p>
 
 </div>
 
@@ -22133,10 +22525,27 @@ autonomy (going RED outside EWR coverage, e.g.</p>
 <div>   
         <div class="w3-card-2 w3-padding-small w3-margin-top">
 
+    #number
+<a id="#(MANTIS).NavalROE" ><strong>MANTIS.NavalROE</strong></a>
     
+
+
+    
+<p> ENUMS.ROE.OpenFire; ROE MANTIS gives managed NAVYGROUPs (false = do not touch ROE) -- see SetNavalROE</p>
+
+</div>
+
+</div>   
+<div>   
+        <div class="w3-card-2 w3-padding-small w3-margin-top">
+
+    #number
 <a id="#(MANTIS).NavalRedHold" ><strong>MANTIS.NavalRedHold</strong></a>
     
 
+
+    
+<p> seconds; minimum time a ship stays active after its last trigger (contact, surface, hit, own missile) -- see SetNavalRedHold</p>
 
 </div>
 
@@ -22157,6 +22566,17 @@ autonomy (going RED outside EWR coverage, e.g.</p>
 
     #boolean
 <a id="#(MANTIS).NavalThreatSet" ><strong>MANTIS.NavalThreatSet</strong></a>
+    
+
+
+</div>
+
+</div>   
+<div>   
+        <div class="w3-card-2 w3-padding-small w3-margin-top">
+
+    #table
+<a id="#(MANTIS).RejectZones" ><strong>MANTIS.RejectZones</strong></a>
     
 
 
@@ -22302,6 +22722,20 @@ autonomy (going RED outside EWR coverage, e.g.</p>
 <a id="#(MANTIS).SAM_Templates_Prefix" ><strong>MANTIS.SAM_Templates_Prefix</strong></a>
     
 <p>Prefix to build the #SET_GROUP for SAM sites</p>
+
+</div>
+
+</div>   
+<div>   
+        <div class="w3-card-2 w3-padding-small w3-margin-top">
+
+    #boolean
+<a id="#(MANTIS).SEADNaval" ><strong>MANTIS.SEADNaval</strong></a>
+    
+
+
+    
+<p> ships hard-kill inbound missiles; they do not go EMCON under SEAD (see SetNavalSEAD)</p>
 
 </div>
 
@@ -22491,8 +22925,8 @@ autonomy (going RED outside EWR coverage, e.g.</p>
 <div>   
         <div class="w3-card-2 w3-padding-small w3-margin-top">
 
-    
-<a id="#(MANTIS).SkateZones" ><strong>MANTIS.SkateZones</strong></a>
+    #number
+<a id="#(MANTIS).SkateNumber" ><strong>MANTIS.SkateNumber</strong></a>
     
 
 
@@ -22583,6 +23017,20 @@ autonomy (going RED outside EWR coverage, e.g.</p>
         <div class="w3-card-2 w3-padding-small w3-margin-top">
 
     #table
+<a id="#(MANTIS)._armDefenseUntil" ><strong>MANTIS._armDefenseUntil</strong></a>
+    
+
+
+    
+<p> [group name] = mission time until which an ARM escort stays active</p>
+
+</div>
+
+</div>   
+<div>   
+        <div class="w3-card-2 w3-padding-small w3-margin-top">
+
+    #table
 <a id="#(MANTIS)._decoyUntil" ><strong>MANTIS._decoyUntil</strong></a>
     
 
@@ -22603,6 +23051,17 @@ autonomy (going RED outside EWR coverage, e.g.</p>
 
     
 <p> [group name] = {radius=, alwayson=}, see AddDecoyGroup</p>
+
+</div>
+
+</div>   
+<div>   
+        <div class="w3-card-2 w3-padding-small w3-margin-top">
+
+    #table
+<a id="#(MANTIS)._jammedSAMs" ><strong>MANTIS._jammedSAMs</strong></a>
+    
+
 
 </div>
 
@@ -23127,9 +23586,6 @@ autonomy (going RED outside EWR coverage, e.g.</p>
 <a id="#(MANTIS).state2flag" ><strong>MANTIS.state2flag</strong></a>
     
 
-
-    
-<p> switch alarm state RED</p>
 
 </div>
 
